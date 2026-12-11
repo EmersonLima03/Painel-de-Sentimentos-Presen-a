@@ -1,3 +1,5 @@
+import { pedagogicalEventLabel } from "./pedagogicalSignals";
+
 export function exprLabel(raw: string | undefined): string {
   switch (raw) {
     case "predominantly_positive":
@@ -78,16 +80,7 @@ export function fmtDur(sec: number | null | undefined): string {
 }
 
 export function eventTypePt(t: string | undefined): string {
-  const map: Record<string, string> = {
-    possible_drowsiness: "Sinal compatível com olhos fechados",
-    probable_drowsiness: "Sinal mais consistente de olhos fechados",
-    possible_phone_interaction: "Uso aparente de celular",
-    probable_phone_interaction: "Uso aparente de celular",
-    low_visual_attention: "Sinal de atenção baixa",
-    head_down_persistent: "Sinal de cabeça baixa",
-    face_occluded_persistent: "Rosto parcialmente coberto (leitura limitada)",
-  };
-  return (t && map[t]) || t || "Ocorrência observada";
+  return pedagogicalEventLabel(t, t || "Ocorrência observada");
 }
 
 /** Rótulo curto para cards (sem jargão técnico). */
@@ -102,7 +95,7 @@ export function attnStatePt(raw: string | undefined): string {
     case "moderate":
       return "Atenção: moderada";
     case "low":
-      return "Sinal de atenção baixa";
+      return "Atenção: baixa (estado observado)";
     case "inconclusive":
       return "Atenção: leitura inconclusiva";
     default:

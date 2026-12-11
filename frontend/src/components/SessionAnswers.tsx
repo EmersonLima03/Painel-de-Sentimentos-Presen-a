@@ -1,4 +1,10 @@
 import { fmtDur, fmtPct } from "../labels";
+import {
+  DERIVED_CATEGORY_ORDER,
+  OBSERVED_CATEGORY_ORDER,
+  pedagogicalCategoryLabel,
+  type CategoryId,
+} from "../pedagogicalSignals";
 
 type Category = {
   category_id: string;
@@ -19,30 +25,27 @@ export type SessionAnswersFocus =
 type Props = {
   report: any;
   students: any[];
-  /** Filtra blocos sem remover o componente — default: tudo. */
   focus?: SessionAnswersFocus;
-  /** Esconde o título interno quando já há SectionHeader na view. */
   hideTitle?: boolean;
 };
 
-const CATEGORY_ORDER = ["phone", "eyes", "head_down", "face_covered", "low_attention"];
-
-function sortCategories(cats: Category[]): Category[] {
-  const map = new Map(cats.map((c) => [c.category_id, c]));
-  return CATEGORY_ORDER.map((id) => map.get(id)).filter(Boolean) as Category[];
-}
-
 function show(focus: SessionAnswersFocus, block: SessionAnswersFocus | "all"): boolean {
   return focus === "all" || focus === block;
+}
+
+function pickCats(cats: Category[], order: CategoryId[]) {
+  const map = new Map(cats.map((c) => [c.category_id, c]));
+  return order.map((id) => map.get(id)).filter(Boolean) as Category[];
 }
 
 export function SessionAnswers({ report, students, focus = "all", hideTitle }: Props) {
   const list = report?.students?.length ? report.students : students || [];
   const identified = list.filter((s: any) => s.student_id);
   const lowObs = list.filter((s: any) => s.observability_note_pt);
-  const classCats = sortCategories(
-    report?.time_by_category || report?.class_summary?.time_by_category || []
-  );
+  const allCats: Category[] =
+    report?.time_by_category || report?.class_summary?.time_by_category || [];
+  const observedCats = pickCats(allCats, OBSERVED_CATEGORY_ORDER);
+  const derivedCats = pickCats(allCats, DERIVED_CATEGORY_ORDER);
   const profile = report?.observation_profile || report?.class_summary?.observation_profile || {};
 
   const who =
@@ -82,14 +85,28 @@ export function SessionAnswers({ report, students, focus = "all", hideTitle }: P
         ? `Média de observabilidade da sessão: ${fmtPct(report.observable_pct_avg)}.`
         : "Sem média de observabilidade ainda.";
 
+  const renderCatList = (cats: Category[]) => (
+    <ul className="category-totals">
+      {cats.length === 0 && <li className="muted">Aguardando agregação…</li>}
+      {cats.map((c) => (
+        <li key={c.category_id} className={c.total_seconds > 0 ? "" : "zero"}>
+          <strong>{pedagogicalCategoryLabel(c.category_id, c.label_pt)}</strong>
+          <span>{c.total_seconds > 0 ? fmtDur(c.total_seconds) : "Não observado"}</span>
+          {c.occurrence_count && c.occurrence_count > 1 ? (
+            <span className="muted"> · {c.occurrence_count} episódios</span>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <div className={`answers-panel ${hideTitle ? "embedded" : "panel"}`}>
       {!hideTitle && (
         <>
           <h2>Respostas da aula</h2>
           <p className="panel-sub">
-            Tempos acumulados na sessão — todos os cenários cobertos pelo sistema hoje. Indicadores
-            visuais estimados, não avaliação de alunos.
+            Tempos acumulados na sessão — indicadores visuais estimados, não avaliação de alunos.
           </p>
         </>
       )}
@@ -109,26 +126,16 @@ export function SessionAnswers({ report, students, focus = "all", hideTitle }: P
 
         {show(focus, "signals") && (
           <div className="answer-item highlight">
-            <dt>Sinais comportamentais (tempo na sessão)</dt>
+            <dt>Sinais visuais observados</dt>
             <dd>
-              <ul className="category-totals">
-                {classCats.length === 0 && (
-                  <li className="muted">Aguardando agregação…</li>
-                )}
-                {classCats.map((c) => (
-                  <li key={c.category_id} className={c.total_seconds > 0 ? "" : "zero"}>
-                    <strong>{c.label_pt}</strong>
-                    <span>{c.total_seconds > 0 ? fmtDur(c.total_seconds) : "0s"}</span>
-                    {c.occurrence_count && c.occurrence_count > 1 ? (
-                      <span className="muted"> · {c.occurrence_count} episódios</span>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
+              {renderCatList(observedCats)}
+              <p className="muted answers-hint" style={{ marginTop: 12 }}>
+                Indicadores derivados
+              </p>
+              {renderCatList(derivedCats)}
               <p className="muted answers-hint">
-                Inclui: celular possível/provável · olhos parcial/fechados · cabeça baixa/apoiada ·
-                rosto coberto · baixa atenção visual persistente. Episódios fundem gaps curtos do
-                mesmo uso contínuo (piscadas no ao vivo ≠ episódio novo).
+                Baixa atenção visual é um indicador temporal (não um detector extra). Episódios
+                fundem gaps curtos do mesmo uso contínuo.
               </p>
             </dd>
           </div>
@@ -136,8 +143,11 @@ export function SessionAnswers({ report, students, focus = "all", hideTitle }: P
 
         {show(focus, "attention") && (
           <div className="answer-item">
-            <dt>Atenção visual ao longo da sessão</dt>
+            <dt>Atenção durante a observação (perfil)</dt>
             <dd>
+              <p className="muted answers-hint">
+                Tempo amostrado em cada estado — diferente do evento “Baixa atenção visual”.
+              </p>
               <ul className="category-totals compact">
                 <li>
                   <strong>Alta</strong>
@@ -148,7 +158,7 @@ export function SessionAnswers({ report, students, focus = "all", hideTitle }: P
                   <span>{fmtDur(profile.attention_moderate_seconds)}</span>
                 </li>
                 <li>
-                  <strong>Baixa</strong>
+                  <strong>Baixa (estado amostrado)</strong>
                   <span>{fmtDur(profile.attention_low_seconds)}</span>
                 </li>
               </ul>
@@ -206,11 +216,6 @@ export function SessionAnswers({ report, students, focus = "all", hideTitle }: P
           </div>
         )}
       </dl>
-      {focus === "all" && (
-        <p className="muted answers-hint">
-          Detalhe por aluno: use a aba <strong>Por aluno</strong> (busca, ordenação e ▸ para expandir).
-        </p>
-      )}
     </div>
   );
 }

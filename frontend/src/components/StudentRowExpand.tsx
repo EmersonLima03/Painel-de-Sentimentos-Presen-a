@@ -1,4 +1,11 @@
 import { fmtDur } from "../labels";
+import {
+  DERIVED_CATEGORY_ORDER,
+  OBSERVED_CATEGORY_ORDER,
+  pedagogicalCategoryLabel,
+  pedagogicalEventLabel,
+  type CategoryId,
+} from "../pedagogicalSignals";
 
 type Category = {
   category_id: string;
@@ -35,13 +42,42 @@ type Props = {
   student: Student;
 };
 
-const CATEGORY_ORDER = ["phone", "eyes", "head_down", "face_covered", "low_attention"];
+const CATEGORY_ORDER: CategoryId[] = [...OBSERVED_CATEGORY_ORDER, ...DERIVED_CATEGORY_ORDER];
+
+/** event_types já cobertos pela categoria — não reexibir no detalhe pedagógico. */
+const CATEGORY_KEYS: Record<string, string[]> = {
+  phone: ["possible_phone_interaction", "probable_phone_interaction"],
+  eyes: ["possible_drowsiness", "probable_drowsiness"],
+  head_down: ["head_down_persistent"],
+  face_covered: ["face_occluded_persistent"],
+  low_attention: ["low_visual_attention"],
+};
 
 export function StudentRowExpand({ student }: Props) {
   const catMap = new Map((student.time_by_category || []).map((c) => [c.category_id, c]));
   const categories = CATEGORY_ORDER.map((id) => catMap.get(id)).filter(Boolean) as Category[];
-  const signals = student.signals || [];
+  const coveredKeys = new Set(Object.values(CATEGORY_KEYS).flat());
   const profile = student.observation_profile || {};
+
+  // Só mostra detalhe de episódio se houver nuance (ex.: possible vs probable) com tempos distintos
+  const nuanceSignals = (student.signals || []).filter((sig) => {
+    if (!coveredKeys.has(sig.signal_key)) return true;
+    // phone/eyes: mostrar breakdown só se ambos níveis tiverem tempo
+    if (sig.signal_key.includes("phone") || sig.signal_key.includes("drowsiness")) {
+      const family = (student.signals || []).filter(
+        (s) =>
+          (sig.signal_key.includes("phone") && s.signal_key.includes("phone")) ||
+          (sig.signal_key.includes("drowsiness") && s.signal_key.includes("drowsiness"))
+      );
+      const withTime = family.filter((s) => Number(s.total_seconds) > 0);
+      return withTime.length > 1;
+    }
+    // face / head / low_attention: já estão na categoria — não duplicar
+    return false;
+  });
+
+  const observedCats = categories.filter((c) => OBSERVED_CATEGORY_ORDER.includes(c.category_id as CategoryId));
+  const derivedCats = categories.filter((c) => DERIVED_CATEGORY_ORDER.includes(c.category_id as CategoryId));
 
   return (
     <div className="student-expand">
@@ -61,28 +97,40 @@ export function StudentRowExpand({ student }: Props) {
       </div>
 
       <div>
-        <h3 className="expand-h3">Sinais comportamentais (tempo na sessão)</h3>
+        <h3 className="expand-h3">Sinais visuais observados</h3>
         <ul className="category-totals">
-          {categories.map((c) => (
+          {observedCats.map((c) => (
             <li key={c.category_id} className={c.total_seconds > 0 ? "" : "zero"}>
-              <strong>{c.label_pt}</strong>
-              <span>{c.total_seconds > 0 ? fmtDur(c.total_seconds) : "0s"}</span>
-              {c.occurrence_count && c.occurrence_count > 1 ? (
-                <span className="muted" title="Gaps curtos no mesmo uso contínuo fundem em 1 episódio; piscadas no ao vivo não são episódios novos.">
-                  {" "}
-                  · {c.occurrence_count} episódios
-                </span>
-              ) : null}
+              <strong>{pedagogicalCategoryLabel(c.category_id, c.label_pt)}</strong>
+              <span>{c.total_seconds > 0 ? fmtDur(c.total_seconds) : "Não observado"}</span>
             </li>
           ))}
-          {categories.length === 0 && (
-            <li className="muted">Sem categorias agregadas ainda.</li>
-          )}
+          {observedCats.length === 0 && <li className="muted">Sem categorias agregadas ainda.</li>}
         </ul>
       </div>
 
       <div>
-        <h3 className="expand-h3">Atenção / expressão / observabilidade</h3>
+        <h3 className="expand-h3">Indicadores derivados</h3>
+        <ul className="category-totals">
+          {derivedCats.map((c) => (
+            <li key={c.category_id} className={c.total_seconds > 0 ? "" : "zero"}>
+              <strong>{pedagogicalCategoryLabel(c.category_id, c.label_pt)}</strong>
+              <span>{c.total_seconds > 0 ? fmtDur(c.total_seconds) : "Não observado"}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="muted answers-hint">
+          Baixa atenção visual é um indicador temporal — não um detector separado de olhos, celular ou
+          cabeça.
+        </p>
+      </div>
+
+      <div>
+        <h3 className="expand-h3">Atenção durante a observação (perfil)</h3>
+        <p className="muted answers-hint">
+          Tempo em que o estado de atenção foi classificado como alto/moderado/baixo durante a
+          amostragem — métrica diferente do evento “Baixa atenção visual”.
+        </p>
         <ul className="category-totals compact">
           <li>
             <strong>Atenção alta</strong>
@@ -93,20 +141,8 @@ export function StudentRowExpand({ student }: Props) {
             <span>{fmtDur(profile.attention_moderate_seconds)}</span>
           </li>
           <li>
-            <strong>Atenção baixa</strong>
+            <strong>Atenção baixa (estado amostrado)</strong>
             <span>{fmtDur(profile.attention_low_seconds)}</span>
-          </li>
-          <li>
-            <strong>Expressão positiva</strong>
-            <span>{fmtDur(profile.expression_positive_seconds)}</span>
-          </li>
-          <li>
-            <strong>Expressão neutra</strong>
-            <span>{fmtDur(profile.expression_neutral_seconds)}</span>
-          </li>
-          <li>
-            <strong>Expressão negativa</strong>
-            <span>{fmtDur(profile.expression_negative_seconds)}</span>
           </li>
           <li>
             <strong>Observável</strong>
@@ -119,22 +155,19 @@ export function StudentRowExpand({ student }: Props) {
         </ul>
       </div>
 
-      {signals.length > 0 && (
+      {nuanceSignals.length > 0 && (
         <div>
-          <h3 className="expand-h3">Detalhe dos episódios</h3>
+          <h3 className="expand-h3">Detalhe de níveis (possível / prolongado)</h3>
           <ul className="signal-list">
-            {signals.map((sig) => (
+            {nuanceSignals.map((sig) => (
               <li key={sig.signal_key} className="signal-item">
                 <div className="signal-head">
-                  <strong>{sig.label_pt}</strong>
+                  <strong>{pedagogicalEventLabel(sig.signal_key, sig.label_pt)}</strong>
                   <span>
                     {fmtDur(sig.total_seconds)}
                     {sig.occurrence_count > 1 ? ` · ${sig.occurrence_count} ocorrências` : ""}
                   </span>
                 </div>
-                <p className="signal-disclaimer" title={sig.disclaimer_pt}>
-                  {sig.disclaimer_pt}
-                </p>
               </li>
             ))}
           </ul>

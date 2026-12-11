@@ -116,10 +116,13 @@ export function App() {
           tracks={tracks}
           status={status}
           timeline={timeline}
+          lastUpdateLabel={lastUpdateLabel}
         />
       )}
 
-      {effectiveTab === "school" && <SchoolView active={effectiveTab === "school"} />}
+      {effectiveTab === "school" && (
+        <SchoolView active={effectiveTab === "school"} onOpenLive={() => setTab("live")} />
+      )}
 
       {!loading && effectiveTab === "history" && (
         <HistoryView events={events} tracks={tracks} report={report} />
