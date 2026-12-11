@@ -18,6 +18,8 @@ O notebook de teste tem i5-11300H 4C/8T + GTX 1650, 15,8 GB. O pipeline parece r
   conflita em 6 arquivos e não tem o cadastro/RBAC). Não use para o teste; reconciliar é tarefa à parte.
 - O `.env` **não** está no repositório: crie o seu no mini PC (nomes das variáveis estão no código). Variáveis extras no `.env` não derrubam mais o boot.
 
+**Antes de tudo:** os modelos e o `.env` não vêm no clone. Siga `MODELOS_E_AMBIENTE.md` (lista, SHA-256 e ordem de instalação).
+
 ## 3. O que foi corrigido e está validado (1 pessoa)
 
 | Problema | Correção | Resultado |
