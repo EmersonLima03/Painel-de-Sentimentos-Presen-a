@@ -257,6 +257,34 @@ class SessionAggregator:
                 )
                 self._merge_person_into(key, student_key)
 
+    @staticmethod
+    def _normalize_display_name(name: Optional[str]) -> str:
+        return " ".join(str(name or "").strip().lower().split())
+
+    def _collapse_duplicate_names(self) -> None:
+        """Um aluno = uma linha: funde student:* com o mesmo nome de exibição."""
+        by_name: Dict[str, str] = {}
+        for key in list(self.persons.keys()):
+            rec = self.persons.get(key)
+            if rec is None or not rec.student_id:
+                continue
+            norm = self._normalize_display_name(rec.full_name)
+            if not norm or norm == "pessoa não identificada":
+                continue
+            if norm not in by_name:
+                by_name[norm] = key
+                continue
+            target = by_name[norm]
+            if target not in self.persons:
+                by_name[norm] = key
+                continue
+            # Mantém o registro com mais tempo presente como canônico.
+            if rec.presence_seconds > self.persons[target].presence_seconds:
+                self._merge_person_into(target, key)
+                by_name[norm] = key
+            else:
+                self._merge_person_into(key, target)
+
     def _get_or_create(
         self,
         person_key: str,
@@ -524,9 +552,13 @@ class SessionAggregator:
 
     def report_students(self) -> List[dict]:
         self._reconcile_track_orphans()
+        self._collapse_duplicate_names()
         out: List[dict] = []
         for rec in self.persons.values():
             if not rec.student_id and rec.presence_seconds < MIN_PRESENCE_EXCLUDE_SECONDS:
+                continue
+            # Continuity às vezes cria student:p0X com rótulo placeholder — não é aluno útil.
+            if rec.student_id and self._normalize_display_name(rec.full_name) in ("", "pessoa não identificada"):
                 continue
             out.append(rec.to_report_dict())
         # Identificados primeiro; ordem estável por nome (evita “piscar” Emerson/Junio).
