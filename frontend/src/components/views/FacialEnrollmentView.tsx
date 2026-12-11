@@ -133,7 +133,7 @@ export function FacialEnrollmentView() {
     return (
       <section>
         <h1>Cadastro facial</h1>
-        <p className="muted">Preparando sessão…</p>
+        <p className="muted">Preparando cadastro…</p>
       </section>
     );
   }

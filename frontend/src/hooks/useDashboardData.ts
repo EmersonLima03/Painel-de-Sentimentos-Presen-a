@@ -98,7 +98,7 @@ export function useDashboardData() {
 
   useEffect(() => {
     refresh();
-    const id = setInterval(refresh, 2000);
+    const id = setInterval(refresh, 500);
     return () => clearInterval(id);
   }, [refresh]);
 

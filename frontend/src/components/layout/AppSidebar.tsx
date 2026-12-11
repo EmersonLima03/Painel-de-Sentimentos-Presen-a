@@ -103,7 +103,7 @@ export function AppSidebar({
               )}
             </div>
           )}
-          <a href="/dashboard-legacy" className="sidebar-link">
+          <a href="/dashboard-legacy" className="sidebar-link sidebar-link-muted">
             Painel legado
           </a>
         </div>

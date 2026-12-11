@@ -7,6 +7,20 @@ type Props = {
   events?: any[];
   /** Fase 1: prioriza lista pedagógica de eventos, não o gráfico de % observável. */
   preferEvents?: boolean;
+  /** Limite de itens exibidos (após agrupar). Default 30. */
+  maxEvents?: number;
+  /** Agrupa rajadas do mesmo tipo/aluno consecutivas. */
+  groupBursts?: boolean;
+};
+
+type DisplayEvent = {
+  key: string;
+  when: string;
+  name: string;
+  label: string;
+  closed: boolean;
+  duration: number | null;
+  count: number;
 };
 
 function formatEventWhen(ev: any): string {
@@ -21,6 +35,16 @@ function formatEventWhen(ev: any): string {
   const d = new Date(ms);
   if (Number.isNaN(d.getTime())) return "";
   return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+
+function displayName(ev: any): string {
+  const raw = String(ev.full_name || "").trim();
+  if (raw) return raw;
+  const sid = String(ev.student_id || "").trim();
+  if (!sid) return "";
+  // Evita IDs curtos técnicos (p01) na UI pedagógica
+  if (/^p\d+$/i.test(sid) || sid.length <= 3) return "";
+  return sid;
 }
 
 function collectLessonEvents(
@@ -45,7 +69,43 @@ function collectLessonEvents(
     const tb = Number(b.opened_at ?? b.started_at ?? b.t ?? 0);
     return ta - tb;
   });
-  return out.slice(-30);
+  return out;
+}
+
+function toDisplayEvents(raw: any[], groupBursts: boolean, maxEvents: number): DisplayEvent[] {
+  const items: DisplayEvent[] = [];
+  for (const e of raw) {
+    const when = formatEventWhen(e);
+    const name = displayName(e);
+    const label = eventTypePt(e.event_type || e.label || e.type);
+    const life = String(e.lifecycle || "").toLowerCase();
+    const closed = life === "closed" || e.ended_at != null || e.closed_at != null;
+    const duration =
+      e.duration_seconds != null && Number.isFinite(Number(e.duration_seconds))
+        ? Number(e.duration_seconds)
+        : null;
+    const burstKey = `${name}|${label}`;
+    const prev = items[items.length - 1];
+    if (groupBursts && prev && `${prev.name}|${prev.label}` === burstKey) {
+      prev.count += 1;
+      if (duration != null) {
+        prev.duration = (prev.duration || 0) + duration;
+      }
+      if (when) prev.when = when;
+      prev.closed = closed;
+      continue;
+    }
+    items.push({
+      key: String(e.event_id || `${burstKey}:${when}:${items.length}`),
+      when,
+      name,
+      label,
+      closed,
+      duration,
+      count: 1,
+    });
+  }
+  return items.slice(-maxEvents);
 }
 
 /** Usa climate_timeline quando disponível; senão timeline de sessão; senão empty. */
@@ -54,36 +114,33 @@ export function SessionTimeline({
   sessionTimeline,
   events,
   preferEvents,
+  maxEvents = 30,
+  groupBursts = false,
 }: Props) {
   const lessonEvents = collectLessonEvents(sessionTimeline, events);
+  const display = toDisplayEvents(lessonEvents, groupBursts, maxEvents);
 
   if (preferEvents) {
-    if (lessonEvents.length > 0) {
+    if (display.length > 0) {
       return (
         <div className="session-timeline-wrap">
           <ul className="timeline-event-list lesson-events">
-            {lessonEvents.map((e: any, i: number) => {
-              const when = formatEventWhen(e);
-              const name = e.full_name || e.student_id || "";
-              const label = eventTypePt(e.event_type || e.label || e.type);
-              const life = String(e.lifecycle || "").toLowerCase();
-              const closed = life === "closed" || e.ended_at != null || e.closed_at != null;
-              return (
-                <li key={e.event_id || i}>
-                  {when && <span className="tle-when">{when}</span>}
-                  <span className="tle-body">
-                    {name ? `${name} — ` : ""}
-                    {label}
-                    {closed ? " · encerrado" : ""}
-                    {e.duration_seconds != null ? ` · ${fmtDur(e.duration_seconds)}` : ""}
-                  </span>
-                </li>
-              );
-            })}
+            {display.map((e) => (
+              <li key={e.key}>
+                {e.when && <span className="tle-when">{e.when}</span>}
+                <span className="tle-body">
+                  {e.name ? `${e.name} — ` : ""}
+                  {e.label}
+                  {e.count > 1 ? ` · ${e.count}×` : ""}
+                  {e.closed ? " · encerrado" : ""}
+                  {e.duration != null ? ` · ${fmtDur(e.duration)}` : ""}
+                </span>
+              </li>
+            ))}
           </ul>
           {(climateTimeline || []).length > 0 && (
             <details className="timeline-quality-details">
-              <summary className="muted">Qualidade ao longo do tempo (% observável)</summary>
+              <summary className="muted">Qualidade ao longo do tempo</summary>
               <SessionTimelineChart timeline={climateTimeline || []} title="" />
             </details>
           )}
@@ -92,8 +149,7 @@ export function SessionTimeline({
     }
     return (
       <p className="muted">
-        Ainda não há ocorrências registradas nesta sessão. Sinais e eventos aparecerão aqui conforme a
-        aula avança.
+        Ainda não há ocorrências nesta sessão. Sinais aparecem aqui conforme a aula avança.
       </p>
     );
   }
@@ -110,15 +166,18 @@ export function SessionTimeline({
     );
   }
 
-  if (lessonEvents.length > 0) {
+  if (display.length > 0) {
     return (
       <div className="session-timeline-wrap">
         <p className="panel-sub">Eventos registrados nesta sessão</p>
         <ul className="timeline-event-list">
-          {lessonEvents.slice(-20).map((e: any, i: number) => (
-            <li key={e.event_id || i}>
-              <span>{eventTypePt(e.event_type || e.label || e.type)}</span>
-              {e.t != null && <span className="muted"> · t={Math.round(e.t)}s</span>}
+          {display.slice(-20).map((e) => (
+            <li key={e.key}>
+              <span>
+                {e.name ? `${e.name} — ` : ""}
+                {e.label}
+                {e.count > 1 ? ` · ${e.count}×` : ""}
+              </span>
             </li>
           ))}
         </ul>
@@ -127,6 +186,6 @@ export function SessionTimeline({
   }
 
   return (
-    <p className="muted">Ainda não há amostras suficientes para a linha do tempo desta sessão.</p>
+    <p className="muted">Ainda sem pontos suficientes para a linha do tempo desta sessão.</p>
   );
 }

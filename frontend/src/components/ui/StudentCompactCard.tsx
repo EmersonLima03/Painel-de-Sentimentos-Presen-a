@@ -124,26 +124,37 @@ export function StudentCompactCard({ track, compact, highlight }: CardProps) {
             <strong className="sc-name">{name}</strong>
             <StudentStatusBadge status={status} />
           </div>
-          {!hasAttention && (
-            <>
-              <div className="sc-line">{attnStatePt(attn)}</div>
-              <div className="sc-line muted">
-                Expressão aparente: {shortExprLabel(String(exprKey || ""))}
+          {!hasAttention &&
+            (compact ? (
+              <div className="sc-line muted sc-one-line">
+                {[
+                  attnStatePt(attn).replace(/^Atenção:\s*/i, ""),
+                  shortExprLabel(String(exprKey || "")),
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </div>
-              <div className="sc-line muted">{phoneStatePt(phone)}</div>
-              <div className="sc-line muted">{qualityReadingPt(String(qStatus || ""))}</div>
-            </>
-          )}
+            ) : (
+              <>
+                <div className="sc-line">{attnStatePt(attn)}</div>
+                <div className="sc-line muted">
+                  Expressão aparente: {shortExprLabel(String(exprKey || ""))}
+                </div>
+                <div className="sc-line muted">{phoneStatePt(phone)}</div>
+                <div className="sc-line muted">{qualityReadingPt(String(qStatus || ""))}</div>
+              </>
+            ))}
           {hasAttention &&
             (active.length > 0 ? (
-              active.slice(0, 3).map((ev, i) => (
-                <div className="sc-alert-line" key={ev.event_id || i}>
-                  <span className="sc-alert-kind">{eventTypePt(ev.event_type)}</span>
-                  {ev.duration_seconds != null && (
-                    <span className="sc-alert-dur"> · {fmtDur(ev.duration_seconds)}</span>
-                  )}
-                </div>
-              ))
+              <div className="sc-alert-line">
+                <span className="sc-alert-kind">{eventTypePt(active[0].event_type)}</span>
+                {active[0].duration_seconds != null && (
+                  <span className="sc-alert-dur"> · {fmtDur(active[0].duration_seconds)}</span>
+                )}
+                {active.length > 1 && (
+                  <span className="sc-alert-dur"> · +{active.length - 1}</span>
+                )}
+              </div>
             ) : (
               <div className="sc-alert-line">{eventTypePt(track.alert_type)}</div>
             ))}

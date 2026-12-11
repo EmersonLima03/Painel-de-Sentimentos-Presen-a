@@ -2,6 +2,7 @@
 export type Tab =
   | "overview"
   | "live"
+  | "classroom"
   | "students"
   | "report"
   | "review"

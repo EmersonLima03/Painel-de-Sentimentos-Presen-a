@@ -18,17 +18,15 @@ export function DeviceStatusCard({ online, total, items }: Props) {
   if (!hasAgg && list.length === 0) {
     return (
       <div className="panel">
-        <h3>Status dos dispositivos</h3>
-        <p className="muted">
-          Agregação de dispositivos da escola ainda não está disponível neste dispositivo.
-        </p>
+        <h3>Câmeras</h3>
+        <p className="muted">Nenhuma câmera listada neste painel ainda.</p>
       </div>
     );
   }
 
   return (
     <div className="panel">
-      <h3>Status dos dispositivos (local)</h3>
+      <h3>Câmeras</h3>
       {hasAgg && (
         <p>
           Online: <strong>{online}</strong> / {total}
@@ -49,9 +47,6 @@ export function DeviceStatusCard({ online, total, items }: Props) {
           })}
         </ul>
       )}
-      <p className="muted state-hint">
-        Detalhes técnicos avançados permanecem em /debug/vision e no painel legado.
-      </p>
     </div>
   );
 }

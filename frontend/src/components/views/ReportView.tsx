@@ -30,10 +30,27 @@ const SECTIONS: { id: SectionId; label: string; hint: string }[] = [
   { id: "signals", label: "Sinais visuais", hint: "Celular, olhos, atenção…" },
   { id: "quality", label: "Qualidade", hint: "O que a câmera observou" },
   { id: "climate", label: "Clima aparente", hint: "Expressão agregada" },
-  { id: "students", label: "Por aluno", hint: "Tabela escalável (~30)" },
+  { id: "students", label: "Por aluno", hint: "Detalhe por pessoa" },
 ];
 
 const PAGE_SIZE = 12;
+
+type Category = {
+  category_id: string;
+  label_pt: string;
+  total_seconds: number;
+  occurrence_count?: number;
+};
+
+const CATEGORY_ORDER = ["phone", "eyes", "head_down", "face_covered", "low_attention"];
+
+function topCategories(report: any): Category[] {
+  const raw = (report?.time_by_category || report?.class_summary?.time_by_category || []) as Category[];
+  const map = new Map(raw.map((c) => [c.category_id, c]));
+  return CATEGORY_ORDER.map((id) => map.get(id))
+    .filter((c): c is Category => Boolean(c) && Number(c!.total_seconds) > 0)
+    .slice(0, 5);
+}
 
 export function ReportView({ report, summary: _summary, students, events, tracks, status, timeline }: Props) {
   const [section, setSection] = useState<SectionId>("summary");
@@ -90,13 +107,12 @@ export function ReportView({ report, summary: _summary, students, events, tracks
     return (
       <section>
         <PageHeader
-          title="Relatório da sessão atual"
-          subtitle="Dados em memória nesta execução — restart do servidor pode zerar o acumulado"
+          title="Relatório da sessão"
+          subtitle="Resumo da aula em andamento"
         />
         <EmptyState
           title="Aguardando dados da sessão"
           message="Ainda não há dados nesta sessão. Deixe a câmera rodar alguns minutos."
-          hint="O relatório é montado a partir da sessão ativa — sem inventar valores."
         />
       </section>
     );
@@ -111,35 +127,42 @@ export function ReportView({ report, summary: _summary, students, events, tracks
         : null;
 
   const activeHint = SECTIONS.find((s) => s.id === section)?.hint;
+  const cats = topCategories(report);
+  const climateLabel = report.climate_label_pt || exprLabel(report.climate);
+  const hasTimeline = (report.climate_timeline || []).length > 0;
+  const clockDur = Number(report.duration_seconds) || 0;
 
   return (
     <section className="report-view">
       <PageHeader
-        title="Relatório da sessão atual"
-        subtitle="Resumo pedagógico da sessão em memória — sem diagnóstico nem ranking"
+        title="Relatório da sessão"
+        subtitle="Resumo da aula — sem diagnóstico nem ranking"
         runtimeMode={status?.runtime_mode}
         sessionId={report.session_id}
-        elapsed={report.duration_seconds}
+        hideTechMeta
       />
 
-      <div className="metric-row">
-        <MetricCard label="Duração da aula" value={fmtDur(report.duration_seconds)} />
+      <div className="metric-row metric-row-report">
+        <MetricCard
+          label="Duração desta execução"
+          value={fmtDur(report.duration_seconds)}
+          sub="Relógio desta sessão no painel"
+        />
         <MetricCard
           label="Presentes"
           value={report.students_count ?? identified.length}
           sub="Com registro acumulado"
         />
         <MetricCard
-          label="Observabilidade média"
+          label="Leitura média da câmera"
           value={report.observable_pct_avg != null ? fmtPct(report.observable_pct_avg) : "—"}
+          sub="Quanto a câmera conseguiu observar"
         />
+        {inconclusiveHint != null && (
+          <MetricCard label="Períodos inconclusivos" value={inconclusiveHint} />
+        )}
         <MetricCard
-          label="Períodos inconclusivos"
-          value={inconclusiveHint ?? "—"}
-          unavailable={inconclusiveHint == null}
-        />
-        <MetricCard
-          label="Eventos para revisão"
+          label="Para revisão"
           value={reviewCount}
           tone={reviewCount > 0 ? "warn" : "default"}
         />
@@ -166,25 +189,64 @@ export function ReportView({ report, summary: _summary, students, events, tracks
       {activeHint && <p className="report-tab-hint muted">{activeHint}</p>}
 
       {section === "summary" && (
-        <div className="report-tab-panel">
+        <div className="report-tab-panel report-summary-slim">
           <div className="panel">
             <SectionHeader
               title="Linha do tempo da aula"
-              subtitle="Observabilidade ao longo da sessão"
+              subtitle="Como a leitura da câmera evoluiu"
             />
-            <SessionTimeline climateTimeline={report.climate_timeline} sessionTimeline={timeline} />
+            {hasTimeline ? (
+              <SessionTimeline climateTimeline={report.climate_timeline} sessionTimeline={timeline} />
+            ) : (
+              <EmptyState
+                title="Ainda sem pontos nesta sessão"
+                message={
+                  clockDur < 60
+                    ? "A linha do tempo aparece após alguns minutos de aula."
+                    : "Aguardando amostras suficientes para o gráfico."
+                }
+              />
+            )}
           </div>
+
           <div className="panel" style={{ marginTop: 12 }}>
             <SectionHeader
-              title="Respostas da aula"
-              subtitle="Todas as respostas em um só lugar — use as outras abas para focar"
+              title="Principais sinais da turma"
+              subtitle="Tempos acumulados na sessão"
               actions={
-                <button type="button" className="btn" onClick={() => setSection("students")}>
-                  Ver por aluno ({reportStudents.length})
+                <button type="button" className="btn" onClick={() => setSection("signals")}>
+                  Ver sinais
                 </button>
               }
             />
-            <SessionAnswers report={report} students={reportStudents} focus="all" hideTitle />
+            {cats.length === 0 ? (
+              <p className="muted">Ainda sem sinais agregados nesta sessão.</p>
+            ) : (
+              <ul className="category-totals summary-cats">
+                {cats.map((c) => (
+                  <li key={c.category_id}>
+                    <strong>{c.label_pt}</strong>
+                    <span>{fmtDur(c.total_seconds)}</span>
+                    {c.occurrence_count && c.occurrence_count > 1 ? (
+                      <span className="muted"> · {c.occurrence_count} episódios</span>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {climateLabel && (
+              <p className="summary-climate-line">
+                Clima aparente da turma: <strong>{climateLabel}</strong>
+              </p>
+            )}
+            <div className="summary-cta-row">
+              <button type="button" className="btn" onClick={() => setSection("presence")}>
+                Presença
+              </button>
+              <button type="button" className="btn primary" onClick={() => setSection("students")}>
+                Ver por aluno ({reportStudents.length})
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -208,7 +270,7 @@ export function ReportView({ report, summary: _summary, students, events, tracks
         <div className="panel report-tab-panel">
           <SectionHeader
             title="Sinais visuais observados"
-            subtitle="Possível interação ≠ uso confirmado. Evento automático ≠ revisado."
+            subtitle="Sinais estimados a partir da imagem — não são prova de conduta."
           />
           <SessionAnswers report={report} students={reportStudents} focus="signals" hideTitle />
           <div style={{ marginTop: 16 }}>
@@ -221,14 +283,14 @@ export function ReportView({ report, summary: _summary, students, events, tracks
         <div className="panel report-tab-panel">
           <SectionHeader
             title="Qualidade dos dados"
-            subtitle="Observável ≠ presente. Inconclusivo ≠ baixa atenção."
+            subtitle="O que a câmera conseguiu observar bem"
           />
           <div className="report-quality-kpis">
             <p>
               Pico visível: <strong>{report.peak_visible ?? "—"}</strong>
             </p>
             <p>
-              % observável (média):{" "}
+              Leitura média:{" "}
               <strong>
                 {report.observable_pct_avg != null ? fmtPct(report.observable_pct_avg) : "—"}
               </strong>
@@ -253,14 +315,14 @@ export function ReportView({ report, summary: _summary, students, events, tracks
           />
           <p>
             Final da sessão:{" "}
-            <strong>{report.climate_label_pt || exprLabel(report.climate)}</strong>
+            <strong>{climateLabel}</strong>
           </p>
           {Object.keys(climateHist).length > 0 ? (
             <ClimateBars distribution={climateHist} dominant={report.climate} />
           ) : (
             <EmptyState
               title="Sem amostras de clima"
-              message="Ainda não há amostras suficientes de clima visual nesta sessão."
+              message="Ainda não há amostras suficientes nesta sessão."
             />
           )}
           <div style={{ marginTop: 16 }}>
@@ -273,7 +335,7 @@ export function ReportView({ report, summary: _summary, students, events, tracks
         <div className="panel report-tab-panel">
           <SectionHeader
             title="Detalhe por aluno"
-            subtitle="Pensado para turmas (~30): busca, ordenação, paginação e expansão sob demanda"
+            subtitle={`Turma nesta sessão: ${reportStudents.length} — busca, ordenação e expansão`}
           />
           <FilterBar
             search={search}
@@ -295,7 +357,7 @@ export function ReportView({ report, summary: _summary, students, events, tracks
               Tempo presente {sortKey === "presence" ? (sortDir === "asc" ? "↑" : "↓") : ""}
             </button>
             <button type="button" className="btn ghost" onClick={() => toggleSort("observable")}>
-              % observável {sortKey === "observable" ? (sortDir === "asc" ? "↑" : "↓") : ""}
+              Leitura {sortKey === "observable" ? (sortDir === "asc" ? "↑" : "↓") : ""}
             </button>
           </div>
           {pageItems.length === 0 ? (
@@ -312,8 +374,8 @@ export function ReportView({ report, summary: _summary, students, events, tracks
                     <th>Nome</th>
                     <th>Presença</th>
                     <th>Tempo presente</th>
-                    <th>% observável</th>
-                    <th>Observabilidade</th>
+                    <th>Leitura</th>
+                    <th>Observação</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -349,31 +411,23 @@ export function ReportView({ report, summary: _summary, students, events, tracks
           )}
           <Pagination page={pageSafe} pageSize={PAGE_SIZE} total={total} onPage={setPage} />
           <p className="muted answers-hint">
-            Mostrando {pageItems.length} de {total} · clique em ▸ para sinais e tempos daquele aluno.
+            Mostrando {pageItems.length} de {total} · clique em ▸ para sinais daquele aluno.
           </p>
         </div>
       )}
 
-      <p className="muted export-hint">
-        Exportação CSV disponível apenas no modo demonstração.
-        <button
-          type="button"
-          className="btn"
-          disabled={status?.runtime_mode !== "demo"}
-          title={
-            status?.runtime_mode === "demo"
-              ? "Abrir exportação demo"
-              : "Disponível no modo demonstração"
-          }
-          onClick={() => {
-            if (status?.runtime_mode === "demo") {
-              window.open("/api/v1/demo/report.csv", "_blank");
-            }
-          }}
-        >
-          Exportar CSV
-        </button>
-      </p>
+      {status?.runtime_mode === "demo" && (
+        <p className="muted export-hint">
+          Exportação CSV (modo demonstração)
+          <button
+            type="button"
+            className="btn"
+            onClick={() => window.open("/api/v1/demo/report.csv", "_blank")}
+          >
+            Exportar CSV
+          </button>
+        </p>
+      )}
     </section>
   );
 }

@@ -84,8 +84,8 @@ export function CloudHistoryPanel() {
   if (!supabaseConfigured) {
     return (
       <UnavailableState
-        title="Histórico cloud ainda não configurado"
-        message="Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY. Até lá, o histórico longitudinal permanece indisponível (sem dados inventados)."
+        title="Histórico de aulas ainda não configurado"
+        message="Quando a conexão com a nuvem estiver ativa, as aulas anteriores aparecem aqui."
       />
     );
   }
@@ -94,19 +94,29 @@ export function CloudHistoryPanel() {
     return (
       <UnavailableState
         title="Faça login para ver o histórico"
-        message="O histórico syncado vive no Sentimentos. Use a seção Cloud Auth em Configurações."
+        message="Entre na conta em Configurações para ver as aulas anteriores."
       />
     );
   }
 
-  if (loading) return <LoadingState label="Carregando sessões…" />;
+  if (loading) return <LoadingState label="Carregando aulas anteriores…" />;
+
+  const statusPt = (s: string) => {
+    const v = String(s || "").toLowerCase();
+    if (v === "ended" || v === "closed" || v === "finished") return "Encerrada";
+    if (v === "active" || v === "live" || v === "running") return "Em andamento";
+    return s || "—";
+  };
 
   return (
     <section className="cloud-history">
-      <PageHeader title="Histórico (cloud)" subtitle="Sessões sincronizadas do Edge" />
+      <PageHeader title="Histórico" subtitle="Aulas anteriores" hideDisclaimer />
       {err && err !== "snapshot_pending" && <p className="error-text">{err}</p>}
       {rows.length === 0 ? (
-        <EmptyState title="Nenhuma sessão sincronizada" message="Quando o Edge sincronizar, as aulas aparecerão aqui." />
+        <EmptyState
+          title="Nenhuma aula anterior ainda"
+          message="Quando as sessões forem salvas, elas aparecem nesta lista."
+        />
       ) : (
         <table className="data-table">
           <thead>
@@ -122,11 +132,19 @@ export function CloudHistoryPanel() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
-                <td>{new Date(r.started_at).toLocaleString()}</td>
+                <td>{new Date(r.started_at).toLocaleString("pt-BR")}</td>
                 <td>{(r.schools as any)?.name || "—"}</td>
                 <td>{(r.class_groups as any)?.name || "—"}</td>
                 <td>{(r.subjects as any)?.name || "—"}</td>
-                <td>{r.status}</td>
+                <td>
+                  <span
+                    className={`status-badge ${
+                      String(r.status).toLowerCase() === "active" ? "good" : "muted"
+                    }`}
+                  >
+                    {statusPt(r.status)}
+                  </span>
+                </td>
                 <td>
                   <button type="button" className="btn-link" onClick={() => void openReport(r.id)}>
                     Relatório
@@ -139,8 +157,8 @@ export function CloudHistoryPanel() {
       )}
       {selected?.pending && (
         <UnavailableState
-          title="Relatório ainda não sincronizado"
-          message="A sessão existe, mas o snapshot ainda não chegou do Edge. Estado honesto — sem inventar dados."
+          title="Relatório ainda não disponível"
+          message="A aula foi registrada, mas o resumo ainda não chegou. Tente novamente em instantes."
         />
       )}
       {selected?.report && (

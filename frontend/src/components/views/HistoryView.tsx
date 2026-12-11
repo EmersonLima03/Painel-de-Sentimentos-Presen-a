@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { PageHeader } from "../layout/PageHeader";
-import { MetricCard } from "../ui/MetricCard";
-import { ChartCard } from "../ui/ChartCard";
 import { UnavailableState, EmptyState } from "../ui/EmptyState";
 import { SectionHeader } from "../ui/SectionHeader";
 import { collectReviewEvents, isPendingReview } from "../../utils/events";
@@ -29,8 +27,9 @@ export function HistoryView({ events, tracks, report }: Props) {
       <CloudHistoryPanel />
 
       <PageHeader
-        title="Sessão atual (edge)"
-        subtitle="Pendências locais em memória — distinto do histórico cloud"
+        title="Sessão de hoje"
+        subtitle="Pendências da aula atual neste painel"
+        hideDisclaimer
       />
 
       <div className="period-toggle" role="group" aria-label="Período">
@@ -53,39 +52,14 @@ export function HistoryView({ events, tracks, report }: Props) {
       </div>
 
       <UnavailableState
-        title="Histórico longitudinal ainda não disponível"
-        message={`A sessão atual vive em memória. Quando as aulas forem persistidas, o histórico ${period === "week" ? "semanal" : "mensal"} aparecerá aqui — sem dados simulados.`}
+        title="Histórico do período ainda não disponível"
+        message={`Quando as aulas forem salvas, o resumo ${period === "week" ? "semanal" : "mensal"} aparece aqui. Por enquanto, use a tabela de aulas anteriores acima e o relatório da sessão atual.`}
       />
 
-      <div className="metric-row">
-        <MetricCard label="Média de presença" value="—" unavailable />
-        <MetricCard label="Média de observabilidade" value="—" unavailable />
-        <MetricCard label="Eventos revisados" value="—" unavailable />
-        <MetricCard label="Sessões concluídas" value="—" unavailable />
-      </div>
-
-      <div className="history-charts">
-        <ChartCard title="Evolução da presença" empty />
-        <ChartCard title="Evolução da observabilidade" empty />
-        <ChartCard title="Eventos para revisão" empty />
-        <ChartCard title="Sessões concluídas" empty />
-      </div>
-
       <div className="panel">
         <SectionHeader
-          title="Ocorrências operacionais"
-          subtitle="Problemas como câmera offline ou enquadramento — agregação histórica pendente"
-        />
-        <EmptyState
-          title="Nenhuma ocorrência neste período"
-          message="Não há histórico operacional agregado para o intervalo selecionado."
-        />
-      </div>
-
-      <div className="panel">
-        <SectionHeader
-          title="Pendências de revisão (sessão atual)"
-          subtitle="Somente a sessão ativa — não é histórico semanal/mensal"
+          title="Pendências de revisão (aula atual)"
+          subtitle="Somente a sessão ativa"
         />
         {pending.length === 0 ? (
           <EmptyState
@@ -96,7 +70,7 @@ export function HistoryView({ events, tracks, report }: Props) {
           <table className="report-table compact">
             <thead>
               <tr>
-                <th>Tipo de evento</th>
+                <th>Tipo</th>
                 <th>Quantidade</th>
               </tr>
             </thead>
@@ -112,7 +86,7 @@ export function HistoryView({ events, tracks, report }: Props) {
         )}
         {report?.events_reviewed != null && (
           <p className="muted">
-            Revisados nesta sessão (quando informado): {report.events_reviewed}
+            Revisados nesta sessão: {report.events_reviewed}
           </p>
         )}
       </div>

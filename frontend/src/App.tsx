@@ -1,6 +1,7 @@
 import { StudentCard } from "./components/StudentCard";
 import { AppShell } from "./components/layout/AppShell";
 import { LiveClassView } from "./components/views/LiveClassView";
+import { ClassroomLiveView } from "./components/views/ClassroomLiveView";
 import { ReportView } from "./components/views/ReportView";
 import { SchoolView } from "./components/views/SchoolView";
 import { HistoryView } from "./components/views/HistoryView";
@@ -81,13 +82,14 @@ export function App() {
 
   const productItems: { id: Tab; label: string; badge?: number }[] = [
     { id: "live", label: "Ao vivo", badge: tracks.length || undefined },
+    { id: "classroom", label: "Sala ao vivo", badge: tracks.length || undefined },
     { id: "report", label: "Relatórios" },
     { id: "school", label: "Escola" },
     { id: "history", label: "Histórico" },
     ...(auth.canManageFacial
       ? [{ id: "facialEnrollment" as Tab, label: "Cadastro facial" }]
       : []),
-    { id: "lxpHomolog", label: "LXP Homologação" },
+    { id: "lxpHomolog", label: "Homologação LXP" },
     { id: "settings", label: "Configurações" },
   ];
 
@@ -151,6 +153,17 @@ export function App() {
           edgeState={edgeState}
           timeline={timeline}
           demoControl={demoControl}
+          onOpenReport={() => setTab("report")}
+        />
+      )}
+
+      {!loading && effectiveTab === "classroom" && (
+        <ClassroomLiveView
+          tracks={tracks}
+          events={events}
+          status={status}
+          wsState={wsState}
+          onOpenLive={() => setTab("live")}
           onOpenReport={() => setTab("report")}
         />
       )}

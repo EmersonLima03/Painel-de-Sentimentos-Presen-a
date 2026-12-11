@@ -108,6 +108,7 @@ export function AdminShellView({ initialSection = "school" }: Props) {
   return (
     <div className="admin-shell">
       <PageHeader
+        hideDisclaimer
         title="Administração"
         subtitle="Cadastro da escola — apenas a sua organização"
       />

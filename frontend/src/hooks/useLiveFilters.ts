@@ -9,7 +9,7 @@ export type LiveFilterId =
   | "for_review"
   | "inconclusive";
 
-const PAGE_SIZE = 30;
+const PAGE_SIZE = 16;
 
 function sortRank(t: any): number {
   if (trackHasAttentionNow(t)) return 0;

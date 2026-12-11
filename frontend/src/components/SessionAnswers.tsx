@@ -45,9 +45,16 @@ export function SessionAnswers({ report, students, focus = "all", hideTitle }: P
   );
   const profile = report?.observation_profile || report?.class_summary?.observation_profile || {};
 
+  const nameCap = 8;
   const who =
     identified.length > 0
-      ? identified.map((s: any) => s.full_name).join(", ")
+      ? identified
+          .slice(0, nameCap)
+          .map((s: any) => s.full_name)
+          .join(", ") +
+        (identified.length > nameCap
+          ? ` · … (+${identified.length - nameCap} na aba Por aluno)`
+          : "")
       : list.length > 0
         ? `${list.length} pessoa(s) no enquadramento (ainda sem identificação confirmada)`
         : "Ninguém acumulado nesta sessão ainda — deixe a câmera rodar alguns minutos.";
@@ -56,12 +63,10 @@ export function SessionAnswers({ report, students, focus = "all", hideTitle }: P
     list.length === 0
       ? "Sem dados de presença ainda."
       : list
-          .slice(0, focus === "presence" ? 40 : 8)
+          .slice(0, nameCap)
           .map((s: any) => `${s.full_name}: ${fmtDur(s.presence_seconds)}`)
           .join(" · ") +
-        (list.length > (focus === "presence" ? 40 : 8)
-          ? ` · … (+${list.length - (focus === "presence" ? 40 : 8)} na aba Por aluno)`
-          : "");
+        (list.length > nameCap ? ` · … (+${list.length - nameCap} na aba Por aluno)` : "");
 
   const attention =
     report?.attention_label_pt ||

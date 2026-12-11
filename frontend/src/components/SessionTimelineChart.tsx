@@ -14,7 +14,7 @@ type Props = {
 
 export function SessionTimelineChart({ timeline, title = "Observabilidade ao longo do tempo" }: Props) {
   if (!timeline.length) {
-    return <p className="muted">Ainda coletando amostras (a cada ~15s)…</p>;
+    return <p className="muted">Ainda sem pontos nesta sessão.</p>;
   }
 
   const maxT = Math.max(...timeline.map((s) => s.t ?? 0), 1);

@@ -50,16 +50,19 @@ export function LessonHeader({
   runtimeMode,
   sessionId,
 }: Props) {
-  const turma = context?.class_group_name || meta?.turma || "Turma não configurada";
+  const hasContext = Boolean(context?.lesson_occurrence_id || context?.class_group_name);
+  const turma = context?.class_group_name || meta?.turma || "";
   const disciplina = context?.subject_name || meta?.disciplina || "";
   const professor = context?.teacher_name || meta?.professor || "";
   const sala = context?.room_name || "";
-  const title = disciplina ? `${turma} · ${disciplina}` : turma;
+  const title =
+    turma && disciplina
+      ? `${turma} · ${disciplina}`
+      : turma || disciplina || (hasContext ? "Aula em andamento" : "Aguardando aula");
   const duration =
     context?.scheduled_duration_minutes ?? meta?.durationMinutes ?? null;
-  const planned = duration != null && duration > 0 ? `${duration} min` : "—";
+  const planned = duration != null && duration > 0 ? `${duration} min` : null;
   const windowLabel = scheduledWindow(context);
-  const hasContext = Boolean(context?.lesson_occurrence_id || context?.class_group_name);
 
   return (
     <header className="lesson-header">
@@ -83,7 +86,7 @@ export function LessonHeader({
             <span className="muted">
               {hasContext
                 ? "Professor: —"
-                : "Nenhuma aula iniciada — use Administração → Aulas (gestor) ou Minhas aulas (professor)"}
+                : "Nenhuma aula vinculada — inicie em Administração → Aulas"}
             </span>
           )}
         </p>
@@ -91,18 +94,27 @@ export function LessonHeader({
           <p className="lesson-external">Horário previsto: {windowLabel}</p>
         ) : null}
         <div className="lesson-meta-row">
-          <span>
-            Sessão iniciada às {formatClockFromUnix(startedAt ?? null)}
-            {startedAt ? " · AO VIVO" : ""}
-          </span>
-          <span className="lesson-dot" aria-hidden>
-            ·
-          </span>
-          <span>Duração prevista: {planned}</span>
-          <span className="lesson-dot" aria-hidden>
-            ·
-          </span>
-          <span>Tempo decorrido: {fmtDur(elapsedSec ?? null)}</span>
+          {startedAt ? (
+            <span>Em andamento desde {formatClockFromUnix(startedAt)}</span>
+          ) : (
+            <span>Monitoramento ativo</span>
+          )}
+          {planned && (
+            <>
+              <span className="lesson-dot" aria-hidden>
+                ·
+              </span>
+              <span>Previsto: {planned}</span>
+            </>
+          )}
+          {elapsedSec != null && elapsedSec > 0 && (
+            <>
+              <span className="lesson-dot" aria-hidden>
+                ·
+              </span>
+              <span>Decorrido: {fmtDur(elapsedSec)}</span>
+            </>
+          )}
         </div>
         <details className="lesson-tech">
           <summary>Detalhes técnicos</summary>

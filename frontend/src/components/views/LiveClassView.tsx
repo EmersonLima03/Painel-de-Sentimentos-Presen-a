@@ -72,7 +72,6 @@ export function LiveClassView({
   useEffect(() => {
     const onStorage = () => setAulaMeta(loadAulaMeta());
     const onLesson = () => {
-      /* status poll traz lesson_context; força re-render leve */
       setAulaMeta(loadAulaMeta());
     };
     window.addEventListener("storage", onStorage);
@@ -131,180 +130,177 @@ export function LiveClassView({
         sessionId={sessionId}
       />
 
-      <div className="metric-row metric-row-primary">
-        <MetricCard
-          label="Presentes"
-          value={present != null ? present : "—"}
-          sub="Identificados nesta sessão"
-          tone="primary"
-        />
-        <MetricCard
-          label="Fora agora"
-          value="—"
-          unavailable
-        />
-        <MetricCard
-          label="Atenção agora"
-          value={attentionNowCount}
-          sub="Alunos com sinais ativos neste momento"
-          tone={attentionNowCount > 0 ? "warn" : "default"}
-        />
-        <MetricCard
-          label="Para revisão"
-          value={reviewCount}
-          sub="Ocorrências para conferência posterior"
-          tone={reviewCount > 0 ? "warn" : "default"}
-        />
-      </div>
-
-      <div className="obs-quality-strip" aria-label="Qualidade da observação">
-        <strong>Qualidade da observação</strong>
-        <span>
-          {observable != null && present != null
-            ? `${observable} de ${present} com leitura adequada`
-            : observable != null
-              ? `${observable} com leitura adequada`
-              : "Aguardando leituras adequadas"}
-          {inconclusive != null ? ` · ${inconclusive} leitura(s) inconclusiva(s)` : ""}
-          {coverage != null ? ` · Cobertura estimada: ${fmtPct(coverage)}` : ""}
-        </span>
-        {visible != null && (
-          <span className="muted obs-quality-extra">Visíveis no enquadramento agora: {visible}</span>
-        )}
-      </div>
-
-      <div className="live-split">
-        <div className="live-main-col">
-          <SectionHeader
-            title="Alunos"
-            subtitle="Quem está na sessão e quem merece atenção agora"
-            actions={
-              <button type="button" className="btn" onClick={onOpenReport}>
-                Relatório da sessão atual
-              </button>
-            }
+      <div className="live-zone-now">
+        <div className="metric-row metric-row-primary metric-row-3">
+          <MetricCard
+            label="Presentes"
+            value={present != null ? present : "—"}
+            sub="Identificados nesta sessão"
+            tone="primary"
           />
-          <FilterBar
-            search={liveFilters.search}
-            onSearch={liveFilters.setSearch}
-            filters={FILTERS}
-            activeFilter={liveFilters.filter}
-            onFilter={(id) => liveFilters.setFilter(id as any)}
+          <MetricCard
+            label="Atenção agora"
+            value={attentionNowCount}
+            sub="Alunos com sinais ativos neste momento"
+            tone={attentionNowCount > 0 ? "warn" : "default"}
           />
-          {liveFilters.total === 0 ? (
-            <EmptyState
-              title={
-                tracks.length === 0
-                  ? "Nenhum aluno identificado ainda"
-                  : "Nenhum aluno corresponde aos filtros"
-              }
-              message={
-                tracks.length === 0
-                  ? "Os alunos aparecerão aqui assim que forem identificados. Aguardando leitura da sala…"
-                  : "Ajuste a busca ou o filtro para ver outros alunos."
-              }
-            />
-          ) : (
-            <>
-              <div className="student-grid compact live-student-grid">
-                {liveFilters.pageItems.map((tr) => {
-                  const key = String(tr.student_id || tr.person_track_id || tr.track_id || "");
-                  return (
-                    <StudentCompactCard
-                      key={key || tr.track_id}
-                      track={tr}
-                      compact
-                      highlight={focusKey != null && key === focusKey}
-                    />
-                  );
-                })}
-              </div>
-              <Pagination
-                page={liveFilters.page}
-                pageSize={liveFilters.pageSize}
-                total={liveFilters.total}
-                onPage={liveFilters.setPage}
-              />
-            </>
-          )}
-
-          <div className="panel panel-soft" style={{ marginTop: 16 }}>
-            <SectionHeader
-              title="Expressões aparentes da turma"
-              subtitle="Distribuição estimada entre alunos com leitura válida — não é estado psicológico"
-            />
-            <ClimateBars
-              distribution={climateDist}
-              dominant={k.apparent_climate ?? k.climate}
-              pedagogical
-            />
-          </div>
+          <MetricCard
+            label="Para revisão"
+            value={reviewCount}
+            sub="Ocorrências para conferência posterior"
+            tone={reviewCount > 0 ? "warn" : "default"}
+          />
         </div>
 
-        <aside className="live-side-col">
-          <SectionHeader
-            title="Atenção agora"
-            subtitle="Sinais acontecendo neste momento"
-          />
-          {attentionList.length === 0 ? (
-            <EmptyState
-              title="Nenhum sinal que demande atenção agora"
-              message="Quando houver uso aparente de celular, atenção baixa ou olhos fechados, a ocorrência aparece aqui."
+        <details className="obs-quality-details">
+          <summary>Leitura da câmera</summary>
+          <div className="obs-quality-strip" aria-label="Leitura da câmera">
+            <span>
+              {observable != null && present != null
+                ? `${observable} de ${present} com boa leitura`
+                : observable != null
+                  ? `${observable} com boa leitura`
+                  : "Aguardando leituras da sala"}
+              {inconclusive != null && Number(inconclusive) > 0
+                ? ` · ${inconclusive} leitura(s) limitada(s)`
+                : ""}
+              {coverage != null ? ` · Cobertura: ${fmtPct(coverage)}` : ""}
+            </span>
+            {visible != null && (
+              <span className="muted obs-quality-extra">Visíveis agora: {visible}</span>
+            )}
+          </div>
+        </details>
+
+        <div className="live-split">
+          <div className="live-main-col">
+            <SectionHeader
+              title="Alunos"
+              subtitle="Quem está na sessão e quem merece atenção agora"
+              actions={
+                <button type="button" className="btn" onClick={onOpenReport}>
+                  Relatório da sessão
+                </button>
+              }
             />
-          ) : (
-            <div className="attention-now-list">
-              {attentionList.map((ev, i) => (
-                <AttentionNowCard
-                  key={ev.event_id || i}
-                  item={ev}
-                  onFocusStudent={onFocusStudent}
+            <FilterBar
+              search={liveFilters.search}
+              onSearch={liveFilters.setSearch}
+              filters={FILTERS}
+              activeFilter={liveFilters.filter}
+              onFilter={(id) => liveFilters.setFilter(id as any)}
+            />
+            {liveFilters.total === 0 ? (
+              <EmptyState
+                title={
+                  tracks.length === 0
+                    ? "Nenhum aluno identificado ainda"
+                    : "Nenhum aluno corresponde aos filtros"
+                }
+                message={
+                  tracks.length === 0
+                    ? "Os alunos aparecerão aqui assim que forem identificados."
+                    : "Ajuste a busca ou o filtro para ver outros alunos."
+                }
+              />
+            ) : (
+              <>
+                <div className="student-grid compact live-student-grid dense">
+                  {liveFilters.pageItems.map((tr) => {
+                    const key = String(tr.student_id || tr.person_track_id || tr.track_id || "");
+                    return (
+                      <StudentCompactCard
+                        key={key || tr.track_id}
+                        track={tr}
+                        compact
+                        highlight={focusKey != null && key === focusKey}
+                      />
+                    );
+                  })}
+                </div>
+                <Pagination
+                  page={liveFilters.page}
+                  pageSize={liveFilters.pageSize}
+                  total={liveFilters.total}
+                  onPage={liveFilters.setPage}
                 />
-              ))}
+              </>
+            )}
+
+            <div className="panel panel-soft climate-compact" style={{ marginTop: 12 }}>
+              <SectionHeader
+                title="Clima da turma"
+                subtitle="Expressão aparente entre quem tem leitura válida"
+              />
+              <ClimateBars
+                distribution={climateDist}
+                dominant={k.apparent_climate ?? k.climate}
+                pedagogical
+              />
             </div>
-          )}
-          <p className="side-review-hint muted">
-            Para revisão (conferência posterior): <strong>{reviewCount}</strong>
-            {reviewCount > 0 ? " — veja também o relatório da sessão." : ""}
-          </p>
-        </aside>
+          </div>
+
+          <aside className="live-side-col live-side-sticky">
+            <SectionHeader title="Atenção agora" subtitle="Sinais neste momento" />
+            {attentionList.length === 0 ? (
+              <EmptyState
+                title="Nada que peça atenção agora"
+                message="Celular, atenção baixa ou olhos fechados aparecem aqui quando ocorrerem."
+              />
+            ) : (
+              <div className="attention-now-list">
+                {attentionList.map((ev, i) => (
+                  <AttentionNowCard
+                    key={ev.event_id || i}
+                    item={ev}
+                    onFocusStudent={onFocusStudent}
+                  />
+                ))}
+              </div>
+            )}
+            <p className="side-review-hint muted">
+              Para revisar depois: <strong>{reviewCount}</strong>
+              {reviewCount > 0 ? " — veja o relatório da sessão." : ""}
+            </p>
+          </aside>
+        </div>
       </div>
 
-      <div className="panel panel-soft" style={{ marginTop: 16 }}>
+      <div className="live-zone-history panel panel-soft" style={{ marginTop: 16 }}>
         <SectionHeader
           title="O que aconteceu nesta aula"
-          subtitle="Ocorrências registradas na sessão atual"
+          subtitle="Últimas ocorrências — histórico completo no relatório"
+          actions={
+            <button type="button" className="btn primary" onClick={onOpenReport}>
+              Abrir relatório
+            </button>
+          }
         />
         <SessionTimeline
           climateTimeline={report?.climate_timeline}
           sessionTimeline={timeline}
           events={events}
           preferEvents
+          maxEvents={8}
+          groupBursts
         />
       </div>
 
-      <div className="panel panel-soft" style={{ marginTop: 16 }}>
-        <SectionHeader
-          title="Câmera"
-          subtitle="Prévia opcional — visão técnica permanece em /debug/vision"
-          actions={
-            <>
-              <button type="button" className="btn" onClick={() => setCamOpen((v) => !v)}>
-                {camOpen ? "Ocultar prévia" : "Mostrar prévia"}
-              </button>
-              <a className="btn" href="/debug/vision" target="_blank" rel="noreferrer">
-                Abrir visão técnica
-              </a>
-            </>
-          }
-        />
-        {camOpen && (
-          <img
-            className="live-mjpeg"
-            src="/debug/mjpeg?camera_id=cam-web&overlay=1&fps=10"
-            alt="Prévia da câmera ao vivo"
-          />
-        )}
-      </div>
+      <details className="camera-details panel-soft">
+        <summary>Câmera (opcional)</summary>
+        <div className="camera-details-body">
+          <button type="button" className="btn" onClick={() => setCamOpen((v) => !v)}>
+            {camOpen ? "Ocultar prévia" : "Mostrar prévia"}
+          </button>
+          {camOpen && (
+            <img
+              className="live-mjpeg"
+              src="/debug/mjpeg?camera_id=cam-web&overlay=1&fps=10"
+              alt="Prévia da câmera ao vivo"
+            />
+          )}
+        </div>
+      </details>
 
       {isDemo && (
         <div className="demo-controls">
