@@ -1,0 +1,39 @@
+{
+  "fase": "solo",
+  "escala_tempo": 1.0,
+  "intervalo_s": 0.25,
+  "criterios": {
+    "latencia_max_s": 3.0,
+    "sustentacao_min": 0.8
+  },
+  "linha_base_abertura_olhos": {},
+  "erros_leitura": 0,
+  "pessoas_max_simultaneas": 1,
+  "eventos_identidade": [
+    {
+      "t": 1796997173.8195136,
+      "evento": "pessoa_nova",
+      "pessoa": "P1"
+    }
+  ],
+  "resumo": [
+    {
+      "cenario": "S8",
+      "pessoa": "P1",
+      "fala": "Pegue o celular na mão e mexa nele.",
+      "reacao_s": 0.57,
+      "sustentacao_pct": 100.0,
+      "amostras": 25,
+      "veredito": "APROVADO"
+    },
+    {
+      "cenario": "S8b",
+      "pessoa": "P1",
+      "fala": "Guarde o celular, fora do quadro.",
+      "reacao_s": 5.37,
+      "sustentacao_pct": 25.0,
+      "amostras": 23,
+      "veredito": "REPROVADO"
+    }
+  ]
+}
