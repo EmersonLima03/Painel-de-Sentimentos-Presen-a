@@ -17,4 +17,5 @@ Módulo de cadastro facial e visão edge para salas (YuNet/FaceNet), com dashboa
 - Não há `.env.example`: os nomes das variáveis estão no código. Nunca ler, exibir ou commitar valores de `.env`, chaves ou tokens.
 - Operações destrutivas no banco (reset, drop, push/migrate em produção) e deploy: só com confirmação explícita.
 - Dados biométricos são sensíveis (LGPD): nunca copiar imagens ou embeddings para fora do projeto nem para logs.
-- Existe uma cópia próxima em `../Presenca`: confirmar qual é a de produção antes de editar.
+- **Produção = branch `main` deste repositório** (inclui cadastro facial, auth/RBAC, dashboard e as correções de visão de 2026-12-11). Não use `feat/m2-enrollment-production`: é uma linha paralela, não mesclada (conflitos em telas do frontend e no agregador).
+- **Mini PC / teste multi-pessoa:** leia primeiro `docs/testes/teste_guiado/HANDOFF_MINI_PC.md` (estado, custo medido, comandos e plano de validação).

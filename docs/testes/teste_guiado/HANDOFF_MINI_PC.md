@@ -12,9 +12,11 @@ O notebook de teste tem i5-11300H 4C/8T + GTX 1650, 15,8 GB. O pipeline parece r
 
 ## 2. Qual branch usar
 
-- `feat/auth-saas-rbac`: tem o código completo usado nos testes, incluindo o rodízio de expressão ("fairness N pessoas").
-- `feat/m2-enrollment-production`: cópia irmã, sem o fairness em `analytics_track.py`. As mesmas correções foram aplicadas nas duas.
-- Regra do repositório (`AGENTS.md`): confirme com o dono qual é a de produção antes de editar.
+- **`main`** é a produção: contém o cadastro facial (enrollment), auth/RBAC, dashboard, o rodízio de expressão ("fairness N pessoas")
+  e as correções de 2026-12-11. É o que `git clone` traz por padrão.
+- `feat/m2-enrollment-production` é uma linha paralela **não mesclada** (tem telas LXP/relatório e scripts E2E que `main` não tem, mas
+  conflita em 6 arquivos e não tem o cadastro/RBAC). Não use para o teste; reconciliar é tarefa à parte.
+- O `.env` **não** está no repositório: crie o seu no mini PC (nomes das variáveis estão no código). Variáveis extras no `.env` não derrubam mais o boot.
 
 ## 3. O que foi corrigido e está validado (1 pessoa)
 
