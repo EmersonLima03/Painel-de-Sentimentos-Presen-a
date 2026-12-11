@@ -267,6 +267,16 @@ def _context_reject_reason(
     )
 
     if not keep_vertical_phone:
+        # A — garrafa/copo transparente largo na mão: quase quadrado, conf modesta,
+        # sem punho (mesmo perto da cabeça: celular real nunca é quase quadrado). Celular real (vertical ou deitado) não cai aqui.
+        if (
+            0.95 <= hw < 1.15
+            and width_frac >= 0.15
+            and float(conf) < 0.62
+            and not wrist_near
+            and not in_ear
+        ):
+            return "bottle_like_wide_handheld"
         if not in_ear:
             if hw >= 1.55 and tall_vs_body:
                 return "bottle_like_relative_height"

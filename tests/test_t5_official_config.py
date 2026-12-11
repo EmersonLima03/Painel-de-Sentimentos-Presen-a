@@ -12,26 +12,27 @@ def test_t5_official_conf_default_is_0_30():
     assert float(Settings.model_fields["phone_yolo_torso_conf_threshold"].default) == 0.30
 
 
-def test_t5_detection_hold_unchanged_3s():
-    assert float(_PHONE_DETECT_HOLD_SECONDS) == 3.0
+def test_t5_detection_hold_frozen_live_20260914_2s():
+    """Hold 3s (T5 09/09) foi substituído por 2s no congelamento LIVE de 14/09 (eb6590e)."""
+    assert float(_PHONE_DETECT_HOLD_SECONDS) == 2.0
 
 
-def test_t5_expanded_desk_torso_roi_formula():
+def test_t5_torso_roi_formula_frozen_live_20260914():
     person = (100.0, 200.0, 400.0, 800.0)
     x, y, w, h = _torso_roi(person)
-    assert x == int(100 - 0.15 * 400)
+    assert x == int(100 - 0.12 * 400)
     assert y == int(200 + 0.08 * 800)
-    assert w == int(400 * 1.30)
-    assert h == int(800 * 1.05)
+    assert w == int(400 * 1.24)
+    assert h == int(800 * 0.68)
 
 
-def test_t5_upper_roi_unchanged():
+def test_t5_upper_roi_frozen_live_20260914():
     person = (100.0, 200.0, 400.0, 800.0)
     x, y, w, h = _upper_phone_roi(person)
-    assert x == int(100 - 0.06 * 400)
-    assert y == int(200 - 0.04 * 800)
-    assert w == int(400 * 1.12)
-    assert h == int(800 * 0.48)
+    assert x == int(100 - 0.15 * 400)
+    assert y == int(200 - 0.06 * 800)
+    assert w == int(400 * 1.30)
+    assert h == int(800 * 0.55)
 
 
 def test_p4_contract_near_is_valid_association_not_forced_in_hand():

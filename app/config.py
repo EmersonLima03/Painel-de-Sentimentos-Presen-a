@@ -805,14 +805,21 @@ _settings: Optional[Settings] = None
 
 
 def _resolve_yaml_paths() -> list:
-    """Base config.yaml + overlay opcional (ex.: config.tri.yaml via PRESENCA_CONFIG_OVERLAY)."""
+    """Base config.yaml + overlay(s) via PRESENCA_CONFIG_OVERLAY.
+
+    Um ou vários YAMLs separados por vírgula, na ordem (ex.:
+    ``config.tri.yaml,config.classroom.yaml`` — TRI + sala multi-pessoa).
+    """
     import os
 
     base = os.environ.get("PRESENCA_CONFIG") or os.environ.get("CONFIG_YAML") or "config.yaml"
     paths = [base]
     overlay = (os.environ.get("PRESENCA_CONFIG_OVERLAY") or "").strip()
     if overlay:
-        paths.append(overlay)
+        for part in overlay.split(","):
+            p = part.strip()
+            if p:
+                paths.append(p)
     return paths
 
 

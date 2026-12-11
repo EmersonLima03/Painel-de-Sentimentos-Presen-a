@@ -178,10 +178,32 @@ def test_short_to_persistent_uses_config_not_2_5s():
     assert cache.head_state["state"] == "head_down_persistent"
 
 
-def test_suppress_does_not_clear_while_unobservable():
+def test_suppress_clears_eyes_closed_occlusion_without_hand():
+    """G anti-sticky (LIVE 14/09): olhos fechados com rosto visível e sem punho
+    não podem manter oclusão fantasma."""
     eng = _engine()
     cache = TrackAnalyticsCache(track_key="t1")
     cache.eyes_unobservable_since = 50.0
+    cache.face_occlusion = {
+        "state": "persistent_possible_face_occlusion",
+        "reasons": ["face_not_observable_persistent"],
+        "duration_seconds": 12.0,
+    }
+    cache.facial_features = {
+        "status": "available",
+        "landmarks_quality": 0.9,
+        "average_eye_openness": 0.3,
+    }
+    eng._suppress_false_occlusion_if_face_clear(cache, face_visible=True, now=60.0)
+    assert cache.face_occlusion["state"] == "none"
+
+
+def test_suppress_does_not_clear_while_unobservable_with_hand_evidence():
+    """Com punho perto do rosto, olhos não observáveis continuam travando a limpeza."""
+    eng = _engine()
+    cache = TrackAnalyticsCache(track_key="t1")
+    cache.eyes_unobservable_since = 50.0
+    cache.hands = {"state": "hand_near_face"}
     cache.face_occlusion = {
         "state": "persistent_possible_face_occlusion",
         "reasons": ["face_not_observable_persistent"],
