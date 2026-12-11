@@ -340,7 +340,10 @@ class Settings(BaseSettings):
         env_file = ".env"
         env_file_encoding = "utf-8"
         case_sensitive = False
-    
+        # O .env compartilha variáveis de outros módulos (ex.: chave de serviço do
+        # Supabase usada só por scripts); campo desconhecido não deve derrubar o boot.
+        extra = "ignore"
+
     def load_yaml_config(self, yaml_path: Optional[str] = None) -> None:
         """Carrega configurações adicionais de YAML."""
         if yaml_path is None:
