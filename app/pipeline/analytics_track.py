@@ -242,6 +242,7 @@ class TrackAnalyticsCache:
     # expr smoothing
     expr_labels: Deque[Tuple[float, str, float]] = field(default_factory=lambda: deque(maxlen=64))
     expr_negative_since: Optional[float] = None
+    expr_last_conclusive: Optional[Tuple[float, str]] = None  # (ts, smoothed) p/ tolerancia de buffer curto
     # attention / drowsiness temporal
     attn_samples: Deque[Tuple[float, str, float]] = field(default_factory=lambda: deque(maxlen=64))
     eyes_closed_since: Optional[float] = None  # legado; preferir accum
@@ -262,6 +263,7 @@ class TrackAnalyticsCache:
     away_since: Optional[float] = None
     drowsiness_cooldown_until: float = 0.0
     drowsiness_state: str = "none"
+    drow_invalid_since: Optional[float] = None  # inicio do episodio de EAR ambiguo (tolerancia)
     attention_state: str = "inconclusive"
     attention_started: Optional[float] = None
     track_first_seen: Optional[float] = None
@@ -1910,7 +1912,15 @@ class RealtimeAnalyticsEngine:
                     cache.expr_labels.append((now, "negative", float(pred_conf)))
                 elif resting_face:
                     # Só zera extremos quando geométrico confirma repouso
+                    # Mantem neutral/surprise recentes: sem isso o buffer ficava com 1 amostra
+                    # e um frown ~0,42 por 1-2 ciclos virava `inconclusive` (teste E0, 2026-12-11).
+                    kept = [
+                        (t, lab, c)
+                        for t, lab, c in cache.expr_labels
+                        if lab in ("neutral", "surprise")
+                    ]
                     cache.expr_labels.clear()
+                    cache.expr_labels.extend(kept[-6:])
                     cache.expr_labels.append((now, "neutral", float(pred_conf)))
                 else:
                     cache.expr_labels.append((now, norm, pred_conf))
@@ -1938,6 +1948,8 @@ class RealtimeAnalyticsEngine:
             smoothed, neg_sustained = self._apply_expression_negative_persistence(
                 cache, now, smoothed, negative_frame=negative_frame
             )
+            # Depois da persistencia de EX-: segura/registra o estado EXIBIDO (nao o pre-persistencia).
+            smoothed = self._hold_neutral_when_buffer_thin(cache, now, smoothed, sample_count)
             display = display_expression_pt(smoothed)
             try:
                 from app.vision.emotion_engagement import emotion_backend_health
@@ -2032,6 +2044,30 @@ class RealtimeAnalyticsEngine:
             "inconclusive": "inconclusive",
         }
         return mapping.get(best, "inconclusive"), len(buf)
+
+    def _hold_neutral_when_buffer_thin(
+        self, cache: TrackAnalyticsCache, now: float, smoothed: str, sample_count: int
+    ) -> str:
+        """Evita `inconclusive` de 1-2 s quando um gesto de 1 frame zera o historico neutro.
+
+        Mantem o ultimo estado NEUTRO conclusivo por ate `expression_inconclusive_hold_seconds`
+        enquanto o buffer se recompoe. Nunca segura positiva/negativa (nao mascara EX+ / EX-).
+        """
+        if smoothed != "inconclusive":
+            cache.expr_last_conclusive = (now, smoothed)
+            return smoothed
+        hold_s = float(getattr(self.settings, "expression_inconclusive_hold_seconds", 3.0) or 0.0)
+        last = cache.expr_last_conclusive
+        min_samples = int(getattr(self.settings, "expression_minimum_samples", 4) or 4)
+        if (
+            hold_s > 0.0
+            and last is not None
+            and last[1] == "predominantly_neutral"
+            and sample_count < min_samples
+            and (now - float(last[0])) <= hold_s
+        ):
+            return last[1]
+        return smoothed
 
     def _apply_expression_negative_persistence(
         self,
@@ -2267,11 +2303,18 @@ class RealtimeAnalyticsEngine:
                 pass
         forward_like = head_st in ("head_forward", "facing_forward")
         look_down_moderate = look_down_soft <= pitch_abs < pitch_thr
+        ear_band_hold = False
         if ear is not None and deep_close_thr < float(ear) < ear_thr and (
             head_down_pose or forward_like
         ):
             eyes_observable = False
             cache.eyes_last_tick = None
+            # EAR ambiguo com rosto de frente: ruido de landmarks / palpebra relaxada,
+            # nao e cenario F (cabeca baixa). Candidato a tolerancia curta abaixo.
+            # Exclui olhar para baixo moderado (cenario F: teclado), que continua pausando.
+            ear_band_hold = bool(
+                forward_like and not head_down_pose and not look_down_moderate
+            )
         elif (
             forward_like
             and look_down_moderate
@@ -2350,7 +2393,41 @@ class RealtimeAnalyticsEngine:
         cooldown = float(getattr(self.settings, "drowsiness_cooldown_seconds", 20) or 20)
 
         # Sonolência: exige olhos observáveis; cabeça baixa sozinha NÃO gera possible/probable
-        if not eyes_observable:
+        if eyes_observable:
+            cache.drow_invalid_since = None
+        elif cache.drow_invalid_since is None:
+            cache.drow_invalid_since = now
+        obs_hold_s = float(
+            getattr(self.settings, "drowsiness_obs_invalid_hold_seconds", 3.0) or 0.0
+        )
+        # So tolera pausa benigna e curta: EAR ambiguo + rosto de frente + qualidade ok +
+        # estado anterior `none`. Nao esconde alerta (possible/probable vem do caminho observavel).
+        obs_hold_ok = (
+            (not eyes_observable)
+            and ear_band_hold
+            and obs_hold_s > 0.0
+            and bool(face_visible)
+            and not occluded
+            and overall >= min_q_dr
+            and cache.drowsiness_state == "none"
+            and (now - float(cache.drow_invalid_since)) < obs_hold_s
+        )
+        if obs_hold_ok:
+            drow = {
+                "state": "none",
+                "confidence": 0.1,
+                "duration_seconds": round(eyes_closed_s, 2),
+                "sample_count": len(cache.attn_samples),
+                "reasons": ["eyes_observation_invalid_hold"],
+                "observation_paused": True,
+                "contributing_signals": {
+                    "landmarks_quality": lq,
+                    "observation_quality": overall,
+                    "face_occlusion": occ,
+                    "head_state": head_st,
+                },
+            }
+        elif not eyes_observable:
             drow = {
                 "state": "inconclusive",
                 "confidence": 0.2,

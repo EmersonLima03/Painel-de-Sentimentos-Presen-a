@@ -247,6 +247,8 @@ class Settings(BaseSettings):
     expression_interval_seconds: float = Field(default=1.0, env="EXPRESSION_INTERVAL")
     expression_window_seconds: float = Field(default=8.0, env="EXPRESSION_WINDOW")
     expression_minimum_samples: int = Field(default=4, env="EXPRESSION_MIN_SAMPLES")
+    # Tolerancia (s) para `inconclusive` por buffer curto apos gesto de 1 frame; so segura neutra. 0 = desliga.
+    expression_inconclusive_hold_seconds: float = Field(default=3.0, env="EXPRESSION_INCONCLUSIVE_HOLD")
     expression_minimum_confidence: float = Field(default=0.60, env="EXPRESSION_MIN_CONF")
     expression_minimum_confidence_positive: float = Field(
         default=0.55, env="EXPRESSION_MIN_CONF_POSITIVE"
@@ -275,6 +277,8 @@ class Settings(BaseSettings):
     drowsiness_minimum_observation_quality: float = Field(default=0.60, env="DROWSINESS_MIN_QUALITY")
     drowsiness_cooldown_seconds: float = Field(default=20.0, env="DROWSINESS_COOLDOWN")
     drowsiness_eye_closed_ear_threshold: float = Field(default=0.18, env="DROWSINESS_EAR_THRESHOLD")
+    # Tolerancia (s) para EAR ambiguo com rosto de frente antes de virar `inconclusive`. 0 = desliga.
+    drowsiness_obs_invalid_hold_seconds: float = Field(default=3.0, env="DROWSINESS_OBS_INVALID_HOLD")
     drowsiness_head_down_possible_multiplier: float = Field(
         default=2.0, env="DROWSINESS_HEAD_DOWN_POSSIBLE_MULT"
     )
@@ -573,6 +577,7 @@ class Settings(BaseSettings):
                 ("interval_seconds", "expression_interval_seconds"),
                 ("window_seconds", "expression_window_seconds"),
                 ("minimum_samples", "expression_minimum_samples"),
+                ("inconclusive_hold_seconds", "expression_inconclusive_hold_seconds"),
                 ("minimum_confidence", "expression_minimum_confidence"),
                 ("minimum_confidence_positive", "expression_minimum_confidence_positive"),
                 ("minimum_confidence_negative", "expression_minimum_confidence_negative"),
@@ -624,6 +629,7 @@ class Settings(BaseSettings):
                 ("minimum_observation_quality", "drowsiness_minimum_observation_quality"),
                 ("cooldown_seconds", "drowsiness_cooldown_seconds"),
                 ("eye_closed_ear_threshold", "drowsiness_eye_closed_ear_threshold"),
+                ("obs_invalid_hold_seconds", "drowsiness_obs_invalid_hold_seconds"),
                 ("head_down_possible_multiplier", "drowsiness_head_down_possible_multiplier"),
                 ("head_down_probable_seconds", "drowsiness_head_down_probable_seconds"),
                 ("observation_gap_inconclusive_seconds", "drowsiness_observation_gap_inconclusive_seconds"),
