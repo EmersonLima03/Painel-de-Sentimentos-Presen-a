@@ -158,6 +158,7 @@ class Settings(BaseSettings):
     phone_yolo_max_height_width_ratio: float = Field(default=2.7, env="PHONE_YOLO_MAX_HW_RATIO")
     phone_yolo_max_width_height_ratio: float = Field(default=4.0, env="PHONE_YOLO_MAX_WH_RATIO")
     phone_yolo_torso_pass_enabled: bool = Field(default=True, env="PHONE_YOLO_TORSO_PASS")
+    phone_yolo_max_roi_persons_per_cycle: int = Field(default=0, env="PHONE_YOLO_MAX_ROI_PERSONS")
     phone_yolo_torso_conf_threshold: float = Field(default=0.30, env="PHONE_YOLO_TORSO_CONF")
 
     face_occlusion_wrist_near_ratio: float = Field(default=0.65, env="FACE_OCCLUSION_WRIST_NEAR_RATIO")
@@ -484,6 +485,10 @@ class Settings(BaseSettings):
                     object.__setattr__(self, "phone_yolo_max_width_height_ratio", float(py["max_width_height_ratio"]))
                 if "torso_pass_enabled" in py:
                     object.__setattr__(self, "phone_yolo_torso_pass_enabled", bool(py["torso_pass_enabled"]))
+                if "max_roi_persons_per_cycle" in py:
+                    object.__setattr__(
+                        self, "phone_yolo_max_roi_persons_per_cycle", int(py["max_roi_persons_per_cycle"])
+                    )
                 if "torso_conf_threshold" in py:
                     object.__setattr__(self, "phone_yolo_torso_conf_threshold", float(py["torso_conf_threshold"]))
         

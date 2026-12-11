@@ -614,6 +614,9 @@ def _infer_phones_on_image(
     return out, dets_debug, rejected
 
 
+_roi_rr_offset = 0
+
+
 def detect_phones(
     frame: np.ndarray,
     person_boxes: Optional[Dict[str, Tuple[float, float, float, float]]] = None,
@@ -680,6 +683,18 @@ def detect_phones(
         ih, iw = frame.shape[:2]
         import cv2
 
+        # Custo da passada por ROI cresce com N pessoas (ate 3 inferencias YOLO por
+        # pessoa). `phone_yolo_max_roi_persons_per_cycle` > 0 limita quantas pessoas
+        # entram por ciclo, em rodizio; 0 = todas (comportamento do lab, 1 pessoa).
+        _roi_persons = list((person_boxes or {}).items())
+        _cap = int(getattr(settings, "phone_yolo_max_roi_persons_per_cycle", 0) or 0)
+        if _cap > 0 and len(_roi_persons) > _cap:
+            global _roi_rr_offset
+            _roi_persons.sort(key=lambda kv: str(kv[0]))
+            _o = _roi_rr_offset % len(_roi_persons)
+            _roi_persons = (_roi_persons[_o:] + _roi_persons[:_o])[:_cap]
+            _roi_rr_offset = (_o + _cap) % max(1, len(person_boxes or {}))
+
         def _roi_pass(
             roi_fn,
             *,
@@ -689,7 +704,7 @@ def detect_phones(
             nonlocal out, dets_debug, rejected
             if not person_boxes:
                 return
-            for _pid, pb in person_boxes.items():
+            for _pid, pb in _roi_persons:
                 if _person_has_nearby_phone(out, pb):
                     continue
                 rx, ry, rw, rh = roi_fn(pb)
