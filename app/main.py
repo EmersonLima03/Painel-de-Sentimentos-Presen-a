@@ -1428,6 +1428,10 @@ async def debug_mjpeg(
             demo_src = DemoFrameSource(camera_id="demo-cam", fps=max(fps, 5.0))
             demo_src.open()
         while True:
+            # Páginas de debug pedem "cam-web" por padrão; se essa câmera não existe
+            # (ex.: RTSP "cam-vip-5440-01"), usa a primeira câmera ativa em vez de ficar no placeholder.
+            _readers = (orchestrator.readers or {}) if orchestrator else {}
+            active_camera_id = camera_id if camera_id in _readers else next(iter(_readers), None)
             if is_demo() and demo_src is not None:
                 pkt = demo_src.read()
                 if pkt is None:
@@ -1473,11 +1477,11 @@ async def debug_mjpeg(
                     pass
                 ok, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, _DEBUG_SNAPSHOT_JPEG_QUALITY])
                 chunk = buf.tobytes() if ok else _debug_placeholder_jpeg("demo encode error")
-            elif not orchestrator or camera_id not in (orchestrator.readers or {}):
+            elif active_camera_id is None:
                 chunk = _debug_placeholder_jpeg("Aguardando camera ou modelos...")
             else:
                 try:
-                    chunk = _debug_snapshot_jpeg_bytes(camera_id, overlay, full_res=False)
+                    chunk = _debug_snapshot_jpeg_bytes(active_camera_id, overlay, full_res=False)
                 except Exception as e:
                     logger.warning("mjpeg_frame_error", error=str(e))
                     chunk = _debug_placeholder_jpeg("frame error")

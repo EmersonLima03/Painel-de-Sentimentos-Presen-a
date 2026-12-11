@@ -27,6 +27,8 @@ wheels/
 .env
 .env.*
 !.env.example
+# Overlay local da camera do lab (contem a senha RTSP). Use o .example como modelo.
+config.lab_local.yaml
 .venv
 
 # Database

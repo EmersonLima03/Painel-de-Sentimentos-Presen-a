@@ -1,0 +1,17 @@
+# Overlay LOCAL da camera do lab. Copie para config.lab_local.yaml e preencha a senha.
+#   Copy-Item config.lab_local.yaml.example config.lab_local.yaml
+# config.lab_local.yaml esta no .gitignore: NUNCA commite a senha.
+# Uso: PRESENCA_CONFIG_OVERLAY=config.lab_local.yaml (o scripts/iniciar_lab.ps1 ja faz isso).
+# Documentacao: docs/testes/teste_guiado/LAB_CAMERA_INTELBRAS.md
+#
+# Senha com caracteres especiais precisa de percent-encoding na URL (@ vira %40, : vira %3A, / vira %2F).
+# Ex.: senha "Abc@123" -> rtsp://admin:Abc%40123@IP:554/...
+#
+# subtype=0 = stream principal (a camera esta configurada em 1280x720, 15 fps, H.264).
+# subtype=1 = sub-stream (704x480 H.265, maximo da camera): rosto distante nao e detectado de forma estavel.
+
+cameras:
+  - camera_id: cam-vip-5440-01
+    room_id: SALA_TECH
+    rtsp_url: rtsp://admin:SENHA_AQUI@192.168.100.133:554/cam/realmonitor?channel=1&subtype=0
+    enabled: true

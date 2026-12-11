@@ -48,9 +48,22 @@ espere custo **igual ou pior**. Qualquer extrapolação para N pessoas ou 2–4 
 
 ## 6. Como rodar
 
-Servidor (perfil sala): `PRESENCA_CONFIG_OVERLAY=config.tri.yaml,config.classroom.yaml`, `RUNTIME_MODE=rtsp` (ou webcam),
-página `http://127.0.0.1:8000/debug/vision`, snapshot `GET /api/v1/live/debug-snapshot`. Veja `scripts/boot_edge_m2.ps1`.
-Ajuste a câmera no `config.yaml` local (`cameras[].rtsp_url`); **não commite** essa troca.
+> **ATENÇÃO (custou horas em 2026-12-11):** o clone **não traz `.env`** e o padrão do código é `SIMULATION=1` (detector e reconhecedor **falsos**:
+> a pessoa aparece, mas o rosto nunca é observado e ninguém é reconhecido). Suba **sempre** com `SIMULATION=0 REAL=1` (o log deve mostrar
+> `using_realtime_detector`, não `using_simulation_detector`). `scripts/boot_edge_m2.ps1` **não** define essas variáveis.
+> Câmera Intelbras, rede, encode, medições e armadilhas: **`LAB_CAMERA_INTELBRAS.md`** (leia antes de ligar a câmera).
+
+Atalho para o lab com câmera Intelbras (cria o ambiente certo, confere a câmera, espera as sessões RTSP):
+
+```powershell
+Copy-Item config.lab_local.yaml.example config.lab_local.yaml     # 1x; preencha a senha (NÃO commitar)
+.\scripts\iniciar_lab.ps1 -Perfil sala                             # tri + classroom + câmera do lab
+python scripts\lab_medir_60s.py                                    # 60 s: rosto, identificação, latência, desconexões
+```
+
+Manual: `SIMULATION=0 REAL=1 RUNTIME_MODE=rtsp ENABLE_DEBUG_SNAPSHOT=1 ENABLE_DEBUG_UI=1`, `PRESENCA_CONFIG_OVERLAY=config.tri.yaml,config.classroom.yaml,config.lab_local.yaml`,
+página `http://127.0.0.1:8000/debug/vision`, snapshot `GET /api/v1/live/debug-snapshot`. Veja também `scripts/boot_edge_m2.ps1`.
+Ajuste a câmera no `config.yaml` local (`cameras[].rtsp_url`) **ou** use o overlay `config.lab_local.yaml`; **não commite** a senha nem a troca de webcam.
 
 Testes de unidade: `pytest tests` (esperado: ~374 verdes em `feat/auth-saas-rbac`, 384 em `feat/m2-enrollment-production`).
 Se der `PermissionError` no pytest, use `--basetemp=<pasta nova>`.
