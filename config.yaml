@@ -151,6 +151,7 @@ expression:
   interval_seconds: 1.0
   window_seconds: 8
   minimum_samples: 3
+  inconclusive_hold_seconds: 3.0   # segura a expressao neutra por ate 3 s se o buffer for zerado por gesto de 1 frame
   minimum_confidence: 0.45
   minimum_confidence_positive: 0.50
   minimum_confidence_negative: 0.42
@@ -229,6 +230,7 @@ visual_attention:
 drowsiness:
   possible_after_seconds: 6
   probable_after_seconds: 30   # olhos fechados sozinhos ≥30s → probable
+  obs_invalid_hold_seconds: 3.0   # tolera EAR ambiguo (rosto de frente) por ate 3 s antes de `inconclusive`
   eye_closed_ear_threshold: 0.18  # EAR runtime (fonte única)
   # eye_closed_ratio_threshold: deprecated — não usado pelo motor RT
   minimum_observation_quality: 0.60
