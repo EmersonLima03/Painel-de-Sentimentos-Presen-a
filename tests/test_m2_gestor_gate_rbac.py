@@ -17,10 +17,11 @@ def gate_client(monkeypatch):
     monkeypatch.setenv("SUPABASE_URL", "https://example.supabase.co")
     monkeypatch.setenv("SUPABASE_ANON_KEY", "anon-test")
 
-    # Reset settings cache if any
+    # get_settings() é singleton em módulo (_settings), sem cache_clear: outros testes
+    # já o inicializam. Zera aqui (monkeypatch restaura no teardown) para o gate ler o env acima.
     from app import config
 
-    config.get_settings.cache_clear() if hasattr(config.get_settings, "cache_clear") else None
+    monkeypatch.setattr(config, "_settings", None)
 
     from app.m2_proxy import router
     from fastapi import FastAPI

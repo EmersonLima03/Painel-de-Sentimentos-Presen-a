@@ -2959,7 +2959,13 @@ class RealtimeAnalyticsEngine:
                 "unavailable",
                 "error",
             ) or cache.eyes_unobservable_since is not None
-            if prev_since is not None and geom_keep and face_really_gone:
+            # Punho na cabeça (occlusion_wins): oclusão tem prioridade, sem continuidade.
+            if (
+                prev_since is not None
+                and geom_keep
+                and face_really_gone
+                and result.decision != "occlusion_wins"
+            ):
                 cache.head_down_since = prev_since
             else:
                 cache.head_down_since = None
