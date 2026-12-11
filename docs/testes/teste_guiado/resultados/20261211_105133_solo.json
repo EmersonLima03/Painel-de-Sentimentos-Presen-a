@@ -1,0 +1,39 @@
+{
+  "fase": "solo",
+  "escala_tempo": 1.0,
+  "intervalo_s": 0.25,
+  "criterios": {
+    "latencia_max_s": 3.0,
+    "sustentacao_min": 0.8
+  },
+  "linha_base_abertura_olhos": {},
+  "erros_leitura": 0,
+  "pessoas_max_simultaneas": 1,
+  "eventos_identidade": [
+    {
+      "t": 1796997061.3790545,
+      "evento": "pessoa_nova",
+      "pessoa": "P1"
+    }
+  ],
+  "resumo": [
+    {
+      "cenario": "S8b",
+      "pessoa": "P1",
+      "fala": "Guarde o celular, fora do quadro.",
+      "reacao_s": 0.26,
+      "sustentacao_pct": 100.0,
+      "amostras": 21,
+      "veredito": "APROVADO"
+    },
+    {
+      "cenario": "S9",
+      "pessoa": "P1",
+      "fala": "Fique de cabeça baixa.",
+      "reacao_s": 2.5,
+      "sustentacao_pct": 100.0,
+      "amostras": 30,
+      "veredito": "APROVADO"
+    }
+  ]
+}

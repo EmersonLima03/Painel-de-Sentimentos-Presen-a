@@ -1,0 +1,55 @@
+{
+  "fase": "solo",
+  "escala_tempo": 1.0,
+  "intervalo_s": 0.25,
+  "criterios": {
+    "latencia_max_s": 3.0,
+    "sustentacao_min": 0.8
+  },
+  "linha_base_abertura_olhos": {
+    "P1": 0.2559
+  },
+  "erros_leitura": 0,
+  "pessoas_max_simultaneas": 2,
+  "eventos_identidade": [
+    {
+      "t": 1797000299.2623017,
+      "evento": "pessoa_nova",
+      "pessoa": "P1"
+    },
+    {
+      "t": 1797000335.0469835,
+      "evento": "pessoa_nova",
+      "pessoa": "P2"
+    }
+  ],
+  "resumo": [
+    {
+      "cenario": "S0",
+      "pessoa": "P1",
+      "fala": "Olhe para a câmera, com a cara normal.",
+      "reacao_s": 0.12,
+      "sustentacao_pct": 100.0,
+      "amostras": 31,
+      "veredito": "APROVADO"
+    },
+    {
+      "cenario": "S1",
+      "pessoa": "P1",
+      "fala": "Ponha uma mão no rosto.",
+      "reacao_s": 2.57,
+      "sustentacao_pct": 100.0,
+      "amostras": 30,
+      "veredito": "APROVADO"
+    },
+    {
+      "cenario": "S3",
+      "pessoa": "P1",
+      "fala": "Tire as mãos do rosto.",
+      "reacao_s": 3.87,
+      "sustentacao_pct": 72.7,
+      "amostras": 22,
+      "veredito": "REPROVADO"
+    }
+  ]
+}

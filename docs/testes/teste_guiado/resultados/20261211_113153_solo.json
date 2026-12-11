@@ -1,0 +1,50 @@
+{
+  "fase": "solo",
+  "escala_tempo": 1.0,
+  "intervalo_s": 0.25,
+  "criterios": {
+    "latencia_max_s": 3.0,
+    "sustentacao_min": 0.8
+  },
+  "linha_base_abertura_olhos": {
+    "P1": 0.2494
+  },
+  "erros_leitura": 0,
+  "pessoas_max_simultaneas": 1,
+  "eventos_identidade": [
+    {
+      "t": 1796999467.302239,
+      "evento": "pessoa_nova",
+      "pessoa": "P1"
+    }
+  ],
+  "resumo": [
+    {
+      "cenario": "S0",
+      "pessoa": "P1",
+      "fala": "Olhe para a câmera, com a cara normal.",
+      "reacao_s": 0.14,
+      "sustentacao_pct": 100.0,
+      "amostras": 30,
+      "veredito": "APROVADO"
+    },
+    {
+      "cenario": "S6",
+      "pessoa": "P1",
+      "fala": "Sorria.",
+      "reacao_s": 1.75,
+      "sustentacao_pct": 100.0,
+      "amostras": 31,
+      "veredito": "APROVADO"
+    },
+    {
+      "cenario": "S7",
+      "pessoa": "P1",
+      "fala": "Volte ao normal, sem sorrir.",
+      "reacao_s": 0.06,
+      "sustentacao_pct": 100.0,
+      "amostras": 24,
+      "veredito": "APROVADO"
+    }
+  ]
+}

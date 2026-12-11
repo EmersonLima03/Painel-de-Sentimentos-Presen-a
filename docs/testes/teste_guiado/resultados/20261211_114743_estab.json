@@ -1,0 +1,30 @@
+{
+  "fase": "estab",
+  "escala_tempo": 1.0,
+  "intervalo_s": 0.25,
+  "criterios": {
+    "latencia_max_s": 3.0,
+    "sustentacao_min": 0.8
+  },
+  "linha_base_abertura_olhos": {},
+  "erros_leitura": 0,
+  "pessoas_max_simultaneas": 1,
+  "eventos_identidade": [
+    {
+      "t": 1797000386.7885149,
+      "evento": "pessoa_nova",
+      "pessoa": "P1"
+    }
+  ],
+  "resumo": [
+    {
+      "cenario": "E0",
+      "pessoa": "P1",
+      "fala": "Fique parado, olhando para a câmera, sem mexer e sem falar, por um minuto.",
+      "reacao_s": 0.23,
+      "sustentacao_pct": 85.0,
+      "amostras": 223,
+      "veredito": "APROVADO"
+    }
+  ]
+}

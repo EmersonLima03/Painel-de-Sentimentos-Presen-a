@@ -1,0 +1,59 @@
+{
+  "fase": "solo",
+  "escala_tempo": 1.0,
+  "intervalo_s": 0.25,
+  "criterios": {
+    "latencia_max_s": 3.0,
+    "sustentacao_min": 0.8
+  },
+  "linha_base_abertura_olhos": {
+    "P1": 0.2635
+  },
+  "erros_leitura": 0,
+  "pessoas_max_simultaneas": 1,
+  "eventos_identidade": [
+    {
+      "t": 1797000216.481873,
+      "evento": "pessoa_nova",
+      "pessoa": "P1"
+    }
+  ],
+  "resumo": [
+    {
+      "cenario": "S0",
+      "pessoa": "P1",
+      "fala": "Olhe para a câmera, com a cara normal.",
+      "reacao_s": 0.0,
+      "sustentacao_pct": 100.0,
+      "amostras": 29,
+      "veredito": "APROVADO"
+    },
+    {
+      "cenario": "S3",
+      "pessoa": "P1",
+      "fala": "Tire as mãos do rosto.",
+      "reacao_s": 0.08,
+      "sustentacao_pct": 100.0,
+      "amostras": 23,
+      "veredito": "APROVADO"
+    },
+    {
+      "cenario": "S8",
+      "pessoa": "P1",
+      "fala": "Pegue o celular na mão e mexa nele.",
+      "reacao_s": 1.06,
+      "sustentacao_pct": 100.0,
+      "amostras": 31,
+      "veredito": "APROVADO"
+    },
+    {
+      "cenario": "S8b",
+      "pessoa": "P1",
+      "fala": "Guarde o celular, fora do quadro.",
+      "reacao_s": 1.52,
+      "sustentacao_pct": 100.0,
+      "amostras": 22,
+      "veredito": "APROVADO"
+    }
+  ]
+}
