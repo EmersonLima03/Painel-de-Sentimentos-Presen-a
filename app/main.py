@@ -1281,11 +1281,19 @@ def _draw_overlay_from_cache(frame: np.ndarray, camera_id: str) -> int:
         cv2.putText(
             frame, label2[:56], (x, min(y + h + 16, fh - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (255, 255, 0), 1
         )
-        # face bbox verde
+        # face bbox verde — só se o centro estiver na região da cabeça (evita YuNet FP em caixa/parede)
         fb = t.get("face_bbox")
-        if fb and len(fb) >= 4:
-            fx, fy, fw_, fh_ = int(fb[0] * sx), int(fb[1] * sy), int(fb[2] * sx), int(fb[3] * sy)
-            cv2.rectangle(frame, (fx, fy), (fx + fw_, fy + fh_), (0, 255, 0), 2)
+        if fb and len(fb) >= 4 and pb and len(pb) >= 4:
+            fcx = float(fb[0]) + float(fb[2]) * 0.5
+            fcy = float(fb[1]) + float(fb[3]) * 0.5
+            px, py, pw, ph = float(pb[0]), float(pb[1]), float(pb[2]), float(pb[3])
+            in_person = px <= fcx <= px + pw and py <= fcy <= py + ph
+            rel_y = (fcy - py) / max(ph, 1.0)
+            assoc = t.get("face_person_association") or {}
+            assoc_ok = float(assoc.get("score") or 0.0) >= 0.35 or not assoc
+            if in_person and rel_y <= 0.55 and assoc_ok and float(fb[2]) >= 40 and float(fb[3]) >= 50:
+                fx, fy, fw_, fh_ = int(fb[0] * sx), int(fb[1] * sy), int(fb[2] * sx), int(fb[3] * sy)
+                cv2.rectangle(frame, (fx, fy), (fx + fw_, fy + fh_), (0, 255, 0), 2)
 
     # fallback legado se sem analytics
     if not analytics:

@@ -86,11 +86,13 @@ class PresencePipeline:
         self.periodic_enabled = bool(getattr(settings, "presence_periodic_enabled", True))
         self.active_windows = parse_active_windows(settings.presence_active_windows)
         track_ttl = getattr(settings, "track_ttl_seconds", 2.5)
-        self.tracker = BboxTracker(ttl_seconds=track_ttl, iou_threshold=0.35, max_tracks=16)
         self.single_subject_mode = bool(getattr(settings, "vision_single_subject_mode", False))
         self._aspect_min, self._aspect_max = _face_aspect_limits()
         self.min_face_area_ratio = float(getattr(settings, "vision_min_face_area_ratio", 0.0015) or 0.0015)
         self.vision_max_faces = int(getattr(settings, "vision_max_faces", 12) or 12)
+        # Lab 1p: poucos tracks. Sala: ≥ max_faces para não cortar o 9º/10º no flicker.
+        max_tracks = 8 if self.single_subject_mode else max(24, self.vision_max_faces)
+        self.tracker = BboxTracker(ttl_seconds=track_ttl, iou_threshold=0.35, max_tracks=max_tracks)
 
         # Refino de ROI para melhorar distância/ângulo (Landmarks do Face Mesh).
         # Ativamos só quando o bbox está relativamente pequeno (típico de distância),
@@ -161,6 +163,12 @@ class PresencePipeline:
             maybe_enqueue_lxp_attendance_from_checkin(event)
         except Exception as lxp_err:
             logger.warning("lxp_attendance_enqueue_hook_failed", error=str(lxp_err))
+        try:
+            from app.services.session_persistence import enqueue_session_event_upsert
+
+            enqueue_session_event_upsert(event, lifecycle="open")
+        except Exception as sync_err:
+            logger.warning("session_event_enqueue_hook_failed", error=str(sync_err))
         return event
 
 

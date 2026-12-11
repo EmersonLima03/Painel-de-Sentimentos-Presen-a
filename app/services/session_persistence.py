@@ -27,6 +27,45 @@ def _ts_iso(ts: float | None) -> Optional[str]:
     return datetime.fromtimestamp(float(ts), tz=timezone.utc).isoformat()
 
 
+def _looks_uuid(value: Any) -> bool:
+    text = str(value or "")
+    return len(text) == 36 and text.count("-") == 4
+
+
+def _tenant_for_session(session_id: str | None) -> tuple[str, str]:
+    """Escola/org da aula formal, com fallback para CLOUD_* do ambiente.
+
+    class_session_upsert já envia school_id do lesson_context. Snapshot e
+    session_event precisam da mesma escola: o ingest recusa school_mismatch
+    quando o payload usa o placeholder CLOUD_SCHOOL_ID.
+    """
+    settings = get_settings()
+    org = getattr(settings, "cloud_organization_id", "") or ""
+    school = getattr(settings, "cloud_school_id", "") or ""
+    if not session_id:
+        return org, school
+    db = get_session()
+    try:
+        from app.db.models import ClassSession
+
+        row = db.query(ClassSession).filter(ClassSession.session_id == session_id).first()
+        if not row or not row.metadata_json:
+            return org, school
+        meta = json.loads(row.metadata_json)
+        ctx = meta.get("lesson_context") if isinstance(meta, dict) else None
+        if not isinstance(ctx, dict):
+            return org, school
+        if _looks_uuid(ctx.get("school_id")):
+            school = str(ctx.get("school_id"))
+        if _looks_uuid(ctx.get("organization_id")):
+            org = str(ctx.get("organization_id"))
+        return org, school
+    except Exception:
+        return org, school
+    finally:
+        close_session(db)
+
+
 def enqueue_outbox(event_type: str, event_id: str, payload: Dict[str, Any]) -> bool:
     """Insere no outbox SQLite se ainda não existir (idempotente por event_id)."""
     session = get_session()
@@ -103,8 +142,7 @@ def enqueue_class_session_upsert(
 
 def enqueue_session_event_upsert(event: Dict[str, Any], *, lifecycle: str) -> None:
     settings = get_settings()
-    org = getattr(settings, "cloud_organization_id", "") or ""
-    school = getattr(settings, "cloud_school_id", "") or ""
+    org, school = _tenant_for_session(str(event.get("session_id") or "") or None)
     event_id = str(event.get("event_id") or "")
     if not event_id:
         return
@@ -157,8 +195,7 @@ def enqueue_report_snapshot(
     snapshot_id: str | None = None,
 ) -> None:
     settings = get_settings()
-    org = getattr(settings, "cloud_organization_id", "") or ""
-    school = getattr(settings, "cloud_school_id", "") or ""
+    org, school = _tenant_for_session(session_id)
     captured = captured_at or time.time()
     sid = snapshot_id or hashlib.sha256(
         f"{session_id}:{captured}:{int(is_final)}".encode()

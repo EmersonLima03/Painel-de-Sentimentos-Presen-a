@@ -49,6 +49,7 @@ class EventRepository:
         *,
         event_types: Optional[Union[List[str], tuple]] = None,
         prioritize_types: Optional[Union[List[str], tuple]] = None,
+        prefer_school_id: Optional[str] = None,
     ) -> List[Event]:
         """Retorna eventos pendentes.
 
@@ -62,16 +63,18 @@ class EventRepository:
             types = [t for t in event_types if t]
             if types:
                 q = q.filter(Event.event_type.in_(types))
+        orders = []
         if prioritize_types:
             pri = [t for t in prioritize_types if t]
             if pri:
                 whens = [(Event.event_type == t, i) for i, t in enumerate(pri)]
-                q = q.order_by(case(*whens, else_=len(pri)), Event.created_at.asc())
-            else:
-                q = q.order_by(Event.created_at.asc())
-        else:
-            q = q.order_by(Event.created_at.asc())
-        return q.limit(limit).all()
+                orders.append(case(*whens, else_=len(pri)))
+        if prefer_school_id:
+            orders.append(
+                case((Event.payload_json.contains(prefer_school_id), 0), else_=1)
+            )
+        orders.append(Event.created_at.asc())
+        return q.order_by(*orders).limit(limit).all()
 
     def get_outbox_lane_stats(self) -> dict:
         """Contagens pending por lane (product / lxp / telemetry / ignored)."""

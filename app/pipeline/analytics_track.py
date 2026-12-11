@@ -642,6 +642,11 @@ class RealtimeAnalyticsEngine:
         l_iv = float(getattr(self.settings, "analytics_landmarks_interval_seconds", 0.5) or 0.5)
         e_iv = float(getattr(self.settings, "expression_interval_seconds", 1.0) or 1.0)
         a_iv = float(getattr(self.settings, "visual_attention_interval_seconds", 0.5) or 0.5)
+        # Fairness N pessoas: limita inferências de expressão síncronas por tick
+        # (reusa hsemotion_max_batch; default sala = 10 via config.classroom.yaml).
+        self._expr_slots_left = int(
+            getattr(self.settings, "expression_hsemotion_max_batch", 10) or 10
+        )
 
         from datetime import datetime, timezone
         from app.vision.tracking_types import FaceTrack, PersonTrack
@@ -1085,10 +1090,18 @@ class RealtimeAnalyticsEngine:
                         )
                         cache.last_expression_ts = now
                 elif now - cache.last_expression_ts >= e_iv:
-                    te0 = time.perf_counter()
-                    cache.expression = self._compute_expression(crop, cache, now)
-                    cache.latencies_ms["expression"] = round((time.perf_counter() - te0) * 1000.0, 2)
-                    cache.last_expression_ts = now
+                    slots = int(getattr(self, "_expr_slots_left", 10) or 0)
+                    if slots <= 0:
+                        # Mantém expressão anterior; não avança ts → prioridade no próximo tick
+                        pass
+                    else:
+                        self._expr_slots_left = slots - 1
+                        te0 = time.perf_counter()
+                        cache.expression = self._compute_expression(crop, cache, now)
+                        cache.latencies_ms["expression"] = round(
+                            (time.perf_counter() - te0) * 1000.0, 2
+                        )
+                        cache.last_expression_ts = now
             else:
                 cache.expression = {"status": "disabled"}
 

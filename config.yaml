@@ -53,7 +53,8 @@ vision:
   min_face_area_ratio: 0.0005   # rostos pequenos no stream do DVR
   face_aspect_min: 0.45         # bbox mais largo/estreito (ângulo de cima)
   face_aspect_max: 1.55
-  single_subject_mode: true     # webcam TRI 1 pessoa — só a maior face
+  # Lab TRI 1 pessoa. Sala N pessoas: overlay config.classroom.yaml (false).
+  single_subject_mode: true
   insightface_det_size: 960
   insightface_min_det_score: 0.50
   mediapipe_min_confidence: 0.55

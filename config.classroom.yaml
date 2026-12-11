@@ -1,0 +1,32 @@
+# =============================================================================
+# Perfil SALA multi-pessoa (overlay)
+# =============================================================================
+# Usar COM o TRI (mesmas regras de sinal), destravando N rostos:
+#
+#   $env:PRESENCA_CONFIG_OVERLAY = "config.tri.yaml,config.classroom.yaml"
+#   $env:RUNTIME_MODE = "rtsp"
+#
+# Lab 1 pessoa (baseline TRI): use só config.tri.yaml — single_subject permanece
+# true no config.yaml base.
+# =============================================================================
+
+vision:
+  single_subject_mode: false
+  # Folga para ~10 pessoas + tracks transitórios (flicker/órfãos).
+  max_faces: 20
+  # Sala lotada: rostos menores / ângulo — menos agressivo que o lab anti-parede.
+  yunet_score_threshold: 0.45
+  min_face_area_ratio: 0.00025
+  presence:
+    min_face_size: 28
+
+expression:
+  # Até ~10 rostos na mesma USB (perto). Com VGAF async; com fer_onnx limita
+  # quantas inferências síncronas por tick de analytics (fairness).
+  hsemotion_max_batch: 10
+
+person_tracking:
+  # YOLO/ByteTrack: lab usa 0.50 para cortar parede; sala precisa ver gente atrás.
+  minimum_detection_confidence: 0.35
+  weak_max_time_lost_seconds: 3.5
+  bytetrack_yaml: data/trackers/bytetrack_classroom.yaml

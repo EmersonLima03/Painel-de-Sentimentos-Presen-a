@@ -87,6 +87,62 @@ def test_exclude_unidentified_short_presence_c1():
     assert agg.report_students() == []
 
 
+def test_exclude_unidentified_even_with_long_presence():
+    """Na sala só entram cadastrados — PN com tempo longo não polui o Por aluno."""
+    agg = SessionAggregator()
+    for _ in range(40):
+        agg.ingest_live_state(
+            {"tracks": [_track(tid="ghost", sid=None, name="Pessoa não identificada")], "live_event_buffer": []},
+            visible_count=1,
+        )
+    for _ in range(5):
+        agg.ingest_live_state(
+            {"tracks": [_track(tid="t1", sid="a1", name="Amanda")], "live_event_buffer": []},
+            visible_count=1,
+        )
+    students = agg.report_students()
+    assert len(students) == 1
+    assert students[0]["full_name"] == "Amanda"
+    assert all(s.get("student_id") for s in students)
+
+
+def test_collapse_duplicate_display_names():
+    """Dois student_id com o mesmo nome viram uma linha (soma o tempo)."""
+    agg = SessionAggregator()
+    for _ in range(6):
+        agg.ingest_live_state(
+            {"tracks": [_track(tid="t1", sid="em-a", name="Emerson Lima")], "live_event_buffer": []},
+            visible_count=1,
+        )
+    for _ in range(10):
+        agg.ingest_live_state(
+            {"tracks": [_track(tid="t2", sid="em-b", name="Emerson Lima")], "live_event_buffer": []},
+            visible_count=1,
+        )
+    students = agg.report_students()
+    assert len(students) == 1
+    assert students[0]["full_name"] == "Emerson Lima"
+    assert students[0]["presence_seconds"] > 0
+
+
+def test_exclude_placeholder_name_even_with_student_id():
+    agg = SessionAggregator()
+    for _ in range(8):
+        agg.ingest_live_state(
+            {
+                "tracks": [
+                    _track(tid="t1", sid="p05", name="Pessoa não identificada"),
+                    _track(tid="t2", sid="a1", name="Amanda"),
+                ],
+                "live_event_buffer": [],
+            },
+            visible_count=2,
+        )
+    students = agg.report_students()
+    assert len(students) == 1
+    assert students[0]["full_name"] == "Amanda"
+
+
 def test_keep_identified_zero_observable_c1():
     agg = SessionAggregator()
     for _ in range(5):
@@ -312,3 +368,83 @@ def test_distant_eye_episodes_remain_separate():
     cats = {c["category_id"]: c for c in result["students"][0]["time_by_category"]}
     assert cats["eyes"]["occurrence_count"] == 2
     assert cats["eyes"]["total_seconds"] == 70.0
+
+
+def test_sticky_identity_avoids_unidentified_ghost():
+    """Flicker sem student_id no mesmo track não cria 'Pessoa não identificada'."""
+    agg = SessionAggregator()
+    for _ in range(6):
+        agg.ingest_live_state(
+            {"tracks": [_track(tid="cam-web-person-001", sid="em1", name="Emerson")], "live_event_buffer": []},
+            visible_count=1,
+        )
+    for _ in range(8):
+        agg.ingest_live_state(
+            {
+                "tracks": [
+                    _track(tid="cam-web-person-001", sid=None, name="Pessoa não identificada")
+                ],
+                "live_event_buffer": [],
+            },
+            visible_count=1,
+        )
+    students = agg.report_students()
+    assert len(students) == 1
+    assert students[0]["full_name"] == "Emerson"
+    assert students[0]["student_id"] == "em1"
+    assert all(s.get("student_id") for s in students)
+
+
+def test_reconcile_orphan_track_after_late_identify():
+    """Tempo acumulado como track:* funde no aluno quando a identidade chega depois."""
+    agg = SessionAggregator()
+    for _ in range(12):
+        agg.ingest_live_state(
+            {
+                "tracks": [
+                    _track(tid="cam-web-person-001", sid=None, name="Pessoa não identificada")
+                ],
+                "live_event_buffer": [],
+            },
+            visible_count=1,
+        )
+    assert any(k.startswith("track:") for k in agg.persons)
+    for _ in range(4):
+        agg.ingest_live_state(
+            {"tracks": [_track(tid="cam-web-person-001", sid="em1", name="Emerson")], "live_event_buffer": []},
+            visible_count=1,
+        )
+    students = agg.report_students()
+    assert len(students) == 1
+    assert students[0]["full_name"] == "Emerson"
+    assert students[0]["presence_seconds"] > 0
+    assert not any(k.startswith("track:") for k in agg.persons)
+
+
+def test_three_students_stable_order_no_ghost():
+    """Três identificados: ordem estável e sem fantasma intercalando Emerson/Junio."""
+    agg = SessionAggregator()
+    tracks_named = [
+        _track(tid="t1", sid="a1", name="Amanda"),
+        _track(tid="t2", sid="e1", name="Emerson"),
+        _track(tid="t3", sid="j1", name="Junio"),
+    ]
+    for _ in range(5):
+        agg.ingest_live_state({"tracks": tracks_named, "live_event_buffer": []}, visible_count=3)
+    # Emerson pisca sem id no mesmo track
+    for _ in range(5):
+        agg.ingest_live_state(
+            {
+                "tracks": [
+                    tracks_named[0],
+                    _track(tid="t2", sid=None, name="Pessoa não identificada"),
+                    tracks_named[2],
+                ],
+                "live_event_buffer": [],
+            },
+            visible_count=3,
+        )
+    students = agg.report_students()
+    names = [s["full_name"] for s in students]
+    assert names == ["Amanda", "Emerson", "Junio"]
+    assert len(students) == 3

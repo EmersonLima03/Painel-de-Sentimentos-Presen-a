@@ -170,11 +170,18 @@ class PersonRecord:
         }
 
 
+# Se o live perde student_id por alguns segundos (body_continuity / flicker),
+# mantém o aluno no mesmo track para não criar "Pessoa não identificada" fantasma.
+STICKY_IDENTITY_SECONDS = 45.0
+
+
 @dataclass
 class SessionAggregator:
     started_at: float = field(default_factory=time.time)
     persons: Dict[str, PersonRecord] = field(default_factory=dict)
     track_to_person: Dict[str, str] = field(default_factory=dict)
+    # tid -> {student_id, full_name, at}
+    track_sticky_identity: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     processed_event_ids: set = field(default_factory=set)
     peak_visible: int = 0
     last_ingest_at: float = 0.0
@@ -183,6 +190,7 @@ class SessionAggregator:
         self.started_at = started_at or time.time()
         self.persons.clear()
         self.track_to_person.clear()
+        self.track_sticky_identity.clear()
         self.processed_event_ids.clear()
         self.peak_visible = 0
         self.last_ingest_at = 0.0
@@ -199,6 +207,55 @@ class SessionAggregator:
         if tid in self.track_to_person:
             return self.track_to_person[tid]
         return f"track:{tid}"
+
+    def _apply_sticky_identity(
+        self,
+        *,
+        track_id: Optional[str],
+        student_id: Optional[str],
+        full_name: Optional[str],
+        now: float,
+    ) -> Tuple[Optional[str], Optional[str]]:
+        tid = str(track_id) if track_id else None
+        if tid and student_id:
+            self.track_sticky_identity[tid] = {
+                "student_id": str(student_id),
+                "full_name": full_name,
+                "at": float(now),
+            }
+            return str(student_id), full_name
+        if tid and not student_id:
+            sticky = self.track_sticky_identity.get(tid)
+            if sticky and (float(now) - float(sticky.get("at") or 0)) <= STICKY_IDENTITY_SECONDS:
+                sid = str(sticky.get("student_id") or "") or None
+                name = full_name
+                if not name or name == "Pessoa não identificada":
+                    name = sticky.get("full_name") or name
+                if sid:
+                    sticky["at"] = float(now)
+                    return sid, name
+        return student_id, full_name
+
+    def _reconcile_track_orphans(self) -> None:
+        """Fundir track:* órfãos quando o track já aponta para um student:."""
+        for key in list(self.persons.keys()):
+            if not str(key).startswith("track:"):
+                continue
+            tid = str(key).split(":", 1)[-1]
+            target = self.track_to_person.get(tid)
+            if target and str(target).startswith("student:") and target in self.persons:
+                self._merge_person_into(key, target)
+                continue
+            sticky = self.track_sticky_identity.get(tid)
+            if sticky and sticky.get("student_id"):
+                student_key = f"student:{sticky['student_id']}"
+                self._get_or_create(
+                    student_key,
+                    student_id=str(sticky["student_id"]),
+                    full_name=sticky.get("full_name"),
+                    track_id=tid,
+                )
+                self._merge_person_into(key, student_key)
 
     def _get_or_create(
         self,
@@ -275,6 +332,12 @@ class SessionAggregator:
         delta_seconds: float,
         now: float,
     ) -> None:
+        student_id, full_name = self._apply_sticky_identity(
+            track_id=track_id,
+            student_id=student_id,
+            full_name=full_name,
+            now=now,
+        )
         if track_id and student_id:
             person_key = self._maybe_merge_track_to_student(str(track_id), str(student_id))
         else:
@@ -460,12 +523,20 @@ class SessionAggregator:
             self.ingest_event(ev, now)
 
     def report_students(self) -> List[dict]:
+        self._reconcile_track_orphans()
         out: List[dict] = []
         for rec in self.persons.values():
             if not rec.student_id and rec.presence_seconds < MIN_PRESENCE_EXCLUDE_SECONDS:
                 continue
             out.append(rec.to_report_dict())
-        out.sort(key=lambda x: (x.get("full_name") or "").lower())
+        # Identificados primeiro; ordem estável por nome (evita “piscar” Emerson/Junio).
+        out.sort(
+            key=lambda x: (
+                0 if x.get("student_id") else 1,
+                (x.get("full_name") or "").lower(),
+                str(x.get("person_key") or ""),
+            )
+        )
         return out
 
     def class_time_by_category(self, students: List[dict]) -> List[dict]:

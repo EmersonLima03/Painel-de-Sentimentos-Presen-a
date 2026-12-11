@@ -167,9 +167,11 @@ class PipelineOrchestrator:
         self._engagement_model_version: str = "eng-v0"
         self._executor = ThreadPoolExecutor(max_workers=6, thread_name_prefix="edge-vision")
         self._presence_busy: Dict[str, bool] = {}
+        self._analytics_busy: Dict[str, bool] = {}
         self._analytics_engine = None
         self._analytics_tracks: Dict[str, List[dict]] = {}
         self.last_analytics_sample: Dict[str, float] = {}
+        self.last_live_heartbeat: Dict[str, float] = {}
         self._analytics_counts: Dict[str, dict] = {}
         self._person_trackers: Dict[str, object] = {}
         self._overlay_person_tracks: Dict[str, List[dict]] = {}
@@ -640,6 +642,9 @@ class PipelineOrchestrator:
     def _run_analytics_sync(self, camera_id: str, frame: np.ndarray) -> None:
         """Person tracks + faces → analytics. Não altera presença."""
         try:
+            # Só marca tamanho do frame (escala do overlay).
+            self._stamp_overlay_frame(camera_id, frame)
+
             eng = self._ensure_analytics_engine()
             matches = self.get_overlay_matches(camera_id)
             boxes = self.get_overlay_boxes(camera_id)
@@ -770,6 +775,8 @@ class PipelineOrchestrator:
             self.publish_live_debug(camera_id)
         except Exception as e:
             logger.warning("analytics_sync_error", camera_id=camera_id, error=str(e))
+        finally:
+            self._analytics_busy[camera_id] = False
 
     def get_overlay_source_size(self, camera_id: str) -> Optional[tuple]:
         return self._overlay_source_size.get(camera_id)
@@ -777,6 +784,14 @@ class PipelineOrchestrator:
     def _stamp_overlay_frame(self, camera_id: str, frame: np.ndarray) -> None:
         h, w = frame.shape[:2]
         self._overlay_source_size[camera_id] = (w, h)
+
+    def _heartbeat_live_debug(self, camera_id: str) -> None:
+        """Republica último estado para o UI não marcar atraso só porque o executor enfileirou."""
+        try:
+            if self._analytics_tracks.get(camera_id) is not None:
+                self.publish_live_debug(camera_id)
+        except Exception as e:
+            logger.debug("live_heartbeat_error", camera_id=camera_id, error=str(e))
 
     @staticmethod
     def _enrich_match_display(m: dict) -> dict:
@@ -1175,14 +1190,24 @@ class PipelineOrchestrator:
                     analytics_iv = float(
                         getattr(self.settings, "analytics_quality_interval_seconds", 0.5) or 0.5
                     )
-                    if now - self.last_analytics_sample.get(camera_id, 0) >= analytics_iv:
+                    if (
+                        not self._analytics_busy.get(camera_id)
+                        and now - self.last_analytics_sample.get(camera_id, 0) >= analytics_iv
+                    ):
                         self.last_analytics_sample[camera_id] = now
+                        self._analytics_busy[camera_id] = True
                         loop.run_in_executor(
                             self._executor,
                             self._run_analytics_sync,
                             camera_id,
                             latest.copy(),
                         )
+
+                    # Heartbeat no loop async (não compete com o executor de visão).
+                    if now - self.last_live_heartbeat.get(camera_id, 0) >= 1.0:
+                        self.last_live_heartbeat[camera_id] = now
+                        if self._analytics_tracks.get(camera_id) is not None:
+                            self._heartbeat_live_debug(camera_id)
 
                 await asyncio.sleep(frame_interval)
 

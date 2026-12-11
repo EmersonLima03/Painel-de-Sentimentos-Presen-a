@@ -1,11 +1,16 @@
 # =============================================================================
 # Perfil TRI — Emoções + Dashboard (overlay)
 # =============================================================================
-# NÃO substitui config.yaml. Ativar assim (PowerShell, na pasta Presenca):
+# NÃO substitui config.yaml. Ativar assim (PowerShell, na pasta do Edge):
 #
-#   $env:PRESENCA_CONFIG_OVERLAY = "config.tri.yaml"
+#   Lab 1 pessoa (baseline TRI):
+#     $env:PRESENCA_CONFIG_OVERLAY = "config.tri.yaml"
+#   Sala multi-pessoa (3–10):
+#     $env:PRESENCA_CONFIG_OVERLAY = "config.tri.yaml,config.classroom.yaml"
 #   $env:RUNTIME_MODE = "rtsp"   # ou "demo"
 #   python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+#
+# Ver docs/CHECKLIST_SALA_MULTI_PESSOA.md
 #
 # Contrato ✅ 2026-08-03 EX+/EX=: emotion_backend=fer_onnx + smile_boost_enabled.
 # VGAF (hsemotion_vgaf) fica experimental — reativar após smoke EX+ e reteste EX−.

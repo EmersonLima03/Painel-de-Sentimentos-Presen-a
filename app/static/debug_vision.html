@@ -299,7 +299,7 @@ async function api(path, opts = {}) {
   if (ct.includes("application/json")) return r.json();
   return r.text();
 }
-const POLL_MS = 1500;
+const POLL_MS = 400;
 
 const IDENTITY_STATE = {
   face_confirmed: { label: "Identidade confirmada pelo rosto", color: "green" },
@@ -436,11 +436,17 @@ function moduleStatusLabel(st) {
   return st || "—";
 }
 
-let freshnessState = { consecutiveFails: 0, lastValidAt: null, lastData: null, wasUnavailable: false };
+let freshnessState = {
+  consecutiveFails: 0,
+  lastValidAt: null,
+  lastData: null,
+  wasUnavailable: false,
+  uiState: "live",
+};
 let activeTechPane = "rastreamento";
 
 /** Suavização só na UI — não altera snapshot/API. */
-const UI_SMOOTH = { holdMs: 4000, confirmBadPolls: 3 };
+const UI_SMOOTH = { holdMs: 1200, confirmBadPolls: 2 };
 const smoothCache = Object.create(null);
 
 function trackKey(t) {
@@ -556,16 +562,32 @@ function holdTag(smoothed) {
 }
 
 function computeFreshness(data, fetchOk) {
+  // Limiares alinhados ao cadence real do analytics (~0.5–1s, spikes até ~5s).
+  // Histerese evita oscilar a cada poll entre "Operando normalmente" e "Leve atraso".
+  const LIVE_ENTER = 1.5;
+  const LIVE_HOLD = 2.5;
+  const DELAYED_HOLD = 6.0;
   const now = Date.now() / 1000;
   if (!fetchOk) {
     freshnessState.consecutiveFails += 1;
-    if (freshnessState.consecutiveFails >= 3) return "unavailable";
+    if (freshnessState.consecutiveFails >= 3) {
+      freshnessState.uiState = "unavailable";
+      return "unavailable";
+    }
     if (freshnessState.lastValidAt) {
       const age = now - freshnessState.lastValidAt;
-      if (age > 4 * (POLL_MS / 1000)) return "stale";
-      if (age > 2 * (POLL_MS / 1000)) return "delayed";
+      if (age > DELAYED_HOLD) {
+        freshnessState.uiState = "stale";
+        return "stale";
+      }
+      if (age > LIVE_HOLD) {
+        freshnessState.uiState = "delayed";
+        return "delayed";
+      }
     }
-    return freshnessState.consecutiveFails >= 1 ? "delayed" : "unavailable";
+    const fb = freshnessState.consecutiveFails >= 1 ? "delayed" : "unavailable";
+    freshnessState.uiState = fb;
+    return fb;
   }
   freshnessState.consecutiveFails = 0;
   const updated = Number(data.updated_at || 0);
@@ -573,14 +595,23 @@ function computeFreshness(data, fetchOk) {
   freshnessState.lastData = data;
   const age = updated ? now - updated : 999;
   const tracks = data.tracks || [];
+  const prev = freshnessState.uiState || "live";
   let state;
   if (freshnessState.wasUnavailable) {
     state = "recovering";
     freshnessState.wasUnavailable = false;
-  } else if (age <= 2 * (POLL_MS / 1000)) state = "live";
-  else if (age <= 4 * (POLL_MS / 1000)) state = "delayed";
-  else state = "stale";
+  } else if (prev === "delayed" || prev === "stale") {
+    if (age <= LIVE_ENTER) state = "live";
+    else if (age <= DELAYED_HOLD) state = "delayed";
+    else state = "stale";
+  } else {
+    // live / recovering / no_tracks: só sai de live depois de LIVE_HOLD
+    if (age <= LIVE_HOLD) state = "live";
+    else if (age <= DELAYED_HOLD) state = "delayed";
+    else state = "stale";
+  }
   if (state === "live" && displayableTracks(tracks).length === 0) state = "no_tracks";
+  freshnessState.uiState = state === "no_tracks" ? "live" : state;
   return state;
 }
 

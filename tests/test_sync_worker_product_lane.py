@@ -349,6 +349,156 @@ def test_idempotent_second_sync_noop(db_session):
     assert len(client.sent) == 1
 
 
+GOOD_SCHOOL = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1"
+PLACEHOLDER_SCHOOL = "22222222-2222-2222-2222-222222222222"
+
+
+def test_snapshot_and_session_event_use_lesson_school(db_session):
+    """CLOUD_SCHOOL_ID placeholder não pode vencer o school_id da aula formal."""
+    from app.config import get_settings
+    from app.db.models import ClassSession
+    from app.services.session_persistence import (
+        enqueue_report_snapshot,
+        enqueue_session_event_upsert,
+    )
+
+    settings = get_settings()
+    object.__setattr__(settings, "cloud_school_id", PLACEHOLDER_SCHOOL)
+    object.__setattr__(
+        settings, "cloud_organization_id", "11111111-1111-1111-1111-111111111111"
+    )
+    sid = "11111111-2222-4333-8444-555555555555"
+    db_session.add(
+        ClassSession(
+            session_id=sid,
+            school_id="1",
+            room_id="room",
+            device_id="edge-001",
+            status="active",
+            metadata_json=json.dumps(
+                {
+                    "lesson_context": {
+                        "school_id": GOOD_SCHOOL,
+                        "organization_id": "11111111-1111-1111-1111-111111111111",
+                        "lesson_occurrence_id": "d63f6619-6220-47ef-81fe-f24f8a5d37b3",
+                    }
+                }
+            ),
+        )
+    )
+    db_session.commit()
+
+    enqueue_report_snapshot(session_id=sid, report={"attention_index": 0.9}, captured_at=1000.0)
+    enqueue_session_event_upsert(
+        {
+            "event_id": "chk-1",
+            "session_id": sid,
+            "event_type": "attendance_checkin",
+            "student_id": "p01",
+            "started_at": 1000.0,
+            "confidence": 0.76,
+        },
+        lifecycle="open",
+    )
+    db_session.expire_all()
+    rows = (
+        db_session.query(Event)
+        .filter(Event.event_type.in_(["session_report_snapshot", "session_event_upsert"]))
+        .all()
+    )
+    assert len(rows) == 2
+    for row in rows:
+        payload = json.loads(row.payload_json)
+        blob = json.dumps(payload)
+        assert GOOD_SCHOOL in blob
+        assert PLACEHOLDER_SCHOOL not in blob
+        assert "embedding" not in blob
+    event = next(r for r in rows if r.event_type == "session_event_upsert")
+    body = json.loads(event.payload_json)["session_event"]
+    assert body["event_type"] == "attendance_checkin"
+    assert body["session_id"] == sid
+    assert body["student_id"] is None
+    assert body["payload"]["edge_student_key"] == "p01"
+
+
+def test_valid_school_not_blocked_by_historical_mismatch(db_session):
+    """Snapshots antigos com outra escola permanecem pending e não bloqueiam o novo."""
+    base = datetime(2026, 9, 23, 14, 0, 0)
+    sent = Event(
+        event_id="session:known:ended",
+        event_type="class_session_upsert",
+        payload_json=json.dumps(
+            {
+                "event_id": "session:known:ended",
+                "event_type": "class_session_upsert",
+                "session": {"id": "sess-known", "school_id": GOOD_SCHOOL},
+            }
+        ),
+        status="sent",
+        created_at=base,
+        sent_at=base,
+        retries=0,
+    )
+    db_session.add(sent)
+    db_session.commit()
+    for i in range(12):
+        _insert(
+            db_session,
+            event_id=f"old-snap-{i}",
+            event_type="session_report_snapshot",
+            created_at=base + timedelta(seconds=i),
+            payload={
+                "event_id": f"old-snap-{i}",
+                "event_type": "session_report_snapshot",
+                "snapshot": {"school_id": PLACEHOLDER_SCHOOL, "session_id": "old"},
+            },
+        )
+    _insert(
+        db_session,
+        event_id="new-snap",
+        event_type="session_report_snapshot",
+        created_at=base + timedelta(days=5),
+        payload={
+            "event_id": "new-snap",
+            "event_type": "session_report_snapshot",
+            "snapshot": {"school_id": GOOD_SCHOOL, "session_id": "new-session"},
+        },
+    )
+    _insert(
+        db_session,
+        event_id="new-evt",
+        event_type="session_event_upsert",
+        created_at=base + timedelta(days=5, seconds=1),
+        payload={
+            "event_id": "new-evt",
+            "event_type": "session_event_upsert",
+            "session_event": {
+                "school_id": GOOD_SCHOOL,
+                "session_id": "new-session",
+                "event_type": "attendance_checkin",
+            },
+        },
+    )
+
+    client = FakeClient()
+    worker = SyncWorker(client=client)
+    worker.batch_size = 10
+    worker.retry_backoff = 0
+    asyncio.run(worker.sync_batch())
+
+    sent_ids = {p["event_id"] for p in client.sent}
+    assert sent_ids == {"new-evt", "new-snap"}
+    db_session.expire_all()
+    old_pending = (
+        db_session.query(Event)
+        .filter(Event.event_id.like("old-snap-%"), Event.status == "pending")
+        .count()
+    )
+    assert old_pending == 12
+    assert db_session.query(Event).filter(Event.event_id == "new-snap").one().status == "sent"
+    assert db_session.query(Event).filter(Event.event_id == "new-evt").one().status == "sent"
+
+
 def test_outbox_lane_stats(db_session):
     base = datetime(2026, 9, 5, 13, 0, 0)
     _insert(db_session, event_id="s1", event_type="class_session_upsert", created_at=base)

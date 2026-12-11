@@ -102,7 +102,33 @@ class SyncWorker:
             event_types=CLOUD_MVP_SYNCABLE_TYPES,
             prioritize_types=CLOUD_MVP_PRIORITY_ORDER,
             lane="product",
+            prefer_school_id=self._school_already_accepted(session),
         )
+
+    def _school_already_accepted(self, session) -> Optional[str]:
+        """Escola do último class_session_upsert já aceito pelo ingest.
+
+        Snapshots antigos com outra escola permanecem pending e não ocupam
+        o lote enquanto houver payload da escola que o dispositivo já enviou.
+        """
+        from app.db.models import Event
+
+        row = (
+            session.query(Event)
+            .filter(Event.event_type == "class_session_upsert", Event.status == "sent")
+            .order_by(Event.sent_at.desc(), Event.created_at.desc())
+            .first()
+        )
+        if row is None or not row.payload_json:
+            return None
+        try:
+            payload = json.loads(row.payload_json)
+        except Exception:
+            return None
+        school = str((payload.get("session") or {}).get("school_id") or "")
+        if len(school) == 36 and school.count("-") == 4:
+            return school
+        return None
 
     async def _sync_lane(
         self,
@@ -111,6 +137,7 @@ class SyncWorker:
         event_types: Sequence[str],
         prioritize_types: Sequence[str],
         lane: str,
+        prefer_school_id: Optional[str] = None,
     ) -> None:
         event_repo = EventRepository(session)
 
@@ -118,7 +145,16 @@ class SyncWorker:
             limit=self.batch_size,
             event_types=list(event_types),
             prioritize_types=list(prioritize_types),
+            prefer_school_id=prefer_school_id,
         )
+        if prefer_school_id:
+            matched = [
+                event
+                for event in pending_events
+                if prefer_school_id in (event.payload_json or "")
+            ]
+            if matched:
+                pending_events = matched
 
         if not pending_events:
             return

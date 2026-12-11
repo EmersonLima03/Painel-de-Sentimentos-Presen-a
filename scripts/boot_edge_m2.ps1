@@ -310,6 +310,15 @@ Write-Host "M2_PUBLIC_BASE_URL=$($env:M2_PUBLIC_BASE_URL)" -ForegroundColor Gree
 
 $env:M2_UPSTREAM_URL = if ($env:M2_UPSTREAM_URL) { $env:M2_UPSTREAM_URL } else { "http://127.0.0.1:$M2Port" }
 $env:M2_POC_TEST_HOOKS = "0"
+# Overlay TRI + sala multi-pessoa (single_subject off). Lab 1p: só config.tri.yaml
+# ver docs/CHECKLIST_SALA_MULTI_PESSOA.md e docs/VALORES_CONGELADOS_LIVE_20260914.md
+if (-not $env:PRESENCA_CONFIG_OVERLAY -or -not $env:PRESENCA_CONFIG_OVERLAY.Trim()) {
+    $env:PRESENCA_CONFIG_OVERLAY = "config.tri.yaml,config.classroom.yaml"
+}
+Write-Host "PRESENCA_CONFIG_OVERLAY=$($env:PRESENCA_CONFIG_OVERLAY)" -ForegroundColor Green
+if (-not $env:RUNTIME_MODE -or -not $env:RUNTIME_MODE.Trim()) {
+    $env:RUNTIME_MODE = "rtsp"
+}
 # M2 WorkingDirectory is modulo2_poc — relative ./data/dulino_edge.db would miss Edge schema.
 # Force absolute SQLITE_PATH so promote writes face_embeddings into the same DB as Edge/matcher.
 $sqliteAbs = Join-Path $Root "data\dulino_edge.db"
