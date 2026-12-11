@@ -1,0 +1,14 @@
+# Dependências do backend HSEmotion VGAF (agora default de emoção).
+# Preferir instalar via requirements.txt principal.
+# Mantido para ambientes que só precisam do pacote experimental legado.
+#
+# IMPORTANTE: FaceNet/torch quebram com NumPy 2.x — use o pin do requirements.txt:
+#   numpy==1.26.4   (numpy<2)
+#
+# Compatibilidade: hsemotion 0.3.x exige timm 0.9.x (timm 1.x quebra DepthwiseSeparableConv).
+#
+#   .\venv\Scripts\python.exe -m pip install -r requirements-hsemotion-vgaf-experimental.txt
+
+numpy>=1.26.0,<2
+hsemotion==0.3.0
+timm==0.9.16

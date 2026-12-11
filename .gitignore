@@ -105,3 +105,13 @@ experiments/smoke_e2e_sentimentos/modulo2_poc/.env.*
 !experiments/smoke_e2e_sentimentos/modulo2_poc/.env.example
 experiments/smoke_e2e_sentimentos/modulo2_poc/models/**
 !experiments/smoke_e2e_sentimentos/modulo2_poc/models/.gitkeep
+
+# ---------------------------------------------------------------------------
+# Limpeza controlada 2026-09-22 — labs pesados / artefatos (nunca commit)
+# ---------------------------------------------------------------------------
+.wrangler/
+experiments/scenario_i_ai/
+experiments/ex_emotion_model_benchmark/
+experiments/tri_manual_videos/input/
+experiments/tri_live_monitor/output/
+results/

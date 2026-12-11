@@ -21,8 +21,7 @@ cameras:
   # Alternativa fixa: "0", "1", "2"… Confira /cameras/devices?as_html=1 (uvicorn parado).
   - camera_id: cam-web
     room_id: DEV
-    # "2" = XWF-1080P USB (confirmado 2026-09-03: 1920x1080, mean~131, std~71).
-    # idx=0=notebook integrada (escura quando em uso), idx=1=Iriun/720p.
+    # XWF-1080P USB (2026-09-17: idx=2, 1920x1080). idx=0 notebook escuro; idx=1 Iriun.
     rtsp_url: "2"
     webcam_width: 1920
     webcam_height: 1080

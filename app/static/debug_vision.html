@@ -347,17 +347,26 @@ const HEAD_STATE = {
 };
 const OCCLUSION_STATE = {
   none: "Sem oclusão facial",
-  possible_face_occlusion_by_hand: "Possível oclusão / rosto não observável",
-  persistent_possible_face_occlusion: "Rosto não observável (persistente)",
+  possible_face_occlusion_by_hand: "Estado: possível oclusão por mão",
+  persistent_possible_face_occlusion: "Estado: oclusão persistente (pré-evento)",
 };
 const EVENT_TYPE_PT = {
-  face_occluded_persistent: "Rosto coberto / não observável",
-  head_down_persistent: "Cabeça baixa prolongada",
-  low_visual_attention: "Atenção visual baixa",
-  possible_drowsiness: "Possíveis sinais de sonolência",
-  probable_drowsiness: "Sinais mais consistentes de sonolência",
-  possible_phone_interaction: "Possível interação com celular",
-  probable_phone_interaction: "Provável interação com celular",
+  face_occluded_persistent: "Rosto parcialmente coberto",
+  head_down_persistent: "Cabeça baixa / apoiada",
+  low_visual_attention: "Baixa atenção visual",
+  possible_drowsiness: "Olhos parcialmente fechados",
+  probable_drowsiness: "Olhos fechados por período prolongado",
+  possible_phone_interaction: "Possível uso de celular",
+  probable_phone_interaction: "Uso de celular",
+};
+const EVENT_LAYER = {
+  face_occluded_persistent: "evento",
+  head_down_persistent: "evento",
+  low_visual_attention: "indicador derivado",
+  possible_drowsiness: "evento",
+  probable_drowsiness: "evento",
+  possible_phone_interaction: "evento",
+  probable_phone_interaction: "evento",
 };
 const OBS_QUALITY_STATUS = {
   observable: { label: "Boa", color: "green", note: "Imagem adequada para análise" },
@@ -755,6 +764,8 @@ function renderImportantEvents(tracks, fr) {
       if (!["face_occluded_persistent", "head_down_persistent", "low_visual_attention", "possible_drowsiness", "probable_drowsiness", "possible_phone_interaction", "probable_phone_interaction"].includes(et))
         return;
       const label = EVENT_TYPE_PT[et] || et;
+      const layer = EVENT_LAYER[et] || "evento";
+      const tech = et ? ` · ${et}` : "";
       const icon = et.includes("phone") ? "📱" : et.includes("drowsiness") ? "👁" : et.includes("occlud") ? "🖐️" : "⬇";
       const ep =
         et.includes("phone") && ev.episode_index
@@ -765,16 +776,19 @@ function renderImportantEvents(tracks, fr) {
       if (et.includes("phone")) phoneFromActive = true;
       pushEv(
         et.includes("phone") ? "phone" : et + ":" + (ev.event_id || ""),
-        `<div class="event-row warn"><span>${icon}</span><span><strong>${esc(name)}:</strong> ${esc(label)} · ${fmtDur(ev.duration_seconds)}${esc(ep)}</span></div>`
+        `<div class="event-row warn"><span>${icon}</span><span><strong>${esc(name)}:</strong> [${esc(layer)}] ${esc(label)}${esc(tech)} · ${fmtDur(ev.duration_seconds)}${esc(ep)}</span></div>`
       );
     });
 
     const occ = t.face_occlusion || {};
-    if (occ.state === "persistent_possible_face_occlusion") {
+    const hasOccEvent = (t.active_events || []).some((ev) => ev.event_type === "face_occluded_persistent");
+    if (occ.state === "persistent_possible_face_occlusion" && !hasOccEvent) {
       pushEv(
         "occ",
-        `<div class="event-row warn"><span>🖐️</span><span><strong>${esc(name)}:</strong> ${esc(OCCLUSION_STATE[occ.state])} · ${fmtDur(occ.duration_seconds || (t.visual_attention || {}).unobservable_seconds || (t.visual_attention || {}).duration_seconds)}</span></div>`
+        `<div class="event-row warn"><span>🖐️</span><span><strong>${esc(name)}:</strong> [estado] ${esc(OCCLUSION_STATE[occ.state])} · ${fmtDur(occ.duration_seconds || (t.visual_attention || {}).unobservable_seconds || (t.visual_attention || {}).duration_seconds)} · persistent_possible_face_occlusion</span></div>`
       );
+    } else if (occ.state === "persistent_possible_face_occlusion" && hasOccEvent) {
+      // Estado + evento do mesmo fenômeno: não duplicar linha pedagógica; estado fica só se sem evento.
     }
     const hs = (t.head_state || {}).state;
     if (hs === "head_down_persistent") {
@@ -960,6 +974,13 @@ function renderPersonBlock(display, staleUi, raw) {
       Módulo facial: ${esc(moduleStatusLabel(f.status))} · ${esc(qLabel)} ·
       Detector celular: ${esc(moduleStatusLabel(p.status))} ·
       raw attn/drow/phone: ${esc(rawA.state)}/${esc(rawD.state)}/${esc(rawP.state)}${smoothed ? " · instantâneo q=" + esc(rawQ.status) + " occ=" + esc(((raw || display).face_occlusion || {}).state || "none") : ""}
+    </div>
+    <div class="mod-row" style="margin-top:8px;opacity:0.9">
+      <strong>Taxonomia debug:</strong>
+      Detecção · Celular=${esc(rawP.state || p.state || "—")} ·
+      Estado · occ=${esc(((raw || display).face_occlusion || {}).state || "none")} head=${esc(hState || "—")} attn=${esc(a.state || "—")} ·
+      Evento · ${(display.active_events || []).map((ev) => esc(ev.event_type || "")).filter(Boolean).join(", ") || "—"} ·
+      Indicador derivado · ${esc(a.state === "low" ? "visual_attention=low (evento se ≥8s)" : "—")}
     </div>
   </div>`;
 }

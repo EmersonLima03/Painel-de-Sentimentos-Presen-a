@@ -681,7 +681,7 @@ def detect_phones(
                 return
             for _pid, pb in person_boxes.items():
                 if _person_has_nearby_phone(out, pb):
-                    continue
+                continue
                 rx, ry, rw, rh = roi_fn(pb)
                 x1, y1 = max(0, rx), max(0, ry)
                 x2, y2 = min(iw, rx + rw), min(ih, ry + rh)

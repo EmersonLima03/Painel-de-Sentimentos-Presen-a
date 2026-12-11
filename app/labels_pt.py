@@ -9,16 +9,16 @@ SIGNAL_LABELS: dict[str, str] = {
     "probable_drowsiness": "Olhos fechados por período prolongado",
     "face_occluded_persistent": "Rosto parcialmente coberto",
     "possible_phone_interaction": "Possível uso de celular",
-    "probable_phone_interaction": "Uso provável de celular",
-    "head_down_persistent": "Cabeça baixa prolongada",
-    "low_visual_attention": "Baixa atenção visual observada",
+    "probable_phone_interaction": "Uso de celular",
+    "head_down_persistent": "Cabeça baixa / apoiada",
+    "low_visual_attention": "Baixa atenção visual",
 }
 
 # Agrupa tipos de evento em categorias pedagógicas (tempo total na sessão).
 # Cobre TODOS os event_type emitidos por analytics_track._sync_temporal_events.
 SIGNAL_CATEGORIES: dict[str, dict[str, object]] = {
     "phone": {
-        "label_pt": "Celular (possível / provável uso)",
+        "label_pt": "Possível uso de celular",
         "keys": ("possible_phone_interaction", "probable_phone_interaction"),
     },
     "eyes": {
@@ -30,11 +30,11 @@ SIGNAL_CATEGORIES: dict[str, dict[str, object]] = {
         "keys": ("head_down_persistent",),
     },
     "face_covered": {
-        "label_pt": "Rosto coberto / não observável",
+        "label_pt": "Rosto parcialmente coberto",
         "keys": ("face_occluded_persistent",),
     },
     "low_attention": {
-        "label_pt": "Baixa atenção visual persistente",
+        "label_pt": "Baixa atenção visual",
         "keys": ("low_visual_attention",),
     },
 }

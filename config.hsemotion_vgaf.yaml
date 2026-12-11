@@ -1,0 +1,32 @@
+# Overlay legado / isolado — HSEmotion VGAF assíncrono
+# A partir de 2026-09-09 o default TRI (`config.tri.yaml`) já inclui emotion_backend=hsemotion_vgaf.
+# Este arquivo permanece para testes isolados sem reaplicar phone TRI, ou para documentação.
+#
+# Rollback para FER+:
+#   $env:EXPRESSION_EMOTION_BACKEND='fer_onnx'
+#   # ou no YAML: emotion_backend: fer_onnx
+#
+# Mapping VGAF (puro, sem smile/frown boost no worker):
+#   happy → positive | neutral → neutral | sad/angry/fear/disgust → negative
+#   surprise → inconclusive
+# Smooth: window=1 (smoothed = predominantly_{label}); cache temporal 2.0s.
+
+modules:
+  expression:
+    mode: debug
+
+expression:
+  emotion_backend: hsemotion_vgaf
+  hsemotion_interval_seconds: 2.0
+  hsemotion_max_batch: 5
+  provider: fer_onnx
+  fallback_chain: [fer_onnx]
+  interval_seconds: 0.5
+  window_seconds: 5
+  minimum_samples: 1
+  minimum_confidence: 0.45
+  minimum_confidence_positive: 0.45
+  minimum_confidence_negative: 0.42
+  smile_boost_enabled: false
+  frown_boost_enabled: false
+  ab_secondary: null
