@@ -1,0 +1,166 @@
+{
+  "started_at": "2026-09-21T18:31:51.508Z",
+  "base": "http://127.0.0.1:8765",
+  "cases": [
+    {
+      "name": "title_enrollment",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "camera_area",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "progress",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "instruction",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "temp_badge",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "tech_collapsed",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "distance_table",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "btn_unknown",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "webcam_is_select",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "manual_select_1",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "detect_forces_cam_web",
+      "ok": true,
+      "result": "PASS",
+      "afterDetect": "2",
+      "expected": "2",
+      "hint": "USB cam-web = #2 @ 1920x1080 (igual Debug Vision). #0 640x480 (ok) · #1 640x480 (ok) · #2 640x480 (ok) · selecionada #2 · cache"
+    },
+    {
+      "name": "detect_keeps_cam_web_2",
+      "ok": true,
+      "result": "PASS",
+      "afterDetect2": "2"
+    },
+    {
+      "name": "detect_hint_mentions_usb_camweb",
+      "ok": true,
+      "result": "PASS",
+      "hint": "USB cam-web = #2 @ 1920x1080 (igual Debug Vision). #0 640x480 (ok) · #1 640x480 (ok) · #2 640x480 (ok) · selecionada #2 · cache"
+    },
+    {
+      "name": "api_cameras_ok",
+      "ok": true,
+      "result": "PASS",
+      "n": 3,
+      "recommended": 2
+    },
+    {
+      "name": "picked_cam_web",
+      "ok": true,
+      "result": "PASS",
+      "pick": 2
+    },
+    {
+      "name": "detect_while_streaming_stays_cam_web",
+      "ok": true,
+      "result": "PASS",
+      "before": "2",
+      "kept": "2"
+    },
+    {
+      "name": "camera_start_ok",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "phase_front",
+      "ok": true,
+      "result": "PASS",
+      "phase": "lateral_right"
+    },
+    {
+      "name": "frame_shape_present",
+      "ok": true,
+      "result": "PASS",
+      "frame_shape": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "name": "gallery_version_aligned_v2",
+      "ok": true,
+      "result": "PASS",
+      "gallery_version": "facenet_aligned_v2",
+      "gallery_path": "C:\\Users\\dulin\\OneDrive\\Documentos\\Teste de monitoramento\\Presenca\\experiments\\smoke_e2e_sentimentos\\modulo2_poc\\results\\gallery_temp\\facenet_aligned_v2"
+    },
+    {
+      "name": "gallery_path_contains_aligned_v2",
+      "ok": true,
+      "result": "PASS",
+      "gallery_path": "C:\\Users\\dulin\\OneDrive\\Documentos\\Teste de monitoramento\\Presenca\\experiments\\smoke_e2e_sentimentos\\modulo2_poc\\results\\gallery_temp\\facenet_aligned_v2"
+    },
+    {
+      "name": "guided_flow_progress",
+      "ok": true,
+      "result": "PASS",
+      "phase": "lateral_right",
+      "samples": 1,
+      "alignment_mode": "product_crop_aligned_face",
+      "alignment_error": null,
+      "note": "Captura completa depende de pessoa na camera — nao inventar"
+    },
+    {
+      "name": "no_capture_without_product_alignment",
+      "ok": true,
+      "result": "PASS",
+      "badAlign": [],
+      "missingAlign": [],
+      "n_samples": 1
+    },
+    {
+      "name": "physical_enroll_complete",
+      "ok": true,
+      "result": "NÃO TESTADO",
+      "reason": "Sem 2 capturas automaticas (pessoa/qualidade)",
+      "samples": 1
+    },
+    {
+      "name": "distance_select",
+      "ok": true,
+      "result": "PASS"
+    }
+  ],
+  "ended_at": "2026-09-21T18:32:27.391Z",
+  "summary": {
+    "pass": 24,
+    "fail": 0,
+    "not_tested": 1,
+    "total": 25
+  }
+}

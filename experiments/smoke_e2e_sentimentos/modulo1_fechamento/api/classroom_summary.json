@@ -1,0 +1,121 @@
+﻿{
+    "visible_people":  1,
+    "recognized_people":  1,
+    "observable_people":  1,
+    "inconclusive_people":  0,
+    "attention_index":  0.905,
+    "apparent_climate":  "predominantly_neutral",
+    "climate_distribution":  {
+                                 "predominantly_neutral":  1
+                             },
+    "phones":  [
+
+               ],
+    "active_behavioral_signals":  4,
+    "updated_at":  1789754877.919646,
+    "tracks":  [
+                   {
+                       "track_id":  "cam-web-person-002",
+                       "person_track_id":  "cam-web-person-002",
+                       "student_id":  "p01",
+                       "full_name":  "Emerson Lima",
+                       "identity_state":  "face_confirmed",
+                       "attention_state":  "high",
+                       "expression_window":  "predominantly_neutral",
+                       "expression_display_pt":  "expressÃ£o predominantemente neutra",
+                       "expression_confidence":  0.752,
+                       "expression_sample_count":  4,
+                       "expression_status":  "available",
+                       "expression_reason":  null,
+                       "observation_quality":  "observable",
+                       "observation_score":  0.883,
+                       "visual_attention_score":  0.905,
+                       "attention_sample_count":  9,
+                       "phone":  {
+                                     "state":  "not_detected",
+                                     "label":  "not_detected",
+                                     "level":  "not_detected"
+                                 },
+                       "drowsiness_state":  "none",
+                       "active_events":  [
+
+                                         ],
+                       "alert_type":  null,
+                       "bbox":  [
+                                    595,
+                                    229,
+                                    1182,
+                                    841
+                                ],
+                       "present":  true
+                   }
+               ],
+    "attention_level":  "high",
+    "attention_label_pt":  "AtenÃ§Ã£o predominante: alta",
+    "climate_label_pt":  "ExpressÃ£o predominantemente neutra",
+    "class_summary":  {
+                          "visible_now":  1,
+                          "observable_pct_now":  100.0,
+                          "attention_level":  "high",
+                          "attention_label_pt":  "AtenÃ§Ã£o predominante: alta",
+                          "attention_index":  0.905,
+                          "climate_now":  "predominantly_neutral",
+                          "climate_label_pt":  "ExpressÃ£o predominantemente neutra",
+                          "expression_level":  "predominantly_neutral",
+                          "expression_label_pt":  "ExpressÃ£o predominantemente neutra",
+                          "students_in_report":  1,
+                          "identified_students":  1,
+                          "time_by_category":  [
+                                                   {
+                                                       "category_id":  "eyes",
+                                                       "label_pt":  "Olhos fechados / parcialmente fechados",
+                                                       "total_seconds":  25.0,
+                                                       "occurrence_count":  1,
+                                                       "disclaimer_pt":  "Estimativa visual â nÃ£o confirma sono real nem avalia o aluno."
+                                                   },
+                                                   {
+                                                       "category_id":  "phone",
+                                                       "label_pt":  "Celular (possÃ­vel / provÃ¡vel uso)",
+                                                       "total_seconds":  12.3,
+                                                       "occurrence_count":  2,
+                                                       "disclaimer_pt":  "DetecÃ§Ã£o visual â nÃ£o confirma uso ativo. Piscadas curtas no ao vivo do mesmo uso contÃ­nuo contam como 1 episÃ³dio no relatÃ³rio."
+                                                   },
+                                                   {
+                                                       "category_id":  "head_down",
+                                                       "label_pt":  "CabeÃ§a baixa / apoiada",
+                                                       "total_seconds":  0.0,
+                                                       "occurrence_count":  0,
+                                                       "disclaimer_pt":  "Postura observada â nÃ£o indica desatenÃ§Ã£o ou sonolÃªncia automaticamente."
+                                                   },
+                                                   {
+                                                       "category_id":  "face_covered",
+                                                       "label_pt":  "Rosto coberto / nÃ£o observÃ¡vel",
+                                                       "total_seconds":  0.0,
+                                                       "occurrence_count":  0,
+                                                       "disclaimer_pt":  "Estimativa visual â mÃ£o, objeto, microfone ou rosto fora do enquadramento; nÃ£o confirma intenÃ§Ã£o."
+                                                   },
+                                                   {
+                                                       "category_id":  "low_attention",
+                                                       "label_pt":  "Baixa atenÃ§Ã£o visual persistente",
+                                                       "total_seconds":  0.0,
+                                                       "occurrence_count":  0,
+                                                       "disclaimer_pt":  "Estimativa do olhar â nÃ£o substitui observaÃ§Ã£o pedagÃ³gica."
+                                                   }
+                                               ],
+                          "observation_profile":  {
+                                                      "presence_seconds":  3639.6,
+                                                      "observable_seconds":  3598.0,
+                                                      "inconclusive_seconds":  37.1,
+                                                      "attention_high_seconds":  3564.1,
+                                                      "attention_moderate_seconds":  0.0,
+                                                      "attention_low_seconds":  38.0,
+                                                      "expression_positive_seconds":  493.2,
+                                                      "expression_neutral_seconds":  2548.8,
+                                                      "expression_negative_seconds":  132.2,
+                                                      "expression_mixed_seconds":  0.0
+                                                  }
+                      },
+    "runtime_mode":  "rtsp",
+    "is_simulated":  false,
+    "disclaimer":  "Indicadores estimados a partir de sinais visuais. NÃ£o constituem diagnÃ³stico, avaliaÃ§Ã£o psicolÃ³gica ou comprovaÃ§Ã£o de aprendizagem."
+}

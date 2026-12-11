@@ -1,0 +1,86 @@
+{
+  "started_at": "2026-09-18T15:50:52.179Z",
+  "fe": "http://127.0.0.1:5173",
+  "edge": "http://127.0.0.1:8000",
+  "cases": [
+    {
+      "name": "edge_health",
+      "ok": true,
+      "result": "PASS",
+      "status": "ok",
+      "version": "0.1.0",
+      "uptime_seconds": 115,
+      "cameras_online": 1,
+      "cameras_total": 1,
+      "simulation_mode": false,
+      "detector_backend": "yunet",
+      "embedder_backend": "facenet",
+      "faiss_enabled": true,
+      "sqlite_path": "./data/dulino_edge.db",
+      "supabase_enabled": true,
+      "presence_debug": {
+        "presence_always_on": true,
+        "in_active_window": false,
+        "matcher_embeddings": 28,
+        "templates_per_student": {
+          "p01": 3,
+          "p10": 3,
+          "p11": 4,
+          "p12": 4,
+          "p13": 4,
+          "p15": 3,
+          "p16": 3,
+          "p17": 2,
+          "p18": 2
+        }
+      }
+    },
+    {
+      "name": "gestor_admin_nav",
+      "ok": false,
+      "result": "FAIL"
+    },
+    {
+      "name": "professor_nav",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "professor_sees_piloto_lesson",
+      "ok": true,
+      "result": "PASS",
+      "snippet": "Presença\npainel da aula\nAo vivo\nRelatórios\nEscola\nHistórico\nConfigurações\nADMINISTRAÇÃO\nMinhas aulas\nPainel legado\nMinhas aulas de hoje\n\nprofessor.demo@sentimentos.test · 2026-09-18 — inicie a aula correta; o restante é automático\n\nIndicadores estimados a partir de sinais visuais. Não constituem dia"
+    },
+    {
+      "name": "professor_start",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "live_context_pedagogico",
+      "ok": true,
+      "result": "PASS",
+      "snippet": "Presença\npainel da aula\nAo vivo\nRelatórios\nEscola\nHistórico\nConfigurações\nADMINISTRAÇÃO\nMinhas aulas\nPainel legado\n8o Ano Piloto · Matematica\nSem conexão\n\nProfessor: Professor Demo · Sala Sala Piloto 01\n\nHorário previsto: 12:49–13:39\n\nSessão iniciada às 12:49 · AO VIVO\n·\nDuração prevista: 50 min\n·\nT"
+    },
+    {
+      "name": "live_session_id_exposed_p2",
+      "ok": true,
+      "result": "PASS",
+      "note": "P2 se IDs técnicos visíveis"
+    },
+    {
+      "name": "history_panel",
+      "ok": true,
+      "result": "PASS",
+      "snippet": "Presença\npainel da aula\nAo vivo\nRelatórios\nEscola\nHistórico\nConfigurações\nADMINISTRAÇÃO\nMinhas aulas\nPainel legado\nHistórico (cloud)\n\nSessões sincronizadas do Edge\n\nIndicadores estimados a partir de sinais visuais. Não constituem diagnóstic"
+    },
+    {
+      "name": "report_panel",
+      "ok": true,
+      "result": "PASS"
+    }
+  ],
+  "ended_at": "2026-09-18T15:51:11.743Z",
+  "passed": 8,
+  "total": 9
+}

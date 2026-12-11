@@ -1,0 +1,16 @@
+{
+  "event_id": "lxp-att:24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+  "status": "sent",
+  "retries": 0,
+  "sent_at": "2026-09-18 17:27:11.532023",
+  "last_error": null,
+  "created_at": "2026-09-18 17:26:58.486158",
+  "payload_safe": {
+    "lesson_id": "lesson-8b-math-50",
+    "student_id": "ext-stu-001",
+    "edge_student_key": "p01",
+    "source_checkin_event_id": "24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+    "attendance": "present",
+    "event_type": "lxp_attendance_event"
+  }
+}

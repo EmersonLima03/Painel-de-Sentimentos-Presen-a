@@ -1,0 +1,45 @@
+﻿{
+    "branch":  "feat/sentimentos-v1",
+    "head":  "9767851c6b8b637cb4897f2330f78fb6cb2e7047",
+    "status_sb":  "## feat/sentimentos-v1\r\n M app/config.py\r\n M config.yaml\r\n M experiments/smoke_e2e_sentimentos/fase5b/json/fase5b_validation.json\r\n M frontend/tsconfig.tsbuildinfo\r\n?? config.hsemotion_vgaf.yaml\r\n?? docs/EMOTION_BACKEND_HSEMOTION_VGAF.md\r\n?? docs/RUNBOOK_PILOTO_MVP.md\r\n?? experiments/ex_emotion_model_benchmark/\r\n?? experiments/hsemotion_pipeline_spike/\r\n?? experiments/remote_multiuser_validation/\r\n?? experiments/remote_multiuser_validation_separate_crops/\r\n?? experiments/scenario_i_ai/\r\n?? experiments/smoke_e2e_sentimentos/dashboard_cloud_api.json\r\n?? experiments/smoke_e2e_sentimentos/e2e_validation/\r\n?? experiments/smoke_e2e_sentimentos/piloto/\r\n?? experiments/tri_live_monitor/\r\n?? experiments/tri_manual_videos/\r\n?? experiments/tri_visual_debug/\r\n?? requirements-hsemotion-vgaf-experimental.txt\r\n?? scripts/boot_edge_piloto.ps1\r\n?? scripts/piloto_physical_flow.py\r\n?? scripts/playwright_e2e_roles_mcp.js\r\n?? scripts/playwright_e2e_ui.py\r\n?? scripts/retest_sync_offline_online.py\r\n?? scripts/run_e2e_validation.py\r\n?? scripts/smoke_fisico_observe.py\r\n?? scripts/smoke_fisico_probe_env.py\r\n?? scripts/smoke_fisico_restart_check.py\r\n?? supabase_lxp_sim/functions/\r\n?? tests/test_hsemotion_vgaf_experimental.py\r\n?? tests/test_t5_official_config.py\r\n",
+    "tri_diff":  "",
+    "tri_name_only":  "",
+    "env":  {
+                "LXP_SIM_ATTENDANCE_URL":  "https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events",
+                "CLOUD_SCHOOL_ID":  "44444444-4444-4444-4444-444444444444",
+                "MODULE_LXP_MODE":  "simulator",
+                "LXP_SIM_INTEGRATION_TOKEN":  "set_len=24",
+                "LXP_SIM_ANON_KEY":  "set_len=208"
+            },
+    "edge":  {
+                 "lesson":  "lesson-8b-math-50",
+                 "present":  1,
+                 "school":  "44444444-4444-4444-4444-444444444444",
+                 "lxp":  "simulator",
+                 "simulation":  false,
+                 "cameras_total":  1,
+                 "map":  {
+                             "p01":  "ext-stu-001",
+                             "p02":  "ext-stu-002",
+                             "p03":  "ext-stu-003"
+                         },
+                 "cameras_online":  1,
+                 "session":  "94cd940e-8515-4251-8a3c-d33ac688053b"
+             },
+    "edge_up":  true,
+    "camera_yaml":  [
+                        "rtsp_url: rtsp://admin:PASSWORD@192.168.100.133:554/cam/realmonitor?channel=1\u0026subtype=1",
+                        "enabled: false",
+                        "- camera_id: cam-web",
+                        "rtsp_url: \"2\"",
+                        "enabled: true",
+                        "rtsp_url: rtsp://admin:PASSWORD@192.168.100.240:554/cam/realmonitor?channel=10\u0026subtype=0",
+                        "enabled: false",
+                        "#   rtsp_url: \"0\"",
+                        "#   enabled: true",
+                        "enabled: true            # sinais observáveis + agregador temporal",
+                        "enabled: true            # YOLO cell phone (ultralytics); nunca confirmed automático",
+                        "torso_pass_enabled: true     # 2ª passagem no recorte do tórax (celular no peito)"
+                    ],
+    "prod_lxp_refs":  null
+}

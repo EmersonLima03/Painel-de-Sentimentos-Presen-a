@@ -1,0 +1,585 @@
+{
+  "_meta": {
+    "purpose": "Guia de conferência visual experimental — NÃO é contrato oficial, NÃO altera pipeline/tests",
+    "result_labels_only": ["OBSERVADO", "NÃO OBSERVADO", "REVISAR"],
+    "forbidden_words": ["PASSOU", "FALHOU", "APROVADO", "REPROVADO"]
+  },
+  "_aliases": {
+    "c_fone_rep2.mp4": "C_fone_rep2.mp4",
+    "c_fone_rep3.mp4": "C_fone_rep3.mp4",
+    "fonegrande.mp4": "FoneGrande.mp4",
+    "iperfil.mp4": "Iperfil.mp4",
+    "f_digitando.mp4": "F_digitando.mp4",
+    "headdown_rosto_invisivel_corpo_presente.mp4": "HEADDOWN_rosto_invisivel_corpo_presente.mp4",
+    "l_mao_parcial_rosto.mp4": "L_mao_parcial_rosto.mp4",
+    "l_uma_mao_cobrindo_rosto.mp4": "L_uma_mao_cobrindo_rosto.mp4",
+    "k_duas_maos_cobrindo_rosto.mp4": "K_duas_maos_cobrindo_rosto.mp4",
+    "p1-p5.mp4": "P1-P5.mp4",
+    "p5_idle_pickup.mp4": "P5_idle_pickup.mp4",
+    "exseria.mp4": "EXseria.mp4",
+    "expositiva_v2.mp4": "EXpositiva_v2.mp4",
+    "exnegativa_v2_triste.mp4": "EXnegativa_v2_triste.mp4",
+    "exnegativa_v2_raiva.mp4": "EXnegativa_v2_raiva.mp4",
+    "exnegativa.mp4": "EXnegativa.mp4"
+  },
+  "videos": {
+    "Iperfil.mp4": {
+      "scenario": "I / PERFIL",
+      "expected": [
+        {
+          "id": "i_head_turned",
+          "label": "head_turned",
+          "match": { "domain": "pose", "values": ["head_turned"] }
+        }
+      ],
+      "allowed": [
+        {
+          "id": "i_pose_inconclusive",
+          "label": "pose_inconclusive",
+          "match": { "domain": "pose", "values": ["pose_inconclusive"] }
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "i_forbid_head_down",
+          "label": "head_down_persistent (indevido)",
+          "match": { "domain": "pose", "values": ["head_down_persistent"] }
+        },
+        {
+          "id": "i_forbid_poss_drow",
+          "label": "possible_drowsiness",
+          "match": { "domain": "drowsiness", "values": ["possible_drowsiness"] }
+        },
+        {
+          "id": "i_forbid_prob_drow",
+          "label": "probable_drowsiness",
+          "match": { "domain": "drowsiness", "values": ["probable_drowsiness"] }
+        }
+      ],
+      "notes": [
+        "perfil lateral pode alternar entre head_turned e pose_inconclusive"
+      ],
+      "caveats": []
+    },
+
+    "HEADDOWN_rosto_invisivel_corpo_presente.mp4": {
+      "scenario": "HEADDOWN / rosto invisível, corpo presente",
+      "expected": [
+        {
+          "id": "hd_pose",
+          "label": "head_down_persistent (parte relevante do período)",
+          "match": { "domain": "pose", "values": ["head_down_persistent"] }
+        },
+        {
+          "id": "hd_track",
+          "label": "track mantido",
+          "match": { "domain": "track_id", "any_non_na": true }
+        },
+        {
+          "id": "hd_identity",
+          "label": "identidade mantida (se IDENTITY_REAL)",
+          "match": { "domain": "student_id", "any_non_na": true },
+          "requires_identity_real": true
+        },
+        {
+          "id": "hd_face_reconfirm",
+          "label": "reconfirmação facial ao retornar (face_confirmed)",
+          "match": { "domain": "face_confirmed", "truthy": true },
+          "requires_identity_real": true
+        }
+      ],
+      "allowed": [
+        {
+          "id": "hd_drow_inc",
+          "label": "drowsiness inconclusive (olhos/face não observáveis)",
+          "match": {
+            "domain": "drowsiness",
+            "values": ["inconclusive", "drowsiness_inconclusive", "not_observable"]
+          }
+        },
+        {
+          "id": "hd_no_pose_gaps",
+          "label": "pequenos gaps (no_pose_landmarks / pose_inconclusive)",
+          "match": {
+            "domain": "pose",
+            "values": ["no_pose_landmarks", "pose_inconclusive", "unknown"]
+          }
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "hd_forbid_prob_drow",
+          "label": "probable_drowsiness sem evidência ocular confiável",
+          "match": { "domain": "drowsiness", "values": ["probable_drowsiness"] }
+        },
+        {
+          "id": "hd_forbid_id_swap",
+          "label": "troca indevida de student_id",
+          "match": { "special": "student_id_changed" },
+          "requires_identity_real": true
+        },
+        {
+          "id": "hd_forbid_dup",
+          "label": "duplicação de aluno (múltiplos student_id)",
+          "match": { "special": "multiple_student_ids" },
+          "requires_identity_real": true
+        }
+      ],
+      "notes": [
+        "Observar continuidade de track durante cabeça baixa",
+        "IDENTITY_REAL: conferir se o mesmo student_id permanece e se há face_confirmed no retorno"
+      ],
+      "caveats": [
+        "Drowsiness pode ficar inconclusive quando a face não é observável — isso é esperado, não é sono"
+      ]
+    },
+
+    "C_fone_rep2.mp4": {
+      "scenario": "C / headset (fone) — sem promoção a celular",
+      "expected": [
+        {
+          "id": "c_headset_no_phone",
+          "label": "headset sem promoção para uso de celular",
+          "match": null,
+          "guidance_only": true
+        }
+      ],
+      "allowed": [
+        {
+          "id": "c_phone_nd",
+          "label": "phone not_detected / sem interação",
+          "match": {
+            "domain": "phone",
+            "values": ["not_detected", "none", "N/A", "headset", "phone_visible"]
+          }
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "c_forbid_in_hand",
+          "label": "phone_in_hand (indevido)",
+          "match": { "domain": "phone", "values": ["phone_in_hand"] }
+        },
+        {
+          "id": "c_forbid_possible",
+          "label": "possible (possible_phone_interaction)",
+          "match": { "domain": "phone", "contains": ["possible"] }
+        },
+        {
+          "id": "c_forbid_probable",
+          "label": "probable (probable_phone_interaction)",
+          "match": { "domain": "phone", "contains": ["probable"] }
+        },
+        {
+          "id": "c_forbid_raised",
+          "label": "phone_raised_to_face (indevido)",
+          "match": {
+            "domain": "phone",
+            "values": ["phone_raised_to_face"],
+            "contains": ["raised_to_face"]
+          }
+        }
+      ],
+      "notes": [
+        "Foco: fone/headset não deve virar uso de celular"
+      ],
+      "caveats": []
+    },
+
+    "C_fone_rep3.mp4": {
+      "scenario": "C / headset (fone) — sem promoção a celular",
+      "inherits": "C_fone_rep2.mp4"
+    },
+
+    "FoneGrande.mp4": {
+      "scenario": "C / headset grande — sem promoção a celular",
+      "inherits": "C_fone_rep2.mp4"
+    },
+
+    "F_digitando.mp4": {
+      "scenario": "F / digitando",
+      "expected": [
+        {
+          "id": "f_no_drow_escalation",
+          "label": "sem possible/probable drowsiness",
+          "match": null,
+          "guidance_only": true
+        }
+      ],
+      "allowed": [
+        {
+          "id": "f_drow_inc",
+          "label": "inconclusive em baixa observabilidade dos olhos",
+          "match": {
+            "domain": "drowsiness",
+            "values": ["inconclusive", "drowsiness_inconclusive", "not_observable"]
+          }
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "f_forbid_poss_drow",
+          "label": "possible_drowsiness",
+          "match": { "domain": "drowsiness", "values": ["possible_drowsiness"] }
+        },
+        {
+          "id": "f_forbid_prob_drow",
+          "label": "probable_drowsiness",
+          "match": { "domain": "drowsiness", "values": ["probable_drowsiness"] }
+        }
+      ],
+      "notes": [
+        "Digitação: atenção a falsos positivos de sonolência"
+      ],
+      "caveats": []
+    },
+
+    "L_mao_parcial_rosto.mp4": {
+      "scenario": "L / mão parcial no rosto",
+      "expected": [
+        {
+          "id": "l_partial_no_hand_near",
+          "label": "não exigir hand_near_face",
+          "match": null,
+          "guidance_only": true
+        },
+        {
+          "id": "l_partial_no_persist",
+          "label": "não exigir persistent occlusion",
+          "match": null,
+          "guidance_only": true
+        }
+      ],
+      "allowed": [
+        {
+          "id": "l_partial_possible",
+          "label": "possible_face_occlusion_by_hand (breve, se ocorrer)",
+          "match": {
+            "domain": "occlusion",
+            "values": ["possible_face_occlusion_by_hand"],
+            "contains": ["possible_face_occlusion"]
+          }
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "l_partial_forbid_persist",
+          "label": "persistent_possible_face_occlusion (indevida)",
+          "match": {
+            "domain": "occlusion",
+            "values": ["persistent_possible_face_occlusion"],
+            "contains": ["persistent"]
+          }
+        }
+      ],
+      "notes": [
+        "Mão parcial: não deve escalar para oclusão persistente indevida"
+      ],
+      "caveats": []
+    },
+
+    "L_uma_mao_cobrindo_rosto.mp4": {
+      "scenario": "L / uma mão cobrindo o rosto",
+      "expected": [
+        {
+          "id": "l1_possible",
+          "label": "possible_face_occlusion_by_hand",
+          "match": {
+            "domain": "occlusion",
+            "values": ["possible_face_occlusion_by_hand"],
+            "contains": ["possible_face_occlusion"]
+          }
+        },
+        {
+          "id": "l1_persist",
+          "label": "persistent_possible_face_occlusion (após sustentação)",
+          "match": {
+            "domain": "occlusion",
+            "values": ["persistent_possible_face_occlusion"],
+            "contains": ["persistent"]
+          }
+        },
+        {
+          "id": "l1_recovery",
+          "label": "recovery quando liberar",
+          "match": {
+            "domain": "occlusion",
+            "values": ["none", "not_detected", "recovered", "no_occlusion"],
+            "contains": ["recover"],
+            "requires_prior_observed": ["l1_possible", "l1_persist"]
+          }
+        }
+      ],
+      "allowed": [],
+      "forbidden": [],
+      "notes": [
+        "Observar progressão possible → persistent → recovery"
+      ],
+      "caveats": []
+    },
+
+    "K_duas_maos_cobrindo_rosto.mp4": {
+      "scenario": "K / duas mãos cobrindo o rosto",
+      "expected": [
+        {
+          "id": "k_occ_strong",
+          "label": "oclusão forte (possible / persistent)",
+          "match": {
+            "domain": "occlusion",
+            "contains": ["occlusion", "persistent", "possible_face"]
+          }
+        },
+        {
+          "id": "k_recovery",
+          "label": "recovery",
+          "match": {
+            "domain": "occlusion",
+            "values": ["none", "not_detected", "recovered", "no_occlusion"],
+            "contains": ["recover"],
+            "requires_prior_observed": ["k_occ_strong"]
+          }
+        },
+        {
+          "id": "k_no_sleep",
+          "label": "sem falso sono (sem possible/probable drowsiness)",
+          "match": null,
+          "guidance_only": true
+        }
+      ],
+      "allowed": [],
+      "forbidden": [
+        {
+          "id": "k_forbid_poss_drow",
+          "label": "possible_drowsiness (falso sono)",
+          "match": { "domain": "drowsiness", "values": ["possible_drowsiness"] }
+        },
+        {
+          "id": "k_forbid_prob_drow",
+          "label": "probable_drowsiness (falso sono)",
+          "match": { "domain": "drowsiness", "values": ["probable_drowsiness"] }
+        }
+      ],
+      "notes": [
+        "Oclusão forte com duas mãos; recovery ao liberar; sem promover drowsiness"
+      ],
+      "caveats": []
+    },
+
+    "P1-P5.mp4": {
+      "scenario": "P1–P5 / phone progressivo (fases)",
+      "expected": [
+        {
+          "id": "p_phone_activity",
+          "label": "atividade de phone nas fases P1–P3 (possible / in_hand)",
+          "match": {
+            "domain": "phone",
+            "values": ["phone_in_hand", "possible_phone_interaction"],
+            "contains": ["phone_in_hand", "possible"]
+          }
+        }
+      ],
+      "allowed": [
+        {
+          "id": "p_not_detected",
+          "label": "not_detected em trechos ambíguos (P4/P5)",
+          "match": { "domain": "phone", "values": ["not_detected"] }
+        }
+      ],
+      "forbidden": [],
+      "notes": [
+        "Fases com timestamps conhecidos (evidência em experiments/tri_manual_videos/output/RELATORIO_CONSOLIDADO.md) — referência visual apenas"
+      ],
+      "caveats": [
+        "P4 (28.0–36.0s): oclusão parcial / ação pouco clara — faixa historicamente inconclusiva",
+        "P5 (36.0–44.1s): idle→pegar ambíguo — falha de gravação do roteiro; não inventar expectativa rígida"
+      ],
+      "phases": [
+        {
+          "id": "P1",
+          "t_start": 0.0,
+          "t_end": 11.5,
+          "label": "P1 — orelha + punho → tendência in_hand / possible"
+        },
+        {
+          "id": "P2",
+          "t_start": 11.5,
+          "t_end": 21.0,
+          "label": "P2 — vertical na mão → phone_in_hand"
+        },
+        {
+          "id": "P3",
+          "t_start": 21.0,
+          "t_end": 28.0,
+          "label": "P3 — colo/baixo na mão → possible_phone_interaction"
+        },
+        {
+          "id": "P4",
+          "t_start": 28.0,
+          "t_end": 36.0,
+          "label": "P4 — oclusão parcial; clareza insuficiente (sem timestamp inventado além do relatório)"
+        },
+        {
+          "id": "P5",
+          "t_start": 36.0,
+          "t_end": 44.1,
+          "label": "P5 — mesa idle→pegar ambíguo (FALHA_DE_GRAVACAO no roteiro)"
+        }
+      ]
+    },
+
+    "P5_idle_pickup.mp4": {
+      "scenario": "P5 / idle → pickup (take dedicado)",
+      "expected": [
+        {
+          "id": "p5_idle_nd",
+          "label": "not_detected / idle no início",
+          "match": { "domain": "phone", "values": ["not_detected"] }
+        }
+      ],
+      "allowed": [
+        {
+          "id": "p5_pickup",
+          "label": "possível evolução para near / possible / in_hand no pickup",
+          "match": {
+            "domain": "phone",
+            "contains": ["near", "possible", "in_hand", "visible"]
+          }
+        }
+      ],
+      "forbidden": [],
+      "notes": [
+        "Take dedicado P5 — observar idle e depois pickup sem inventar timestamps rígidos"
+      ],
+      "caveats": [
+        "Roteiro P5 no take antigo era ambíguo; este arquivo é a versão dedicada"
+      ]
+    },
+
+    "EXseria.mp4": {
+      "scenario": "EX / séria (controle)",
+      "expected": [
+        {
+          "id": "exs_neutral",
+          "label": "predominantly_neutral",
+          "match": {
+            "domain": "emotion",
+            "values": ["predominantly_neutral"],
+            "contains": ["neutral"]
+          }
+        }
+      ],
+      "allowed": [],
+      "forbidden": [
+        {
+          "id": "exs_forbid_neg",
+          "label": "predominantly_negative sustentada (FP em cara séria)",
+          "match": {
+            "domain": "emotion",
+            "values": ["predominantly_negative"],
+            "contains": ["negative"]
+          }
+        }
+      ],
+      "notes": [
+        "Controle: cara séria deve permanecer neutra — referência visual EX"
+      ],
+      "caveats": []
+    },
+
+    "EXpositiva_v2.mp4": {
+      "scenario": "EX+ / positiva v2",
+      "expected": [
+        {
+          "id": "exp_pos",
+          "label": "predominantly_positive (ou tendência positiva)",
+          "match": {
+            "domain": "emotion",
+            "values": ["predominantly_positive"],
+            "contains": ["positive"]
+          }
+        }
+      ],
+      "allowed": [
+        {
+          "id": "exp_neutral_gap",
+          "label": "trechos predominantly_neutral",
+          "match": {
+            "domain": "emotion",
+            "values": ["predominantly_neutral"],
+            "contains": ["neutral"]
+          }
+        }
+      ],
+      "forbidden": [],
+      "notes": ["Observar promoção para positiva ao longo do take"],
+      "caveats": []
+    },
+
+    "EXnegativa_v2_triste.mp4": {
+      "scenario": "EX− / triste v2",
+      "expected": [
+        {
+          "id": "exn_sad",
+          "label": "tendência negativa / predominantly_negative",
+          "match": {
+            "domain": "emotion",
+            "values": ["predominantly_negative"],
+            "contains": ["negative"]
+          }
+        }
+      ],
+      "allowed": [
+        {
+          "id": "exn_neutral",
+          "label": "predominantly_neutral em trechos",
+          "match": {
+            "domain": "emotion",
+            "contains": ["neutral"]
+          }
+        }
+      ],
+      "forbidden": [],
+      "notes": [
+        "Referência visual EX− triste — smoothing pode demorar a promover"
+      ],
+      "caveats": [
+        "Historicamente pode permanecer neutral se sinais forem intermitentes"
+      ]
+    },
+
+    "EXnegativa_v2_raiva.mp4": {
+      "scenario": "EX− / raiva v2",
+      "expected": [
+        {
+          "id": "exn_angry",
+          "label": "tendência negativa / predominantly_negative",
+          "match": {
+            "domain": "emotion",
+            "values": ["predominantly_negative"],
+            "contains": ["negative"]
+          }
+        }
+      ],
+      "allowed": [
+        {
+          "id": "exn_r_neutral",
+          "label": "predominantly_neutral em trechos",
+          "match": {
+            "domain": "emotion",
+            "contains": ["neutral"]
+          }
+        }
+      ],
+      "forbidden": [],
+      "notes": ["Referência visual EX− raiva"],
+      "caveats": [
+        "Historicamente pode permanecer neutral se FER/boost não sustentarem"
+      ]
+    },
+
+    "EXnegativa.mp4": {
+      "scenario": "EX− / negativa (take antigo)",
+      "inherits": "EXnegativa_v2_triste.mp4"
+    }
+  }
+}

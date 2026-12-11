@@ -1,0 +1,148 @@
+{
+  "device_id": "edge-001",
+  "ok": true,
+  "keys": [
+    "ok",
+    "device_id",
+    "updated_at",
+    "modules",
+    "camera_status",
+    "session",
+    "kpis",
+    "runtime_mode",
+    "is_simulated",
+    "disclaimer"
+  ],
+  "/api/v1/sessions": {
+    "http": 200,
+    "snippet": "{\"sessions\":[{\"session_id\":\"699f2395-8dcb-48df-aa7b-594fd8d6c43e\",\"started_at\":1789669035.880654,\"t_seconds\":155.2,\"duration_target\":null,\"playing\":true,\"speed\":1.0,\"source\":\"live_"
+  },
+  "/api/v1/sessions/current": {
+    "http": 404,
+    "snippet": "{\"detail\":\"session not found\"}"
+  },
+  "/health": {
+    "http": 200,
+    "snippet": "{\"status\":\"ok\",\"version\":\"0.1.0\",\"uptime_seconds\":156,\"cameras_online\":1,\"cameras_total\":1,\"simulation_mode\":false,\"detector_backend\":\"yunet\",\"embedder_backend\":\"facenet\",\"faiss_en"
+  },
+  "cameras": {
+    "devices": [
+      {
+        "index": 0,
+        "opened": true,
+        "frame_ok": true,
+        "width": 1920,
+        "height": 1080,
+        "mean_brightness": 11.9,
+        "std": 40.1,
+        "label": "C\u00e2mera 0 \u2014 1920\u00d71080px (prov\u00e1vel 1080p) \u00b7 brilho 11.9"
+      },
+      {
+        "index": 1,
+        "opened": true,
+        "frame_ok": true,
+        "width": 1280,
+        "height": 720,
+        "mean_brightness": 8.3,
+        "std": 1.4,
+        "label": "C\u00e2mera 1 \u2014 1280\u00d7720px \u26a0 frame preto/plano (Iriun/IR?)"
+      },
+      {
+        "index": 2,
+        "opened": true,
+        "frame_ok": true,
+        "width": 1920,
+        "height": 1080,
+        "mean_brightness": 14.5,
+        "std": 30.5,
+        "label": "C\u00e2mera 2 \u2014 1920\u00d71080px (prov\u00e1vel 1080p) \u00b7 brilho 14.5"
+      },
+      {
+        "index": 3,
+        "opened": false,
+        "frame_ok": false,
+        "width": null,
+        "height": null,
+        "label": "C\u00e2mera 3 (n\u00e3o abriu)"
+      },
+      {
+        "index": 4,
+        "opened": false,
+        "frame_ok": false,
+        "width": null,
+        "height": null,
+        "label": "C\u00e2mera 4 (n\u00e3o abriu)"
+      },
+      {
+        "index": 5,
+        "opened": false,
+        "frame_ok": false,
+        "width": null,
+        "height": null,
+        "label": "C\u00e2mera 5 (n\u00e3o abriu)"
+      },
+      {
+        "index": 6,
+        "opened": false,
+        "frame_ok": false,
+        "width": null,
+        "height": null,
+        "label": "C\u00e2mera 6 (n\u00e3o abriu)"
+      },
+      {
+        "index": 7,
+        "opened": false,
+        "frame_ok": false,
+        "width": null,
+        "height": null,
+        "label": "C\u00e2mera 7 (n\u00e3o abriu)"
+      },
+      {
+        "index": 8,
+        "opened": false,
+        "frame_ok": false,
+        "width": null,
+        "height": null,
+        "label": "C\u00e2mera 8 (n\u00e3o abriu)"
+      },
+      {
+        "index": 9,
+        "opened": false,
+        "frame_ok": false,
+        "width": null,
+        "height": null,
+        "label": "C\u00e2mera 9 (n\u00e3o abriu)"
+      }
+    ],
+    "hint": "No config.yaml use rtsp_url: \"N\" com o \u00edndice da USB (ex.: XWF-1080P). Compare width\u00d7height e brilho: Iriun Webcam virtual costuma ser 1080p PRETA sem o celular. Chame com try_1080=false para resolu\u00e7\u00e3o padr\u00e3o do driver. Melhor com uvicorn parado (sen\u00e3o o \u00edndice em uso pode falhar ou parecer preto). Navegador: as_html=1."
+  },
+  "health": {
+    "status": "ok",
+    "version": "0.1.0",
+    "uptime_seconds": 166,
+    "cameras_online": 0,
+    "cameras_total": 1,
+    "simulation_mode": false,
+    "detector_backend": "yunet",
+    "embedder_backend": "facenet",
+    "faiss_enabled": true,
+    "sqlite_path": "./data/dulino_edge.db",
+    "supabase_enabled": true,
+    "presence_debug": {
+      "presence_always_on": true,
+      "in_active_window": false,
+      "matcher_embeddings": 28,
+      "templates_per_student": {
+        "p01": 3,
+        "p10": 3,
+        "p11": 4,
+        "p12": 4,
+        "p13": 4,
+        "p15": 3,
+        "p16": 3,
+        "p17": 2,
+        "p18": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+﻿{
+    "temporary":  "Outbound Block TEMP_BLOCK_LXP_SIM_PILOTO",
+    "restore":  "Remove-NetFirewallRule -DisplayName TEMP_BLOCK_LXP_SIM_PILOTO",
+    "blocked":  false,
+    "error":  "Acesso negado. ",
+    "previous":  null,
+    "ips":  [
+                "172.64.149.246",
+                "104.18.38.10"
+            ]
+}

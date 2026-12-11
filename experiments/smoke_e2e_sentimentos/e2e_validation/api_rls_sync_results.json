@@ -1,0 +1,203 @@
+{
+  "started": "2026-09-17T18:02:08.869496+00:00",
+  "results": [
+    {
+      "area": "Login gestor",
+      "result": "PASS",
+      "evidence": "JWT obtido",
+      "severity": "",
+      "at": "2026-09-17T18:01:37.833140+00:00"
+    },
+    {
+      "area": "Login professor",
+      "result": "PASS",
+      "evidence": "JWT obtido",
+      "severity": "",
+      "at": "2026-09-17T18:01:37.833140+00:00"
+    },
+    {
+      "area": "Login monitor",
+      "result": "PASS",
+      "evidence": "JWT obtido",
+      "severity": "",
+      "at": "2026-09-17T18:01:37.833140+00:00"
+    },
+    {
+      "area": "Escola edit",
+      "result": "PASS",
+      "evidence": "http=200",
+      "severity": "",
+      "at": "2026-09-17T18:01:39.173788+00:00"
+    },
+    {
+      "area": "Disciplinas",
+      "result": "PASS",
+      "evidence": "http=201",
+      "severity": "",
+      "at": "2026-09-17T18:01:39.906348+00:00"
+    },
+    {
+      "area": "Turmas",
+      "result": "PASS",
+      "evidence": "http=201",
+      "severity": "",
+      "at": "2026-09-17T18:01:40.658458+00:00"
+    },
+    {
+      "area": "Alunos",
+      "result": "PASS",
+      "evidence": "http=201",
+      "severity": "",
+      "at": "2026-09-17T18:01:41.426436+00:00"
+    },
+    {
+      "area": "Matr\u00edculas",
+      "result": "PASS",
+      "evidence": "http=201",
+      "severity": "",
+      "at": "2026-09-17T18:01:42.204749+00:00"
+    },
+    {
+      "area": "Matr\u00edcula withdraw",
+      "result": "FAIL",
+      "evidence": "http=400",
+      "severity": "",
+      "at": "2026-09-17T18:01:43.019644+00:00"
+    },
+    {
+      "area": "Professor assign",
+      "result": "PASS",
+      "evidence": "http=201",
+      "severity": "",
+      "at": "2026-09-17T18:01:44.659175+00:00"
+    },
+    {
+      "area": "Salas",
+      "result": "PASS",
+      "evidence": "http=201",
+      "severity": "",
+      "at": "2026-09-17T18:01:45.433787+00:00"
+    },
+    {
+      "area": "Devices",
+      "result": "PASS",
+      "evidence": "http=200 device=edge-demo-001",
+      "severity": "",
+      "at": "2026-09-17T18:01:47.071966+00:00"
+    },
+    {
+      "area": "C\u00e2meras",
+      "result": "PASS",
+      "evidence": "http=201",
+      "severity": "",
+      "at": "2026-09-17T18:01:47.897688+00:00"
+    },
+    {
+      "area": "Equipe invite",
+      "result": "PASS",
+      "evidence": "http=200",
+      "severity": "",
+      "at": "2026-09-17T18:01:52.909227+00:00"
+    },
+    {
+      "area": "RLS gestor school B",
+      "result": "PASS",
+      "evidence": "rows=[]",
+      "severity": "",
+      "at": "2026-09-17T18:01:53.657579+00:00"
+    },
+    {
+      "area": "RLS gestor write B",
+      "result": "PASS",
+      "evidence": "http=403",
+      "severity": "",
+      "at": "2026-09-17T18:01:54.448160+00:00"
+    },
+    {
+      "area": "Professor turmas",
+      "result": "PASS",
+      "evidence": "ids=['3f4b690c-d809-4dbb-a471-f5b93db84e1e', '582d771d-e1df-4df4-90ea-fe619911bbb7', '39d97f5b-3db9-4762-a28f-a61df0656ab4']",
+      "severity": "",
+      "at": "2026-09-17T18:01:55.240544+00:00"
+    },
+    {
+      "area": "Professor write negado",
+      "result": "PASS",
+      "evidence": "http=403",
+      "severity": "",
+      "at": "2026-09-17T18:01:56.014471+00:00"
+    },
+    {
+      "area": "Monitor write negado",
+      "result": "PASS",
+      "evidence": "http=403",
+      "severity": "",
+      "at": "2026-09-17T18:01:56.782840+00:00"
+    },
+    {
+      "area": "Monitor read escola",
+      "result": "PASS",
+      "evidence": "http=200",
+      "severity": "",
+      "at": "2026-09-17T18:01:57.535343+00:00"
+    },
+    {
+      "area": "Hist\u00f3rico",
+      "result": "PASS",
+      "evidence": "n=5",
+      "severity": "",
+      "at": "2026-09-17T18:01:58.321189+00:00"
+    },
+    {
+      "area": "Relat\u00f3rio snapshot",
+      "result": "PASS",
+      "evidence": "snaps=0",
+      "severity": "",
+      "at": "2026-09-17T18:01:59.082782+00:00"
+    },
+    {
+      "area": "Sync offline pending",
+      "result": "PASS",
+      "evidence": "lanes={'product_pending': 4, 'telemetry_pending': 35891, 'ignored_pending': 0, 'pending_by_type': {'attendance_checkin': 2, 'behavioral_event': 2959, 'climate_window': 12907, 'engagement_window': 20010, 'session_report_snapshot': 4, 'test': 13}}",
+      "severity": "",
+      "at": "2026-09-17T18:02:00.361980+00:00"
+    },
+    {
+      "area": "Sync online",
+      "result": "FAIL",
+      "evidence": "sent=3 session_cloud=[] event_cloud=[]",
+      "severity": "",
+      "at": "2026-09-17T18:02:07.529662+00:00"
+    },
+    {
+      "area": "Session ID parity",
+      "result": "FAIL",
+      "evidence": "edge=9f91bcdb-8e5a-4735-885b-3e2840a80328",
+      "severity": "",
+      "at": "2026-09-17T18:02:07.529662+00:00"
+    },
+    {
+      "area": "Backend health",
+      "result": "PASS",
+      "evidence": "http://127.0.0.1:8000 {'status': 'ok', 'version': '0.1.0', 'uptime_seconds': 69, 'cameras_online': 1, 'cameras_total': 1, 'simulation_mode': False, 'detector_backend': 'yunet', 'embedder_backend': 'facenet', 'faiss_enabled': True, 'sqlite_path': './data/dulino_edge.db', 'supabase_enabled': True, 'presence_debug': {'presence_always_on': True, 'in_active_window': False, 'matcher_embeddings': 28, 'templates_per_student': {'p01': 3, 'p10': 3, 'p11': 4, 'p12': 4, 'p13': 4, 'p15': 3, 'p16': 3, 'p17': 2, 'p18': 2}}}",
+      "severity": "",
+      "at": "2026-09-17T18:02:08.026375+00:00"
+    },
+    {
+      "area": "Endpoint /api/v1/live/status",
+      "result": "PASS",
+      "evidence": "http=200",
+      "severity": "",
+      "at": "2026-09-17T18:02:08.411000+00:00"
+    },
+    {
+      "area": "Endpoint /debug/vision",
+      "result": "PASS",
+      "evidence": "http=200",
+      "severity": "",
+      "at": "2026-09-17T18:02:08.869496+00:00"
+    }
+  ],
+  "pass_count": 25,
+  "fail_count": 3
+}

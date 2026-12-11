@@ -1,0 +1,86 @@
+{
+  "started_at": "2026-09-21T12:48:02.978Z",
+  "fe": "http://127.0.0.1:5173",
+  "edge": "http://127.0.0.1:8000",
+  "cases": [
+    {
+      "name": "edge_health",
+      "ok": true,
+      "result": "PASS",
+      "cameras_online": 1
+    },
+    {
+      "name": "live_status_kpis",
+      "ok": true,
+      "result": "PASS",
+      "present": 1,
+      "climate": "predominantly_neutral",
+      "session": "9ddac99c-2e7c-4474-9682-9b708fdf0b0d"
+    },
+    {
+      "name": "ui_expressoes_aparentes",
+      "ok": true,
+      "result": "PASS",
+      "snippet": "Expressão aparente: neutra"
+    },
+    {
+      "name": "ui_atencao_agora",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "ui_emocao_buckets",
+      "ok": true,
+      "result": "PASS",
+      "hasNegativaBucket": false
+    },
+    {
+      "name": "ui_cenarios_separados",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "ui_sem_jargao_tri",
+      "ok": true,
+      "result": "PASS",
+      "hit": null
+    },
+    {
+      "name": "ui_debug_vision_link_present",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "ui_relatorio_clima",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "ui_relatorio_sinais",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "ui_relatorio_sem_jargao_tri",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "ui_historico_abre",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "ui_timeline_sem_event_opened",
+      "ok": true,
+      "result": "PASS",
+      "hasPossibleRaw": false
+    }
+  ],
+  "ended_at": "2026-09-21T12:48:25.775Z",
+  "summary": {
+    "pass": 13,
+    "fail": 0,
+    "total": 13
+  }
+}

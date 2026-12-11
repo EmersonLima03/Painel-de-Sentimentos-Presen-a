@@ -1,0 +1,127 @@
+{
+  "method": "temporary LXP_SIM_ATTENDANCE_URL override (firewall denied)",
+  "previous_url": "https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events",
+  "temporary_url": "http://127.0.0.1:1/blocked",
+  "restore_url": "https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events",
+  "session_before_restart": "843abe42-94f5-4b16-b999-a53b08924e0a",
+  "firewall": {
+    "temporary": "Outbound Block TEMP_BLOCK_LXP_SIM_PILOTO",
+    "restore": "Remove-NetFirewallRule -DisplayName TEMP_BLOCK_LXP_SIM_PILOTO",
+    "blocked": false,
+    "error": "Acesso negado. ",
+    "previous": null,
+    "ips": [
+      "172.64.149.246",
+      "104.18.38.10"
+    ]
+  },
+  "queue_before_offline_boot": {
+    "lxp": [
+      {
+        "event_id": "lxp-att:24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:8b728c11-81d5-4c5b-8e43-6ee2fdaccfcc",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:846f5e78-ed14-45d1-969e-a3539d412b6b",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:b394eb86-b2dd-4a15-9ec9-cd4f7272bb03",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:331743af-b171-4592-a531-38fe73908b43",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:fase5b-offline-402773d8-34a2-4a60-a819-0cbd46815c3f",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:64739219-6ec5-45cb-89ca-ec481f96e6a4",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:ac224adb-c378-475a-912e-e5a1f8b646bb",
+        "status": "sent",
+        "retries": 0
+      }
+    ]
+  },
+  "offline_boot": {
+    "pid": 34196,
+    "health": {
+      "cameras_online": 0,
+      "ok": true
+    },
+    "lxp_mode": "simulator",
+    "session_id": "843abe42-94f5-4b16-b999-a53b08924e0a",
+    "same_session_resumed": true,
+    "present": null
+  },
+  "offline_checkin": {
+    "miss": true,
+    "samples_tail": [
+      {
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      }
+    ]
+  },
+  "restored": true
+}

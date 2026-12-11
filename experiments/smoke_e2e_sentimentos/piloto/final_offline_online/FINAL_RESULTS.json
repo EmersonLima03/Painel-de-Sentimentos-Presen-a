@@ -1,0 +1,42 @@
+{
+  "verdict": "MVP_VALIDACAO_OPERACIONAL_CONCLUIDA",
+  "head": "9767851c6b8b637cb4897f2330f78fb6cb2e7047",
+  "accept": {
+    "camera_usb": "PASS",
+    "identity_p01": "PASS",
+    "attendance_checkin": "PASS",
+    "outbox_lxp": "PASS",
+    "online_send": "PASS",
+    "connectivity_drop_lxp_dest": "PASS_URL_OVERRIDE",
+    "nic_full_drop": "NAO_EXECUTADO",
+    "pending_offline": "PASS",
+    "edge_healthy_offline": "PASS",
+    "restore": "PASS",
+    "retry_sent": "PASS",
+    "simulator": "PASS",
+    "exactly_one_record": "PASS",
+    "idempotency": "PASS",
+    "dashboard": "PASS",
+    "history_report": "PASS",
+    "restart_same_session": "PASS",
+    "tri_intact": "PASS",
+    "lxp_prod_untouched": "PASS",
+    "tests": "PASS",
+    "build": "PASS"
+  },
+  "ids": {
+    "online_session": "843abe42-94f5-4b16-b999-a53b08924e0a",
+    "online_checkin": "24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+    "online_lxp_event": "lxp-att:24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+    "offline_session": "68b96c69-1b12-4670-af26-09f43b217687",
+    "offline_checkin": "703c47bd-59f0-4c15-8e01-2880c5eb2079",
+    "offline_lxp_event": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+    "attendance_id": "9ba25bae-ccb7-4e75-80b7-693b3eb4ad36"
+  },
+  "offline_method": {
+    "firewall": "denied_no_admin",
+    "previous_url": "https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events",
+    "temporary_url": "http://127.0.0.1:1/blocked",
+    "restored_url": "https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events"
+  }
+}

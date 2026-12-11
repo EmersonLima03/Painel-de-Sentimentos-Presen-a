@@ -1,0 +1,2642 @@
+﻿{
+    "session_id":  "68b96c69-1b12-4670-af26-09f43b217687",
+    "runtime_mode":  "rtsp",
+    "is_simulated":  false,
+    "disclaimer":  "Indicadores estimados a partir de sinais visuais. NÃ£o constituem diagnÃ³stico, avaliaÃ§Ã£o psicolÃ³gica ou comprovaÃ§Ã£o de aprendizagem.",
+    "duration_seconds":  -8615.2,
+    "peak_visible":  1,
+    "observable_pct_avg":  98.6,
+    "observable_pct_latest":  100.0,
+    "climate":  "predominantly_neutral",
+    "climate_label_pt":  "ExpressÃ£o predominantemente neutra",
+    "climate_history":  {
+                            "predominantly_positive":  18,
+                            "predominantly_negative":  6,
+                            "predominantly_neutral":  94
+                        },
+    "climate_timeline":  [
+                             {
+                                 "t":  -10773.6,
+                                 "t_minutes":  -179.56,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+
+                                                          },
+                                 "attention_index":  null,
+                                 "visible_people":  1,
+                                 "observable_people":  null,
+                                 "observable_pct":  0.0,
+                                 "inconclusive_people":  null
+                             },
+                             {
+                                 "t":  -10758.3,
+                                 "t_minutes":  -179.31,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.884,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10743.2,
+                                 "t_minutes":  -179.05,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.891,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10728.1,
+                                 "t_minutes":  -178.8,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.892,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10712.8,
+                                 "t_minutes":  -178.55,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.894,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10697.3,
+                                 "t_minutes":  -178.29,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.894,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10682.1,
+                                 "t_minutes":  -178.03,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.896,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10667.0,
+                                 "t_minutes":  -177.78,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.88,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10651.7,
+                                 "t_minutes":  -177.53,
+                                 "apparent_climate":  "predominantly_negative",
+                                 "climate_distribution":  {
+                                                              "predominantly_negative":  1
+                                                          },
+                                 "attention_index":  0.852,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10636.4,
+                                 "t_minutes":  -177.27,
+                                 "apparent_climate":  "predominantly_negative",
+                                 "climate_distribution":  {
+                                                              "predominantly_negative":  1
+                                                          },
+                                 "attention_index":  0.861,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10621.3,
+                                 "t_minutes":  -177.02,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.851,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10606.1,
+                                 "t_minutes":  -176.77,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.9,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10591.0,
+                                 "t_minutes":  -176.52,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.903,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10575.8,
+                                 "t_minutes":  -176.26,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.904,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10560.6,
+                                 "t_minutes":  -176.01,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.891,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10545.6,
+                                 "t_minutes":  -175.76,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.897,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10530.5,
+                                 "t_minutes":  -175.51,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.896,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10515.3,
+                                 "t_minutes":  -175.26,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.858,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10500.3,
+                                 "t_minutes":  -175.0,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.842,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10485.0,
+                                 "t_minutes":  -174.75,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.866,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10469.8,
+                                 "t_minutes":  -174.5,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.879,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10454.3,
+                                 "t_minutes":  -174.24,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.878,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10438.8,
+                                 "t_minutes":  -173.98,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.849,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10423.8,
+                                 "t_minutes":  -173.73,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.866,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10408.5,
+                                 "t_minutes":  -173.47,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.873,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10393.2,
+                                 "t_minutes":  -173.22,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.873,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10378.0,
+                                 "t_minutes":  -172.97,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.88,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10362.9,
+                                 "t_minutes":  -172.72,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.845,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10347.7,
+                                 "t_minutes":  -172.46,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.839,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10332.3,
+                                 "t_minutes":  -172.21,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.895,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10317.0,
+                                 "t_minutes":  -171.95,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.872,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10301.9,
+                                 "t_minutes":  -171.7,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.859,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10286.7,
+                                 "t_minutes":  -171.45,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_negative":  1
+                                                          },
+                                 "attention_index":  0.872,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10271.6,
+                                 "t_minutes":  -171.19,
+                                 "apparent_climate":  "predominantly_negative",
+                                 "climate_distribution":  {
+                                                              "predominantly_negative":  1
+                                                          },
+                                 "attention_index":  0.858,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10256.4,
+                                 "t_minutes":  -170.94,
+                                 "apparent_climate":  "predominantly_negative",
+                                 "climate_distribution":  {
+                                                              "predominantly_negative":  1
+                                                          },
+                                 "attention_index":  0.852,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10240.6,
+                                 "t_minutes":  -170.68,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.905,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10225.6,
+                                 "t_minutes":  -170.43,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.888,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10210.4,
+                                 "t_minutes":  -170.17,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.893,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10195.2,
+                                 "t_minutes":  -169.92,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.872,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10180.1,
+                                 "t_minutes":  -169.67,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.4,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10165.1,
+                                 "t_minutes":  -169.42,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.4,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10149.8,
+                                 "t_minutes":  -169.16,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.891,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10134.1,
+                                 "t_minutes":  -168.9,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.885,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10118.8,
+                                 "t_minutes":  -168.65,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.891,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10103.5,
+                                 "t_minutes":  -168.39,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.887,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10087.9,
+                                 "t_minutes":  -168.13,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.905,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10072.7,
+                                 "t_minutes":  -167.88,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.898,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10057.7,
+                                 "t_minutes":  -167.63,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.877,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10042.5,
+                                 "t_minutes":  -167.38,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.882,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10027.3,
+                                 "t_minutes":  -167.12,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.889,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -10011.6,
+                                 "t_minutes":  -166.86,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.854,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9996.2,
+                                 "t_minutes":  -166.6,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.874,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9980.9,
+                                 "t_minutes":  -166.35,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.884,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9965.3,
+                                 "t_minutes":  -166.09,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.876,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9950.2,
+                                 "t_minutes":  -165.84,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.9,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9935.2,
+                                 "t_minutes":  -165.59,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.861,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9919.9,
+                                 "t_minutes":  -165.33,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.909,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9904.7,
+                                 "t_minutes":  -165.08,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.909,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9888.4,
+                                 "t_minutes":  -164.81,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.887,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9873.3,
+                                 "t_minutes":  -164.55,
+                                 "apparent_climate":  "predominantly_negative",
+                                 "climate_distribution":  {
+                                                              "predominantly_negative":  1
+                                                          },
+                                 "attention_index":  0.883,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9858.2,
+                                 "t_minutes":  -164.3,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.877,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9843.0,
+                                 "t_minutes":  -164.05,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.893,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9827.8,
+                                 "t_minutes":  -163.8,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.899,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9812.5,
+                                 "t_minutes":  -163.54,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.86,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9797.4,
+                                 "t_minutes":  -163.29,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.896,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9782.4,
+                                 "t_minutes":  -163.04,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.85,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9767.3,
+                                 "t_minutes":  -162.79,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.847,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9752.0,
+                                 "t_minutes":  -162.53,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.898,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9736.7,
+                                 "t_minutes":  -162.28,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.89,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9721.5,
+                                 "t_minutes":  -162.02,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.904,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9706.2,
+                                 "t_minutes":  -161.77,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.897,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9691.0,
+                                 "t_minutes":  -161.52,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.856,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9675.7,
+                                 "t_minutes":  -161.26,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.892,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9660.5,
+                                 "t_minutes":  -161.01,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.887,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9645.0,
+                                 "t_minutes":  -160.75,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.875,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9629.7,
+                                 "t_minutes":  -160.5,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.864,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9614.7,
+                                 "t_minutes":  -160.24,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.897,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9598.8,
+                                 "t_minutes":  -159.98,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.899,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9583.6,
+                                 "t_minutes":  -159.73,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.851,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9568.2,
+                                 "t_minutes":  -159.47,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.837,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9553.1,
+                                 "t_minutes":  -159.22,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.892,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9537.8,
+                                 "t_minutes":  -158.96,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.862,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9522.6,
+                                 "t_minutes":  -158.71,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.865,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9507.1,
+                                 "t_minutes":  -158.45,
+                                 "apparent_climate":  "predominantly_negative",
+                                 "climate_distribution":  {
+                                                              "predominantly_negative":  1
+                                                          },
+                                 "attention_index":  0.823,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9492.0,
+                                 "t_minutes":  -158.2,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.842,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9476.8,
+                                 "t_minutes":  -157.95,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.908,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9461.6,
+                                 "t_minutes":  -157.69,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.905,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9446.0,
+                                 "t_minutes":  -157.43,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  null,
+                                 "visible_people":  0,
+                                 "observable_people":  0,
+                                 "observable_pct":  null,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9431.0,
+                                 "t_minutes":  -157.18,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  null,
+                                 "visible_people":  0,
+                                 "observable_people":  0,
+                                 "observable_pct":  null,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9415.9,
+                                 "t_minutes":  -156.93,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.9,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9400.8,
+                                 "t_minutes":  -156.68,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.908,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9385.7,
+                                 "t_minutes":  -156.43,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.88,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9370.7,
+                                 "t_minutes":  -156.18,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.881,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9355.3,
+                                 "t_minutes":  -155.92,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.874,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9340.2,
+                                 "t_minutes":  -155.67,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.873,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9325.0,
+                                 "t_minutes":  -155.42,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.866,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9309.6,
+                                 "t_minutes":  -155.16,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.901,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9294.5,
+                                 "t_minutes":  -154.91,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.893,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9279.4,
+                                 "t_minutes":  -154.66,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.893,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9264.3,
+                                 "t_minutes":  -154.4,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.889,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9249.2,
+                                 "t_minutes":  -154.15,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.873,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9234.2,
+                                 "t_minutes":  -153.9,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.907,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9218.8,
+                                 "t_minutes":  -153.65,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.905,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9203.7,
+                                 "t_minutes":  -153.4,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.896,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9188.5,
+                                 "t_minutes":  -153.14,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.877,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9173.5,
+                                 "t_minutes":  -152.89,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.877,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9158.2,
+                                 "t_minutes":  -152.64,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.892,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9142.4,
+                                 "t_minutes":  -152.37,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.897,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9127.2,
+                                 "t_minutes":  -152.12,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.906,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9111.7,
+                                 "t_minutes":  -151.86,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.901,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9096.4,
+                                 "t_minutes":  -151.61,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.886,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9081.1,
+                                 "t_minutes":  -151.35,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.879,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9065.7,
+                                 "t_minutes":  -151.1,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.9,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9050.7,
+                                 "t_minutes":  -150.84,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.892,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9035.2,
+                                 "t_minutes":  -150.59,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.897,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9020.1,
+                                 "t_minutes":  -150.34,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.893,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -9004.9,
+                                 "t_minutes":  -150.08,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.889,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8989.9,
+                                 "t_minutes":  -149.83,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.896,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8974.8,
+                                 "t_minutes":  -149.58,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.872,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8959.8,
+                                 "t_minutes":  -149.33,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.903,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8944.7,
+                                 "t_minutes":  -149.08,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.89,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8929.5,
+                                 "t_minutes":  -148.83,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  null,
+                                 "visible_people":  1,
+                                 "observable_people":  0,
+                                 "observable_pct":  0.0,
+                                 "inconclusive_people":  1
+                             },
+                             {
+                                 "t":  -8914.0,
+                                 "t_minutes":  -148.57,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.892,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8899.0,
+                                 "t_minutes":  -148.32,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.889,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8883.9,
+                                 "t_minutes":  -148.06,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.88,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8868.7,
+                                 "t_minutes":  -147.81,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.879,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8853.5,
+                                 "t_minutes":  -147.56,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.867,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8838.0,
+                                 "t_minutes":  -147.3,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.873,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8822.7,
+                                 "t_minutes":  -147.05,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.899,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8806.7,
+                                 "t_minutes":  -146.78,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.88,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8790.9,
+                                 "t_minutes":  -146.51,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.905,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8775.4,
+                                 "t_minutes":  -146.26,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.91,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8760.2,
+                                 "t_minutes":  -146.0,
+                                 "apparent_climate":  null,
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.825,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8744.7,
+                                 "t_minutes":  -145.75,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.895,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8729.1,
+                                 "t_minutes":  -145.49,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.888,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8714.1,
+                                 "t_minutes":  -145.23,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.907,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8698.6,
+                                 "t_minutes":  -144.98,
+                                 "apparent_climate":  "predominantly_positive",
+                                 "climate_distribution":  {
+                                                              "predominantly_positive":  1
+                                                          },
+                                 "attention_index":  0.893,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8683.5,
+                                 "t_minutes":  -144.73,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.894,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8668.3,
+                                 "t_minutes":  -144.47,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.901,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8653.2,
+                                 "t_minutes":  -144.22,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.889,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8638.0,
+                                 "t_minutes":  -143.97,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.906,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             },
+                             {
+                                 "t":  -8622.9,
+                                 "t_minutes":  -143.72,
+                                 "apparent_climate":  "predominantly_neutral",
+                                 "climate_distribution":  {
+                                                              "predominantly_neutral":  1
+                                                          },
+                                 "attention_index":  0.9,
+                                 "visible_people":  1,
+                                 "observable_people":  1,
+                                 "observable_pct":  100.0,
+                                 "inconclusive_people":  0
+                             }
+                         ],
+    "attention_index":  0.896,
+    "attention_level":  "high",
+    "attention_label_pt":  "AtenÃ§Ã£o predominante: alta",
+    "expression_level":  "predominantly_neutral",
+    "expression_label_pt":  "ExpressÃ£o predominantemente neutra",
+    "events_total":  4,
+    "events_open":  0,
+    "events_reviewed":  4,
+    "time_by_category":  [
+                             {
+                                 "category_id":  "eyes",
+                                 "label_pt":  "Olhos fechados / parcialmente fechados",
+                                 "total_seconds":  25.0,
+                                 "occurrence_count":  1,
+                                 "disclaimer_pt":  "Estimativa visual â nÃ£o confirma sono real nem avalia o aluno."
+                             },
+                             {
+                                 "category_id":  "phone",
+                                 "label_pt":  "Celular (possÃ­vel / provÃ¡vel uso)",
+                                 "total_seconds":  12.3,
+                                 "occurrence_count":  2,
+                                 "disclaimer_pt":  "DetecÃ§Ã£o visual â nÃ£o confirma uso ativo. Piscadas curtas no ao vivo do mesmo uso contÃ­nuo contam como 1 episÃ³dio no relatÃ³rio."
+                             },
+                             {
+                                 "category_id":  "head_down",
+                                 "label_pt":  "CabeÃ§a baixa / apoiada",
+                                 "total_seconds":  0.0,
+                                 "occurrence_count":  0,
+                                 "disclaimer_pt":  "Postura observada â nÃ£o indica desatenÃ§Ã£o ou sonolÃªncia automaticamente."
+                             },
+                             {
+                                 "category_id":  "face_covered",
+                                 "label_pt":  "Rosto coberto / nÃ£o observÃ¡vel",
+                                 "total_seconds":  0.0,
+                                 "occurrence_count":  0,
+                                 "disclaimer_pt":  "Estimativa visual â mÃ£o, objeto, microfone ou rosto fora do enquadramento; nÃ£o confirma intenÃ§Ã£o."
+                             },
+                             {
+                                 "category_id":  "low_attention",
+                                 "label_pt":  "Baixa atenÃ§Ã£o visual persistente",
+                                 "total_seconds":  0.0,
+                                 "occurrence_count":  0,
+                                 "disclaimer_pt":  "Estimativa do olhar â nÃ£o substitui observaÃ§Ã£o pedagÃ³gica."
+                             }
+                         ],
+    "observation_profile":  {
+                                "presence_seconds":  3678.0,
+                                "observable_seconds":  3636.4,
+                                "inconclusive_seconds":  37.1,
+                                "attention_high_seconds":  3602.5,
+                                "attention_moderate_seconds":  0.0,
+                                "attention_low_seconds":  38.0,
+                                "expression_positive_seconds":  493.2,
+                                "expression_neutral_seconds":  2582.1,
+                                "expression_negative_seconds":  132.2,
+                                "expression_mixed_seconds":  0.0
+                            },
+    "students":  [
+                     {
+                         "person_key":  "student:p01",
+                         "student_id":  "p01",
+                         "full_name":  "Emerson Lima",
+                         "track_ids":  [
+                                           "cam-web-person-001",
+                                           "cam-web-person-002"
+                                       ],
+                         "presence_seconds":  3678.0,
+                         "observable_pct":  98.9,
+                         "observability_note_pt":  null,
+                         "attention_level":  "high",
+                         "attention_label_pt":  "AtenÃ§Ã£o predominante: alta",
+                         "expression_level":  "predominantly_neutral",
+                         "expression_label_pt":  "ExpressÃ£o predominantemente neutra",
+                         "insufficient_data":  false,
+                         "last_expression_pt":  "expressÃ£o predominantemente neutra",
+                         "time_by_category":  [
+                                                  {
+                                                      "category_id":  "eyes",
+                                                      "label_pt":  "Olhos fechados / parcialmente fechados",
+                                                      "total_seconds":  25.0,
+                                                      "occurrence_count":  1,
+                                                      "disclaimer_pt":  "Estimativa visual â nÃ£o confirma sono real nem avalia o aluno."
+                                                  },
+                                                  {
+                                                      "category_id":  "phone",
+                                                      "label_pt":  "Celular (possÃ­vel / provÃ¡vel uso)",
+                                                      "total_seconds":  12.3,
+                                                      "occurrence_count":  2,
+                                                      "disclaimer_pt":  "DetecÃ§Ã£o visual â nÃ£o confirma uso ativo. Piscadas curtas no ao vivo do mesmo uso contÃ­nuo contam como 1 episÃ³dio no relatÃ³rio."
+                                                  },
+                                                  {
+                                                      "category_id":  "head_down",
+                                                      "label_pt":  "CabeÃ§a baixa / apoiada",
+                                                      "total_seconds":  0.0,
+                                                      "occurrence_count":  0,
+                                                      "disclaimer_pt":  "Postura observada â nÃ£o indica desatenÃ§Ã£o ou sonolÃªncia automaticamente."
+                                                  },
+                                                  {
+                                                      "category_id":  "face_covered",
+                                                      "label_pt":  "Rosto coberto / nÃ£o observÃ¡vel",
+                                                      "total_seconds":  0.0,
+                                                      "occurrence_count":  0,
+                                                      "disclaimer_pt":  "Estimativa visual â mÃ£o, objeto, microfone ou rosto fora do enquadramento; nÃ£o confirma intenÃ§Ã£o."
+                                                  },
+                                                  {
+                                                      "category_id":  "low_attention",
+                                                      "label_pt":  "Baixa atenÃ§Ã£o visual persistente",
+                                                      "total_seconds":  0.0,
+                                                      "occurrence_count":  0,
+                                                      "disclaimer_pt":  "Estimativa do olhar â nÃ£o substitui observaÃ§Ã£o pedagÃ³gica."
+                                                  }
+                                              ],
+                         "observation_profile":  {
+                                                     "presence_seconds":  3678.0,
+                                                     "observable_seconds":  3636.4,
+                                                     "inconclusive_seconds":  37.1,
+                                                     "attention_high_seconds":  3602.5,
+                                                     "attention_moderate_seconds":  0.0,
+                                                     "attention_low_seconds":  38.0,
+                                                     "expression_positive_seconds":  493.2,
+                                                     "expression_neutral_seconds":  2582.1,
+                                                     "expression_negative_seconds":  132.2,
+                                                     "expression_mixed_seconds":  0.0
+                                                 },
+                         "signals":  [
+                                         {
+                                             "signal_key":  "possible_drowsiness",
+                                             "label_pt":  "Olhos parcialmente fechados",
+                                             "total_seconds":  25.0,
+                                             "occurrence_count":  1,
+                                             "disclaimer_pt":  "Estimativa visual â nÃ£o confirma sono real nem avalia o aluno."
+                                         },
+                                         {
+                                             "signal_key":  "possible_phone_interaction",
+                                             "label_pt":  "PossÃ­vel uso de celular",
+                                             "total_seconds":  12.3,
+                                             "occurrence_count":  2,
+                                             "disclaimer_pt":  "DetecÃ§Ã£o visual â nÃ£o confirma uso ativo. Piscadas curtas no ao vivo do mesmo uso contÃ­nuo contam como 1 episÃ³dio no relatÃ³rio."
+                                         }
+                                     ],
+                         "present":  true
+                     }
+                 ],
+    "students_count":  1,
+    "class_summary":  {
+                          "visible_now":  1,
+                          "observable_pct_now":  100.0,
+                          "attention_level":  "high",
+                          "attention_label_pt":  "AtenÃ§Ã£o predominante: alta",
+                          "attention_index":  0.896,
+                          "climate_now":  "predominantly_neutral",
+                          "climate_label_pt":  "ExpressÃ£o predominantemente neutra",
+                          "expression_level":  "predominantly_neutral",
+                          "expression_label_pt":  "ExpressÃ£o predominantemente neutra",
+                          "students_in_report":  1,
+                          "identified_students":  1,
+                          "time_by_category":  [
+                                                   {
+                                                       "category_id":  "eyes",
+                                                       "label_pt":  "Olhos fechados / parcialmente fechados",
+                                                       "total_seconds":  25.0,
+                                                       "occurrence_count":  1,
+                                                       "disclaimer_pt":  "Estimativa visual â nÃ£o confirma sono real nem avalia o aluno."
+                                                   },
+                                                   {
+                                                       "category_id":  "phone",
+                                                       "label_pt":  "Celular (possÃ­vel / provÃ¡vel uso)",
+                                                       "total_seconds":  12.3,
+                                                       "occurrence_count":  2,
+                                                       "disclaimer_pt":  "DetecÃ§Ã£o visual â nÃ£o confirma uso ativo. Piscadas curtas no ao vivo do mesmo uso contÃ­nuo contam como 1 episÃ³dio no relatÃ³rio."
+                                                   },
+                                                   {
+                                                       "category_id":  "head_down",
+                                                       "label_pt":  "CabeÃ§a baixa / apoiada",
+                                                       "total_seconds":  0.0,
+                                                       "occurrence_count":  0,
+                                                       "disclaimer_pt":  "Postura observada â nÃ£o indica desatenÃ§Ã£o ou sonolÃªncia automaticamente."
+                                                   },
+                                                   {
+                                                       "category_id":  "face_covered",
+                                                       "label_pt":  "Rosto coberto / nÃ£o observÃ¡vel",
+                                                       "total_seconds":  0.0,
+                                                       "occurrence_count":  0,
+                                                       "disclaimer_pt":  "Estimativa visual â mÃ£o, objeto, microfone ou rosto fora do enquadramento; nÃ£o confirma intenÃ§Ã£o."
+                                                   },
+                                                   {
+                                                       "category_id":  "low_attention",
+                                                       "label_pt":  "Baixa atenÃ§Ã£o visual persistente",
+                                                       "total_seconds":  0.0,
+                                                       "occurrence_count":  0,
+                                                       "disclaimer_pt":  "Estimativa do olhar â nÃ£o substitui observaÃ§Ã£o pedagÃ³gica."
+                                                   }
+                                               ],
+                          "observation_profile":  {
+                                                      "presence_seconds":  3678.0,
+                                                      "observable_seconds":  3636.4,
+                                                      "inconclusive_seconds":  37.1,
+                                                      "attention_high_seconds":  3602.5,
+                                                      "attention_moderate_seconds":  0.0,
+                                                      "attention_low_seconds":  38.0,
+                                                      "expression_positive_seconds":  493.2,
+                                                      "expression_neutral_seconds":  2582.1,
+                                                      "expression_negative_seconds":  132.2,
+                                                      "expression_mixed_seconds":  0.0
+                                                  }
+                      },
+    "students_present":  1,
+    "timeline":  [
+                     {
+                         "t":  -10166.6,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10166.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10166.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10166.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10165.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10165.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10165.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10165.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10165.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10165.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10165.1,
+                         "type":  "climate_sample",
+                         "label":  "predominantly_neutral",
+                         "observable_pct":  100.0
+                     },
+                     {
+                         "t":  -10164.7,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10164.7,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10164.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10164.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10164.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10164.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10163.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10163.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10163.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10163.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10163.3,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10163.3,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10163.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10163.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10162.6,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10162.6,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10162.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10162.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10162.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10162.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10162.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10162.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10161.7,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10161.7,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10161.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10161.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10161.3,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10161.3,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10160.9,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10160.9,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10160.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10160.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10160.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10160.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10160.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10160.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10159.9,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10159.9,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10159.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10159.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10159.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10159.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10159.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10159.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10158.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10158.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10158.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10158.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10158.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10158.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10158.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10158.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10157.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10157.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10157.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10157.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10157.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10157.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10156.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10156.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10156.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10156.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10156.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10156.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     }
+                 ],
+    "limitations":  [
+                        "Indicadores visuais estimados â nÃ£o constituem diagnÃ³stico ou avaliaÃ§Ã£o de aprendizagem.",
+                        "Clima aparente agrega expressÃµes observÃ¡veis; inconclusivos nÃ£o entram na distribuiÃ§Ã£o.",
+                        "SessÃ£o acumulada em memÃ³ria desde o Ãºltimo restart do servidor edge."
+                    ],
+    "provenance":  {
+                       "storage":  "live_session_memory",
+                       "sample_interval_seconds":  15.0
+                   }
+}

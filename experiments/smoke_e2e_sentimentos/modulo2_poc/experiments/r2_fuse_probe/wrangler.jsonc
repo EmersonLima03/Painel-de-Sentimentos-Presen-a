@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "m2-r2-fuse-probe",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-21",
+  "workers_dev": true,
+  "vars": {
+    "R2_BUCKET_NAME": "m2-enrollment-poc"
+  },
+  "containers": [
+    {
+      "class_name": "R2FuseProbe",
+      "image": "./Dockerfile",
+      "max_instances": 1,
+      "instance_type": "basic"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "R2_FUSE_PROBE",
+        "class_name": "R2FuseProbe"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["R2FuseProbe"]
+    }
+  ]
+}

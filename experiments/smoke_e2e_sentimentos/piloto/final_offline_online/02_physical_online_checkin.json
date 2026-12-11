@@ -1,0 +1,41 @@
+{
+  "session_id": "843abe42-94f5-4b16-b999-a53b08924e0a",
+  "checkin": {
+    "checkin_event_id": "24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+    "status": "pending",
+    "edge_student_key": "p01",
+    "session_id": "843abe42-94f5-4b16-b999-a53b08924e0a",
+    "confidence": 0.87,
+    "created_at": "2026-09-18 17:26:58.480637",
+    "samples_tail": [
+      {
+        "t": "2026-09-18T17:26:52.843987+00:00",
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "t": "2026-09-18T17:26:54.858090+00:00",
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "t": "2026-09-18T17:26:56.883015+00:00",
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      },
+      {
+        "t": "2026-09-18T17:26:58.898526+00:00",
+        "present": 1,
+        "tracks": [
+          "p01"
+        ]
+      }
+    ]
+  }
+}

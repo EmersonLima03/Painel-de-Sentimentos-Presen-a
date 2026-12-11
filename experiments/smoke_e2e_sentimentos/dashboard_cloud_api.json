@@ -1,0 +1,11 @@
+{
+  "login_ok": true,
+  "history_http": 200,
+  "history_titles": [
+    "Smoke Restart",
+    "Smoke E2E Offline",
+    "Smoke E2E Online",
+    "Smoke Online Session"
+  ],
+  "snapshot_count": 0
+}

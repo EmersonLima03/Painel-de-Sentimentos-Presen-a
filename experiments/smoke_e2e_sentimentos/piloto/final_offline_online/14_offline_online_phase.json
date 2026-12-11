@@ -1,0 +1,173 @@
+{
+  "method": "temporary LXP_SIM_ATTENDANCE_URL override (firewall denied)",
+  "previous_url": "https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events",
+  "temporary_url": "http://127.0.0.1:1/blocked",
+  "restore_url": "https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events",
+  "session_before_restart": "843abe42-94f5-4b16-b999-a53b08924e0a",
+  "firewall": {
+    "temporary": "Outbound Block TEMP_BLOCK_LXP_SIM_PILOTO",
+    "restore": "Remove-NetFirewallRule -DisplayName TEMP_BLOCK_LXP_SIM_PILOTO",
+    "blocked": false,
+    "error": "Acesso negado. ",
+    "previous": null,
+    "ips": [
+      "172.64.149.246",
+      "104.18.38.10"
+    ]
+  },
+  "queue_before_offline_boot": {
+    "lxp": [
+      {
+        "event_id": "lxp-att:24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:8b728c11-81d5-4c5b-8e43-6ee2fdaccfcc",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:846f5e78-ed14-45d1-969e-a3539d412b6b",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:b394eb86-b2dd-4a15-9ec9-cd4f7272bb03",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:331743af-b171-4592-a531-38fe73908b43",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:fase5b-offline-402773d8-34a2-4a60-a819-0cbd46815c3f",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:64739219-6ec5-45cb-89ca-ec481f96e6a4",
+        "status": "sent",
+        "retries": 0
+      },
+      {
+        "event_id": "lxp-att:ac224adb-c378-475a-912e-e5a1f8b646bb",
+        "status": "sent",
+        "retries": 0
+      }
+    ]
+  },
+  "offline_boot": {
+    "pid": 51884,
+    "health": {
+      "cameras_online": 0,
+      "ok": true
+    },
+    "lxp_mode": "simulator",
+    "session_id": "843abe42-94f5-4b16-b999-a53b08924e0a",
+    "same_session_resumed": true,
+    "present": null,
+    "forced_new_session": "68b96c69-1b12-4670-af26-09f43b217687",
+    "forced_new_status": "started"
+  },
+  "offline_checkin": {
+    "checkin_event_id": "703c47bd-59f0-4c15-8e01-2880c5eb2079",
+    "confidence": 0.88,
+    "session_id": "68b96c69-1b12-4670-af26-09f43b217687",
+    "created_at": "2026-09-18 17:32:09.290294"
+  },
+  "offline_pending": {
+    "initial": {
+      "event_id": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+      "status": "pending",
+      "retries": 0,
+      "last_error": null,
+      "payload_safe": {
+        "lesson_id": "lesson-8b-math-50",
+        "student_id": "ext-stu-001",
+        "edge_student_key": "p01",
+        "source_checkin_event_id": "703c47bd-59f0-4c15-8e01-2880c5eb2079"
+      }
+    },
+    "after_wait": {
+      "event_id": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+      "status": "pending",
+      "retries": 0,
+      "last_error": null
+    },
+    "edge_healthy": true,
+    "cameras_online": 1,
+    "present": 1,
+    "session_id": "68b96c69-1b12-4670-af26-09f43b217687"
+  },
+  "restore": {
+    "url": "https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events",
+    "health_ok": true,
+    "cameras_online": 0,
+    "session_id": "68b96c69-1b12-4670-af26-09f43b217687",
+    "same_as_offline_session": true,
+    "lxp": "simulator"
+  },
+  "retry_result": {
+    "event_id": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+    "status": "sent",
+    "retries": 0,
+    "sent_at": "2026-09-18 17:32:29.367756",
+    "last_error": null
+  },
+  "simulator_after_restore": {
+    "http": 200,
+    "rows": [
+      {
+        "id": "9ba25bae-ccb7-4e75-80b7-693b3eb4ad36",
+        "lesson_id": "a1111111-1111-1111-1111-111111111105",
+        "student_id": "a1111111-1111-1111-1111-111111111107",
+        "external_lesson_id": "lesson-8b-math-50",
+        "external_student_id": "ext-stu-001",
+        "status": "present",
+        "occurred_at": "2026-09-18T17:32:09+00:00",
+        "source": "sentimentos",
+        "source_event_id": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+        "received_at": "2026-09-18T12:14:17.038246+00:00",
+        "created_at": "2026-09-18T12:14:17.038246+00:00",
+        "updated_at": "2026-09-18T12:14:17.038246+00:00"
+      }
+    ],
+    "count": 1
+  },
+  "idempotency": {
+    "send_a": true,
+    "send_b": true,
+    "row_count": 1,
+    "sim": {
+      "http": 200,
+      "rows": [
+        {
+          "id": "9ba25bae-ccb7-4e75-80b7-693b3eb4ad36",
+          "lesson_id": "a1111111-1111-1111-1111-111111111105",
+          "student_id": "a1111111-1111-1111-1111-111111111107",
+          "external_lesson_id": "lesson-8b-math-50",
+          "external_student_id": "ext-stu-001",
+          "status": "present",
+          "occurred_at": "2026-09-18T17:32:09+00:00",
+          "source": "sentimentos",
+          "source_event_id": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+          "received_at": "2026-09-18T12:14:17.038246+00:00",
+          "created_at": "2026-09-18T12:14:17.038246+00:00",
+          "updated_at": "2026-09-18T12:14:17.038246+00:00"
+        }
+      ],
+      "count": 1
+    }
+  },
+  "ids": {
+    "session_online": "843abe42-94f5-4b16-b999-a53b08924e0a",
+    "session_offline": "68b96c69-1b12-4670-af26-09f43b217687",
+    "session_after_restore": "68b96c69-1b12-4670-af26-09f43b217687",
+    "checkin_offline": "703c47bd-59f0-4c15-8e01-2880c5eb2079",
+    "event_id_offline": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+    "attendance_id": "9ba25bae-ccb7-4e75-80b7-693b3eb4ad36"
+  }
+}

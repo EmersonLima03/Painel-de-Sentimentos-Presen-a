@@ -1,0 +1,14 @@
+{
+  "cta_visible": true,
+  "cta_text": "Ver evidência no Simulator ↗",
+  "env_lxp": true,
+  "sim_homolog": true,
+  "externo": true,
+  "badge": true,
+  "online": true,
+  "no_prod_connected": true,
+  "sim_title": true,
+  "sim_receptor": true,
+  "sim_origem": true,
+  "sim_badge": true
+}

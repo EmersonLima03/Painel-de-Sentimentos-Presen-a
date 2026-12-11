@@ -3,29 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LXP Attendance Simulator — Admin</title>
+  <title>LXP Attendance Simulator — Ambiente receptor</title>
   <style>
-    :root { font-family: system-ui, sans-serif; color: #122; background: #f6f7f9; }
-    body { margin: 0; padding: 1.5rem; max-width: 1100px; margin-inline: auto; }
-    h1 { font-size: 1.35rem; margin: 0 0 .25rem; }
-    .sub { color: #556; margin-bottom: 1.25rem; }
-    .warn { background: #fff3cd; border: 1px solid #e6d28a; padding: .75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
-    label { display: block; font-size: .85rem; margin-top: .75rem; }
-    input { width: 100%; padding: .5rem; box-sizing: border-box; }
-    button { margin-top: .75rem; padding: .55rem 1rem; cursor: pointer; }
-    section { background: #fff; border-radius: 10px; padding: 1rem; margin-top: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-    th, td { text-align: left; padding: .4rem .35rem; border-bottom: 1px solid #eee; }
-    .ok { color: #0a7; } .err { color: #c22; }
-    code { background: #eef; padding: 0 .25rem; border-radius: 4px; }
+    :root {
+      --bg: #0b1620;
+      --panel: #121f2b;
+      --panel2: #172636;
+      --text: #e8eef5;
+      --muted: #8fa3b8;
+      --line: #243447;
+      --accent: #38bdf8;
+      --good: #4ade80;
+      --warn: #fbbf24;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1.5rem; max-width: 1120px; margin-inline: auto; }
+    h1 { font-size: 1.45rem; margin: 0 0 .35rem; letter-spacing: 0.01em; }
+    h2 { font-size: 1.05rem; margin: 0 0 .35rem; }
+    .sub { color: var(--muted); margin: 0 0 .75rem; line-height: 1.4; }
+    .hero {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start;
+      justify-content: space-between; margin-bottom: 1rem;
+    }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.04em;
+      border: 1px solid var(--line);
+    }
+    .badge-sim {
+      color: #7dd3fc; background: rgba(56,189,248,.14);
+      border-color: rgba(56,189,248,.35);
+    }
+    .badge-warn {
+      color: #fde68a; background: rgba(251,191,36,.12);
+      border-color: rgba(251,191,36,.35);
+    }
+    .origin {
+      margin: .5rem 0 0; font-size: .9rem; color: var(--muted);
+    }
+    .origin strong { color: var(--accent); }
+    .warn {
+      background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.35);
+      color: #fde68a; padding: .75rem 1rem; border-radius: 10px; margin-bottom: 1rem;
+      font-weight: 600; font-size: .9rem;
+    }
+    label { display: block; font-size: .8rem; color: var(--muted); margin-top: .75rem; }
+    input {
+      width: 100%; padding: .55rem .65rem; margin-top: .25rem;
+      background: #0b1620; border: 1px solid var(--line); color: var(--text);
+      border-radius: 8px;
+    }
+    button {
+      margin-top: .85rem; padding: .6rem 1rem; cursor: pointer;
+      background: rgba(56,189,248,.15); border: 1px solid rgba(56,189,248,.4);
+      color: #7dd3fc; border-radius: 8px; font-weight: 650;
+    }
+    button:hover { background: rgba(56,189,248,.22); }
+    section {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1rem 1.1rem; margin-top: 1rem;
+    }
+    details.config {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: .85rem 1.1rem; margin-top: 1rem;
+    }
+    details.config > summary {
+      cursor: pointer; color: var(--muted); font-weight: 650; font-size: .9rem;
+    }
+    details.config[open] > summary { margin-bottom: .5rem; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+    th {
+      font-size: .7rem; text-transform: uppercase; letter-spacing: .04em;
+      color: var(--muted); position: sticky; top: 0; background: var(--panel2);
+    }
+    .table-wrap {
+      max-height: 360px; overflow: auto; border: 1px solid var(--line);
+      border-radius: 10px; margin-top: .6rem;
+    }
+    .ok { color: var(--good); } .err { color: #f87171; }
+    .pill {
+      display: inline-flex; padding: 2px 8px; border-radius: 999px;
+      font-size: .72rem; font-weight: 700; border: 1px solid transparent;
+    }
+    .pill-ok {
+      color: #bbf7d0; background: rgba(74,222,128,.14);
+      border-color: rgba(74,222,128,.3);
+    }
+    .pill-dup {
+      color: #a5b4fc; background: rgba(129,140,248,.14);
+      border-color: rgba(129,140,248,.3);
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; color: #cbd5e1; }
+    .empty { color: var(--muted); margin: .5rem 0; }
+    #status { margin: .6rem 0 0; font-size: .88rem; }
   </style>
 </head>
 <body>
-  <h1>LXP Attendance Simulator</h1>
-  <p class="sub">Homologação Sentimentos — <strong>não</strong> é o LXP de produção.</p>
-  <div class="warn">Somente leitura nesta UI. Token de integração fica só na sessão do browser para testes locais — não versionar.</div>
+  <div class="hero">
+    <div>
+      <h1>LXP Attendance Simulator</h1>
+      <p class="sub">Ambiente receptor de homologação</p>
+      <p class="sub" style="max-width:58ch">
+        Este ambiente simula o sistema externo que recebe os eventos de presença enviados pelo Sentimentos.
+      </p>
+      <p class="origin">Origem: <strong>Sentimentos</strong></p>
+    </div>
+    <div class="badges">
+      <span class="badge badge-sim">SIMULATOR · HOMOLOGAÇÃO</span>
+    </div>
+  </div>
+
+  <div class="warn">Não conectado ao LXP de produção.</div>
 
   <section>
+    <h2>Presenças recebidas</h2>
+    <p class="sub">Registros confirmados neste ambiente receptor (attendance_records).</p>
+    <div id="attendance"><p class="empty">Carregue os dados para ver as presenças recebidas do Sentimentos.</p></div>
+  </section>
+
+  <section>
+    <h2>Recebimentos</h2>
+    <p class="sub">Eventos recebidos do Sentimentos (integration_receipts) — inclui duplicidade quando existir.</p>
+    <div id="receipts"><p class="empty">Carregue os dados para ver os recebimentos.</p></div>
+  </section>
+
+  <section>
+    <h2>Aulas / agendamentos</h2>
+    <p class="sub">Informação de apoio para o contexto das chamadas.</p>
+    <div id="lessons"><p class="empty">Carregue os dados para ver as aulas.</p></div>
+  </section>
+
+  <details class="config">
+    <summary>Configuração local (técnica)</summary>
+    <p class="sub">
+      Ferramenta de leitura local. O token de integração fica só nesta sessão do browser para testes —
+      não versionar. No fluxo principal do Sentimentos, os segredos <code class="mono">LXP_SIM_*</code> permanecem no Edge.
+    </p>
     <label>URL da function
       <input id="url" value="https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events" />
     </label>
@@ -35,25 +154,13 @@
     <label>Integration token
       <input id="token" type="password" placeholder="homolog-…" autocomplete="off" />
     </label>
-    <button id="load" type="button">Carregar aulas e chamadas</button>
+    <button id="load" type="button">Carregar evidências</button>
     <p id="status"></p>
-  </section>
-
-  <section>
-    <h2>Aulas / agendamentos</h2>
-    <div id="lessons"></div>
-  </section>
-  <section>
-    <h2>Chamadas recebidas</h2>
-    <div id="attendance"></div>
-  </section>
-  <section>
-    <h2>Recebimentos (integration_receipts)</h2>
-    <div id="receipts"></div>
-  </section>
+  </details>
 
   <script>
     const $ = (id) => document.getElementById(id);
+
     async function fetchView(view) {
       const url = new URL($("url").value.trim());
       url.searchParams.set("token", $("token").value.trim());
@@ -66,44 +173,114 @@
       if (!r.ok) throw new Error(JSON.stringify(data));
       return data;
     }
-    function table(rows, cols) {
-      if (!rows || !rows.length) return "<p class='sub'>Nenhum registro.</p>";
-      let h = "<table><thead><tr>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr></thead><tbody>";
+
+    function trunc(v, max) {
+      const s = v == null ? "" : String(v);
+      if (!s) return "—";
+      if (s.length <= max) return s;
+      return s.slice(0, Math.floor(max * 0.55)) + "…" + s.slice(-Math.max(6, max - Math.floor(max * 0.55) - 1));
+    }
+
+    function fmtWhen(v) {
+      if (!v) return "—";
+      const s = String(v);
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2}:\d{2})/);
+      if (m) return m[3] + "/" + m[2] + "/" + m[1] + " · " + m[4];
+      return s;
+    }
+
+    function statusPill(status) {
+      const x = String(status || "").toLowerCase();
+      if (x === "present" || x === "presente") return "<span class='pill pill-ok'>Presente</span>";
+      if (x === "duplicate") return "<span class='pill pill-dup'>Duplicidade</span>";
+      if (x === "inserted" || x === "created" || x === "ok") return "<span class='pill pill-ok'>Recebido</span>";
+      return "<span class='pill'>" + (status || "—") + "</span>";
+    }
+
+    function tableHtml(rows, cols) {
+      if (!rows || !rows.length) return "<p class='empty'>Nenhum registro.</p>";
+      let h = "<div class='table-wrap'><table><thead><tr>" +
+        cols.map((c) => "<th>" + c.label + "</th>").join("") +
+        "</tr></thead><tbody>";
       for (const row of rows) {
-        h += "<tr>" + cols.map(c => {
-          let v = row[c];
+        h += "<tr>" + cols.map((c) => {
+          let v = row[c.key];
           if (v && typeof v === "object") v = v.name || v.title || v.full_name || JSON.stringify(v);
-          return `<td>${v ?? ""}</td>`;
+          if (c.render) v = c.render(v, row);
+          else if (c.mono) v = "<span class='mono' title='" + String(v ?? "").replace(/'/g, "") + "'>" + trunc(v, c.max || 28) + "</span>";
+          return "<td>" + (v ?? "—") + "</td>";
         }).join("") + "</tr>";
       }
-      return h + "</tbody></table>";
+      return h + "</tbody></table></div>";
     }
+
     $("load").onclick = async () => {
       $("status").textContent = "Carregando…";
       try {
         const lessons = await fetchView("lessons");
         const att = await fetchView("attendance");
         const receipts = await fetchView("receipts");
-        $("lessons").innerHTML = table((lessons.lessons || []).map(l => ({
-          external_lesson_id: l.external_lesson_id,
-          title: l.title,
-          starts_at: l.starts_at,
-          ends_at: l.ends_at,
-          status: l.status,
-          turma: l.class_groups,
-          disciplina: l.subjects,
-          professor: l.teachers,
-        })), ["external_lesson_id","title","turma","disciplina","professor","starts_at","ends_at","status"]);
-        $("attendance").innerHTML = table((att.attendance || []).map(a => ({
-          external_lesson_id: a.external_lesson_id,
-          external_student_id: a.external_student_id,
-          aluno: a.students,
-          status: a.status,
-          source_event_id: a.source_event_id,
-          received_at: a.received_at,
-        })), ["external_lesson_id","external_student_id","aluno","status","source_event_id","received_at"]);
-        $("receipts").innerHTML = table(receipts.receipts || [], ["event_id","result_status","http_status","external_lesson_id","external_student_id","received_at"]);
-        $("status").innerHTML = "<span class='ok'>OK</span>";
+
+        $("attendance").innerHTML = tableHtml(
+          (att.attendance || []).map((a) => ({
+            aluno: a.students || a.external_student_id,
+            aula: a.external_lesson_id,
+            status: a.status,
+            horario: a.received_at,
+            origem: "Sentimentos",
+            evento: a.source_event_id,
+          })),
+          [
+            { key: "aluno", label: "Aluno" },
+            { key: "aula", label: "Aula", mono: true, max: 22 },
+            { key: "status", label: "Status", render: (v) => statusPill(v) },
+            { key: "horario", label: "Horário", render: (v) => fmtWhen(v) },
+            { key: "origem", label: "Origem" },
+            { key: "evento", label: "Evento", mono: true, max: 26 },
+          ]
+        );
+
+        $("receipts").innerHTML = tableHtml(
+          (receipts.receipts || []).map((r) => ({
+            titulo: "Evento recebido do Sentimentos",
+            event_id: r.event_id,
+            result_status: r.result_status,
+            http_status: r.http_status,
+            aula: r.external_lesson_id,
+            aluno: r.external_student_id,
+            received_at: r.received_at,
+          })),
+          [
+            { key: "titulo", label: "Recebimento" },
+            { key: "event_id", label: "Evento", mono: true, max: 28 },
+            { key: "result_status", label: "Resultado", render: (v) => statusPill(v) },
+            { key: "http_status", label: "HTTP" },
+            { key: "aluno", label: "Aluno", mono: true, max: 16 },
+            { key: "aula", label: "Aula", mono: true, max: 20 },
+            { key: "received_at", label: "Horário", render: (v) => fmtWhen(v) },
+          ]
+        );
+
+        $("lessons").innerHTML = tableHtml(
+          (lessons.lessons || []).map((l) => ({
+            external_lesson_id: l.external_lesson_id,
+            title: l.title,
+            turma: l.class_groups,
+            disciplina: l.subjects,
+            starts_at: l.starts_at,
+            status: l.status,
+          })),
+          [
+            { key: "title", label: "Aula" },
+            { key: "external_lesson_id", label: "Lesson", mono: true, max: 22 },
+            { key: "turma", label: "Turma" },
+            { key: "disciplina", label: "Disciplina" },
+            { key: "starts_at", label: "Início", render: (v) => fmtWhen(v) },
+            { key: "status", label: "Status" },
+          ]
+        );
+
+        $("status").innerHTML = "<span class='ok'>Evidências carregadas</span>";
       } catch (e) {
         $("status").innerHTML = "<span class='err'>" + e.message + "</span>";
       }

@@ -1,0 +1,118 @@
+﻿{
+    "tracks":  [
+                   {
+                       "track_id":  "cam-web-person-002",
+                       "person_track_id":  "cam-web-person-002",
+                       "student_id":  "p01",
+                       "full_name":  "Emerson Lima",
+                       "identity_state":  "face_confirmed",
+                       "attention_state":  "high",
+                       "expression_window":  "predominantly_neutral",
+                       "expression_display_pt":  "expressÃ£o predominantemente neutra",
+                       "expression_confidence":  0.752,
+                       "expression_sample_count":  4,
+                       "expression_status":  "available",
+                       "expression_reason":  null,
+                       "observation_quality":  "observable",
+                       "observation_score":  0.883,
+                       "visual_attention_score":  0.905,
+                       "attention_sample_count":  9,
+                       "phone":  {
+                                     "state":  "not_detected",
+                                     "label":  "not_detected",
+                                     "level":  "not_detected"
+                                 },
+                       "drowsiness_state":  "none",
+                       "active_events":  [
+
+                                         ],
+                       "alert_type":  null,
+                       "bbox":  [
+                                    595,
+                                    229,
+                                    1182,
+                                    841
+                                ],
+                       "present":  true
+                   }
+               ],
+    "bindings":  [
+
+                 ],
+    "updated_at":  1789754877.919646,
+    "latencies_ms":  {
+                         "quality":  20.91,
+                         "pose":  46.6,
+                         "attention_drowsiness":  0.21,
+                         "total_analytics":  104.66,
+                         "landmarks":  29.03,
+                         "expression":  16.86
+                     },
+    "observation_quality":  {
+                                "note":  "per_track_in_tracks[].observation_quality",
+                                "aggregate_observable":  1,
+                                "aggregate_inconclusive":  0
+                            },
+    "classroom_counts":  {
+                             "present":  1,
+                             "visible":  1,
+                             "visible_raw":  1,
+                             "observable":  1,
+                             "inconclusive":  0,
+                             "attention_index":  0.905,
+                             "climate":  "predominantly_neutral",
+                             "climate_distribution":  {
+                                                          "predominantly_neutral":  1
+                                                      },
+                             "attention_available":  true,
+                             "climate_available":  true,
+                             "person_detector":  {
+                                                     "tracker_backend":  "bytetrack",
+                                                     "detections_count":  1,
+                                                     "person_tracks_count":  1,
+                                                     "detects_internally":  true,
+                                                     "status":  "available",
+                                                     "inference_ms":  932.68,
+                                                     "frame_width":  1920,
+                                                     "frame_height":  1080,
+                                                     "conf_threshold":  0.5,
+                                                     "tracker_yaml":  "data/trackers/bytetrack_person.yaml",
+                                                     "note":  "IDs brutos; StablePersonTrackManager estabiliza person_track_id",
+                                                     "stable_continuity":  {
+                                                                               "stable_tracks":  1,
+                                                                               "emitted_tracks":  1,
+                                                                               "raw_tracks":  1,
+                                                                               "max_time_lost_seconds":  8.0,
+                                                                               "weak_max_time_lost_seconds":  2.0,
+                                                                               "minimum_reassociation_iou":  0.3,
+                                                                               "maximum_center_distance_ratio":  0.35,
+                                                                               "loose_dist":  0.4725,
+                                                                               "force_dist":  0.55,
+                                                                               "tracks":  [
+                                                                                              {
+                                                                                                  "person_track_id":  "cam-web-person-002",
+                                                                                                  "tracking_state":  "active",
+                                                                                                  "seconds_since_person_detection":  0.0,
+                                                                                                  "missed_detections":  0,
+                                                                                                  "reassociation_score":  0.9926159626102748,
+                                                                                                  "raw_tracker_id":  "bt-5",
+                                                                                                  "bbox":  [
+                                                                                                               586.9267578125,
+                                                                                                               230.46170043945312,
+                                                                                                               1181.30517578125,
+                                                                                                               841.3068237304688
+                                                                                                           ]
+                                                                                              }
+                                                                                          ]
+                                                                           },
+                                                     "raw_tracks_count":  1,
+                                                     "max_time_lost_seconds":  8.0,
+                                                     "events":  [
+
+                                                                ]
+                                                 }
+                         },
+    "runtime_mode":  "rtsp",
+    "is_simulated":  false,
+    "disclaimer":  "Indicadores estimados a partir de sinais visuais. NÃ£o constituem diagnÃ³stico, avaliaÃ§Ã£o psicolÃ³gica ou comprovaÃ§Ã£o de aprendizagem."
+}

@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-09-18T19:40:20.639Z",
+  "started_at": "2026-09-21T12:47:44.890Z",
   "fe": "http://127.0.0.1:5173",
   "edge": "http://127.0.0.1:8000",
   "cases": [
@@ -7,7 +7,7 @@
       "name": "edge_health",
       "ok": true,
       "result": "PASS",
-      "cameras_online": 0
+      "cameras_online": 1
     },
     {
       "name": "homolog_api",
@@ -43,6 +43,26 @@
       "result": "PASS"
     },
     {
+      "name": "env_block_label",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "simulator_evidence_cta",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "no_prod_lxp_wording",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "simulator_link_present",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
       "name": "context_section",
       "ok": true,
       "result": "PASS"
@@ -73,10 +93,10 @@
       "result": "PASS"
     }
   ],
-  "ended_at": "2026-09-18T19:40:33.851Z",
+  "ended_at": "2026-09-21T12:48:02.190Z",
   "summary": {
-    "pass": 13,
+    "pass": 17,
     "fail": 0,
-    "total": 13
+    "total": 17
   }
 }

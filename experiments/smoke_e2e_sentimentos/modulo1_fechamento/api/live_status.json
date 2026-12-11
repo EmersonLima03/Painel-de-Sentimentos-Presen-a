@@ -1,0 +1,82 @@
+﻿{
+    "ok":  true,
+    "device_id":  "edge-001",
+    "updated_at":  1789754877.919646,
+    "modules":  {
+                    "expression":  "debug",
+                    "face_landmarks":  "debug",
+                    "person_tracking":  "debug",
+                    "phone":  "debug",
+                    "pose":  "debug",
+                    "temporal_fusion":  "debug",
+                    "lxp":  "simulator"
+                },
+    "camera_status":  "rtsp_or_offline",
+    "session":  {
+                    "session_id":  "68b96c69-1b12-4670-af26-09f43b217687",
+                    "started_at":  1789763525.545046,
+                    "t_seconds":  -8647.5,
+                    "duration_target":  null,
+                    "playing":  true,
+                    "speed":  1.0,
+                    "source":  "live_rtsp",
+                    "bound":  true
+                },
+    "lesson_context":  {
+                           "schema_version":  1,
+                           "lesson_occurrence_id":  "44444444-4444-4444-4444-444444444421",
+                           "organization_id":  "11111111-1111-1111-1111-111111111111",
+                           "school_id":  "44444444-4444-4444-4444-444444444444",
+                           "class_group_id":  "44444444-4444-4444-4444-444444444402",
+                           "subject_id":  "44444444-4444-4444-4444-444444444401",
+                           "teacher_profile_id":  "994126e2-f0b7-544e-867e-0f580f256f8e",
+                           "room_id":  "44444444-4444-4444-4444-444444444403",
+                           "class_group_name":  "8o Ano Piloto",
+                           "subject_name":  "Matematica",
+                           "teacher_name":  "Professor Demo",
+                           "room_name":  "Sala Piloto 01",
+                           "title":  "Piloto final offline-online",
+                           "scheduled_start_at":  "2026-09-18T17:32:05.335160+00:00",
+                           "scheduled_duration_minutes":  50,
+                           "external_lesson_id":  "lesson-8b-math-50",
+                           "block_group_id":  null,
+                           "roster":  [
+                                          {
+                                              "student_id":  "44444444-4444-4444-4444-444444444411",
+                                              "full_name":  "Homolog Edge p01",
+                                              "edge_student_key":  "p01",
+                                              "external_ref":  "ext-stu-001"
+                                          },
+                                          {
+                                              "student_id":  "44444444-4444-4444-4444-444444444412",
+                                              "full_name":  "Homolog Edge p02",
+                                              "edge_student_key":  "p02",
+                                              "external_ref":  "ext-stu-002"
+                                          },
+                                          {
+                                              "student_id":  "44444444-4444-4444-4444-444444444413",
+                                              "full_name":  "Homolog Edge p03",
+                                              "edge_student_key":  "p03",
+                                              "external_ref":  "ext-stu-003"
+                                          }
+                                      ],
+                           "student_map":  {
+                                               "p01":  "ext-stu-001",
+                                               "p02":  "ext-stu-002",
+                                               "p03":  "ext-stu-003"
+                                           },
+                           "pushed_at":  "2026-09-18T17:32:05.541519+00:00"
+                       },
+    "kpis":  {
+                 "visible":  1,
+                 "present":  1,
+                 "observable":  1,
+                 "inconclusive":  0,
+                 "attention_index":  0.905,
+                 "climate":  "predominantly_neutral",
+                 "active_events":  8
+             },
+    "runtime_mode":  "rtsp",
+    "is_simulated":  false,
+    "disclaimer":  "Indicadores estimados a partir de sinais visuais. NÃ£o constituem diagnÃ³stico, avaliaÃ§Ã£o psicolÃ³gica ou comprovaÃ§Ã£o de aprendizagem."
+}

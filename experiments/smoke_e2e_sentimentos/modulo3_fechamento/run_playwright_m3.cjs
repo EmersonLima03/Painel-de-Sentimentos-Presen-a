@@ -75,7 +75,17 @@ async function main() {
     push("nav_lxp_homolog", (await nav.count()) > 0);
     if ((await nav.count()) > 0) {
       await nav.click();
-      await page.waitForTimeout(2500);
+      // Aggregator may take several seconds (Edge + Simulator views).
+      await page
+        .waitForSelector('[data-testid="lxp-homolog-view"]', { timeout: 30000 })
+        .catch(() => null);
+      await page
+        .waitForFunction(() => {
+          const el = document.querySelector('[data-testid="lxp-homolog-view"]');
+          return el && !/Carregando homologação/i.test(el.textContent || "");
+        }, { timeout: 30000 })
+        .catch(() => null);
+      await page.waitForTimeout(800);
     }
     await shot(page, "01_lxp_homolog");
 
@@ -86,6 +96,23 @@ async function main() {
     push("header_simulator_badge", /SIMULATOR/i.test(bodyText));
     push("disclaimer_prod", /n[aã]o conectado ao LXP de produ/i.test(bodyText));
     push("simulator_project", /zasbmqwwkecmjbebejev/i.test(bodyText));
+    push(
+      "env_block_label",
+      /Ambiente LXP/i.test(bodyText) && /Simulator\s*[·.]\s*Homologa/i.test(bodyText)
+    );
+    push(
+      "simulator_evidence_cta",
+      /Ver evid[eê]ncia no Simulator/i.test(bodyText) &&
+        /Ambiente externo de homologa/i.test(bodyText)
+    );
+    push(
+      "no_prod_lxp_wording",
+      !/LXP conectado/i.test(bodyText) &&
+        !/Presen[cç]a confirmada no LXP(?!\s+de homolog)/i.test(bodyText) &&
+        !/Enviado para o LXP(?!\s+de homolog)/i.test(bodyText)
+    );
+    const simLink = page.locator('a.lh-btn-secondary[href*="simulator-admin"]');
+    push("simulator_link_present", (await simLink.count()) > 0);
     push("context_section", (await page.getByTestId("lxp-homolog-context").count()) > 0);
     push("pipeline_section", (await page.getByTestId("lxp-homolog-pipeline").count()) > 0);
     push("event_section", (await page.getByTestId("lxp-homolog-event").count()) > 0);

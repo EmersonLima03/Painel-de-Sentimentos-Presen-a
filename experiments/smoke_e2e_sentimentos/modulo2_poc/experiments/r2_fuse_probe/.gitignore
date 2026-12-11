@@ -1,0 +1,12 @@
+# Secrets — NUNCA commitar
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Artefatos locais do probe
+results/
+node_modules/
+.wrangler/
+dist/
+*.log

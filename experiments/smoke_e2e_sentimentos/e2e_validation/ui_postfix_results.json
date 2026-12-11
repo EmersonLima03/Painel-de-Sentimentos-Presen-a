@@ -1,0 +1,76 @@
+{
+  "pass": 10,
+  "fail": 0,
+  "results": [
+    {
+      "area": "Login inválido",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/login_invalid.png",
+      "notes": "Presença\npainel da aula\nAo vivo\n1\nRelatórios\nEscola\nHistórico\nConfigurações\nPainel legado\nConfigurações\n\nPreferências locais deste navegador\n\nIndicadores estima",
+      "at": "2026-09-17T18:40:03.547349+00:00"
+    },
+    {
+      "area": "Login gestor",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/login_gestor.png",
+      "notes": "admin=True",
+      "at": "2026-09-17T18:40:07.914599+00:00"
+    },
+    {
+      "area": "Turma imediata",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/turma_create.png",
+      "notes": "Presença\npainel da aula\nAo vivo\n1\nRelatórios\nEscola\nHistórico\nConfigurações\nADMINISTRAÇÃO\nAdministração\nPainel legado\nAdministração\n\nCadastro da escola — apenas a sua organização\n\nIndicadores estimado",
+      "at": "2026-09-17T18:40:11.210482+00:00"
+    },
+    {
+      "area": "Turma após reload",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/turma_reload.png",
+      "notes": "Presença\npainel da aula\nAo vivo\n1\nRelatórios\nEscola\nHistórico\nConfigurações\nADMINISTRAÇÃO\nAdministração\nPainel legado\nAdministração\n\nCadastro da escola — apenas a sua organização\n\nIndicadores estimado",
+      "at": "2026-09-17T18:40:14.457278+00:00"
+    },
+    {
+      "area": "Aluno criado",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/aluno.png",
+      "notes": "",
+      "at": "2026-09-17T18:40:16.550870+00:00"
+    },
+    {
+      "area": "Matrícula ended",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/matricula.png",
+      "notes": "retirar clicado",
+      "at": "2026-09-17T18:40:19.099042+00:00"
+    },
+    {
+      "area": "Professor menu",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/professor.png",
+      "notes": "['Ao vivo1', 'Relatórios', 'Escola', 'Histórico', 'Configurações', 'Minhas turmas']",
+      "at": "2026-09-17T18:40:24.320301+00:00"
+    },
+    {
+      "area": "Dashboard",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/dashboard.png",
+      "notes": "presença\npainel da aula\nao vivo\n1\nrelatórios\nescola\nhistórico\nconfigurações\nadministração\nminhas turmas\npainel legado\ntu",
+      "at": "2026-09-17T18:40:26.017017+00:00"
+    },
+    {
+      "area": "Dashboard offline UX",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/dashboard_offline.png",
+      "notes": "Presença\npainel da aula\nAo vivo\n1\nRelatórios\nEscola\nHistórico\nConfigurações\nADMINISTRAÇÃO\nMinhas turmas\nPainel legado\nConexão com a sala temporariamente indisponível.\n\nEstamos tentando reconectar. Os ",
+      "at": "2026-09-17T18:40:30.691608+00:00"
+    },
+    {
+      "area": "Dashboard reconectou",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui_postfix/dashboard_online.png",
+      "notes": "Presença\npainel da aula\nAo vivo\n1\nRelatórios\nEscola\nHistórico\nConfigurações\nADMINISTRAÇÃO\nMinhas turmas\nPainel legado\nTurma não configurada\nSem conexão\n\nProfess",
+      "at": "2026-09-17T18:40:34.846384+00:00"
+    }
+  ]
+}

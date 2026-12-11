@@ -1,0 +1,44 @@
+{
+  "started_at": "2026-09-18T17:33:14.774Z",
+  "cases": [
+    {
+      "name": "edge_health",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "live_context",
+      "ok": true,
+      "result": "PASS",
+      "snippet": "Presença\npainel da aula\nAo vivo\n1\nRelatórios\nEscola\nHistórico\nConfigurações\nPainel legado\n8o Ano Piloto · Matematica\nSem conexão\n\nProfessor: Professor Demo · Sala Sala Piloto 01\n\nHorário previsto: 14:32–15:22\n\nSessão iniciada às 17:32 · AO VIVO\n·\nDuração prevista: 50 min\n·\nTempo "
+    },
+    {
+      "name": "live_no_raw_http_error",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "live_no_tri_jargon",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "live_presence_signal",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "history_ok",
+      "ok": true,
+      "result": "PASS"
+    },
+    {
+      "name": "report_ok",
+      "ok": true,
+      "result": "PASS"
+    }
+  ],
+  "ended_at": "2026-09-18T17:33:27.969Z",
+  "passed": 7,
+  "total": 7
+}

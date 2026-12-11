@@ -1,0 +1,41 @@
+{
+  "/api/v1/live/status": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/live/state": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/live": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/dashboard": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/presence": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/session": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/sessions": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/sessions/current": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/live/status": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/live/status": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/classroom/live": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/pedagogical/live": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  },
+  "/api/v1/report/current": {
+    "err": "[WinError 10061] Nenhuma conex\u00e3o p\u00f4de ser feita porque a m\u00e1quina de destino as recusou ativamente"
+  }
+}

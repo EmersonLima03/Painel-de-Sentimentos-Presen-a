@@ -1,0 +1,25 @@
+{
+  "send_a": true,
+  "send_b": true,
+  "row_count": 1,
+  "sim": {
+    "http": 200,
+    "rows": [
+      {
+        "id": "9ba25bae-ccb7-4e75-80b7-693b3eb4ad36",
+        "lesson_id": "a1111111-1111-1111-1111-111111111105",
+        "student_id": "a1111111-1111-1111-1111-111111111107",
+        "external_lesson_id": "lesson-8b-math-50",
+        "external_student_id": "ext-stu-001",
+        "status": "present",
+        "occurred_at": "2026-09-18T17:32:09+00:00",
+        "source": "sentimentos",
+        "source_event_id": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+        "received_at": "2026-09-18T12:14:17.038246+00:00",
+        "created_at": "2026-09-18T12:14:17.038246+00:00",
+        "updated_at": "2026-09-18T12:14:17.038246+00:00"
+      }
+    ],
+    "count": 1
+  }
+}

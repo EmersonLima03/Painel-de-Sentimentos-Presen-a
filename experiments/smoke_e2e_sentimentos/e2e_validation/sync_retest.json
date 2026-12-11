@@ -1,0 +1,86 @@
+{
+  "at": "2026-09-17T18:07:00.291839+00:00",
+  "session_id": "fc9eb3ff-3b20-4e34-8ea1-2c6e10bda757",
+  "event_id": "e30b9e87-fb50-42a0-98cd-a58c0f2307ee",
+  "pending_offline": {
+    "product_pending": 14,
+    "telemetry_pending": 35891,
+    "ignored_pending": 0,
+    "pending_by_type": {
+      "attendance_checkin": 2,
+      "behavioral_event": 2959,
+      "class_session_upsert": 5,
+      "climate_window": 12907,
+      "engagement_window": 20010,
+      "session_event_upsert": 5,
+      "session_report_snapshot": 4,
+      "test": 13
+    }
+  },
+  "after_fail_attempt": {
+    "product_pending": 14,
+    "telemetry_pending": 35891,
+    "ignored_pending": 0,
+    "pending_by_type": {
+      "attendance_checkin": 2,
+      "behavioral_event": 2959,
+      "class_session_upsert": 5,
+      "climate_window": 12907,
+      "engagement_window": 20010,
+      "session_event_upsert": 5,
+      "session_report_snapshot": 4,
+      "test": 13
+    }
+  },
+  "outbox_rows": [
+    {
+      "event_id": "session:fc9eb3ff-3b20-4e34-8ea1-2c6e10bda757:active",
+      "status": "pending",
+      "retries": 1
+    },
+    {
+      "event_id": "evt:e30b9e87-fb50-42a0-98cd-a58c0f2307ee:open",
+      "status": "pending",
+      "retries": 1
+    },
+    {
+      "event_id": "snap:fc9eb3ff-3b20-4e34-8ea1-2c6e10bda757:1789668394:0",
+      "status": "pending",
+      "retries": 1
+    }
+  ],
+  "sent_count": 14,
+  "cloud_session": {
+    "http": 200,
+    "rows": [
+      {
+        "id": "fc9eb3ff-3b20-4e34-8ea1-2c6e10bda757",
+        "title": "E2E Sync Retest 9b5120",
+        "status": "active",
+        "school_id": "22222222-2222-2222-2222-222222222222"
+      }
+    ]
+  },
+  "cloud_event": {
+    "http": 200,
+    "rows": [
+      {
+        "id": "e30b9e87-fb50-42a0-98cd-a58c0f2307ee",
+        "session_id": "fc9eb3ff-3b20-4e34-8ea1-2c6e10bda757",
+        "event_type": "phone_use"
+      }
+    ]
+  },
+  "cloud_snaps": {
+    "http": 200,
+    "rows": [
+      {
+        "id": "6abf5a9a-a976-7745-aa89-0f33dda6b4ea",
+        "session_id": "fc9eb3ff-3b20-4e34-8ea1-2c6e10bda757",
+        "is_final": false
+      }
+    ]
+  },
+  "parity_session": true,
+  "parity_event": true
+}

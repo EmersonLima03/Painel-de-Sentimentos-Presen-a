@@ -1,0 +1,18 @@
+{
+  "session_id": "843abe42-94f5-4b16-b999-a53b08924e0a",
+  "checkin_event_id_online": "24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+  "event_id_online": "lxp-att:24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+  "before_lxp": [
+    "lxp-att:b394eb86-b2dd-4a15-9ec9-cd4f7272bb03",
+    "lxp-att:64739219-6ec5-45cb-89ca-ec481f96e6a4",
+    "lxp-att:fase5b-offline-402773d8-34a2-4a60-a819-0cbd46815c3f",
+    "lxp-att:24dcb0fe-bc38-492f-a529-fe0cbd08c221",
+    "lxp-att:fase5b-offline-004ab109-85f2-4188-a0ce-91cfd584cac6",
+    "lxp-att:846f5e78-ed14-45d1-969e-a3539d412b6b",
+    "lxp-att:fase5b-offline-cf8c2d2b-ffa3-4e7d-a06c-ecaddc12082c",
+    "lxp-att:331743af-b171-4592-a531-38fe73908b43",
+    "lxp-att:ac224adb-c378-475a-912e-e5a1f8b646bb",
+    "lxp-att:8b728c11-81d5-4c5b-8e43-6ee2fdaccfcc"
+  ],
+  "ready_for_offline": true
+}

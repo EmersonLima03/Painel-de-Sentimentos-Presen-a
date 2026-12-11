@@ -1,0 +1,16 @@
+{
+  "name": "m2-r2-fuse-probe",
+  "private": true,
+  "description": "POC isolado R2 FUSE para M2 — NÃO é enrollment",
+  "scripts": {
+    "check-docker": "docker info",
+    "build-image": "docker build -t m2-r2-fuse-probe:local .",
+    "deploy-probe": "echo BLOQUEADO: habilitar R2 + Docker antes && exit 1"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "^0.0.30"
+  },
+  "devDependencies": {
+    "wrangler": "^4.136.1"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "base": "http://127.0.0.1:4173",
+  "results": [
+    {
+      "area": "Login",
+      "result": "FAIL",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/01_gestor_after_login.png",
+      "notes": "admin=False",
+      "at": "2026-09-17T18:14:56.402767+00:00"
+    },
+    {
+      "area": "Nav Dashboard",
+      "result": "FAIL",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/nav_dashboard.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações Painel legado Não foi possível atualizar  O se",
+      "at": "2026-09-17T18:14:56.513939+00:00"
+    },
+    {
+      "area": "Nav Ao vivo",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/nav_ao_vivo.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações Painel legado Não foi possível atualizar  O se",
+      "at": "2026-09-17T18:14:57.371520+00:00"
+    },
+    {
+      "area": "Nav Relatórios",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/nav_relatórios.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administração Painel legado Não ",
+      "at": "2026-09-17T18:14:58.236453+00:00"
+    },
+    {
+      "area": "Nav Histórico",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/nav_histórico.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administração Painel legado Não ",
+      "at": "2026-09-17T18:14:59.133016+00:00"
+    },
+    {
+      "area": "Nav Administração",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/nav_administração.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administração Painel legado Não ",
+      "at": "2026-09-17T18:14:59.960749+00:00"
+    },
+    {
+      "area": "Nav Configurações",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/nav_configurações.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administração Painel legado Não ",
+      "at": "2026-09-17T18:15:00.791674+00:00"
+    },
+    {
+      "area": "Escola UI",
+      "result": "FAIL",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/02_escola.png",
+      "notes": "sem input",
+      "at": "2026-09-17T18:15:02.324060+00:00"
+    },
+    {
+      "area": "Disciplinas UI",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/03_disciplinas.png",
+      "notes": "UI Disc c382f",
+      "at": "2026-09-17T18:15:07.793021+00:00"
+    },
+    {
+      "area": "Turmas UI",
+      "result": "FAIL",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/04_turmas.png",
+      "notes": "UI Turma c382f",
+      "at": "2026-09-17T18:15:13.152920+00:00"
+    },
+    {
+      "area": "Alunos UI",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/05_alunos.png",
+      "notes": "UI Aluno c382f",
+      "at": "2026-09-17T18:15:18.516113+00:00"
+    },
+    {
+      "area": "Equipe UI",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/admin_equipe.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administraçã",
+      "at": "2026-09-17T18:15:20.049273+00:00"
+    },
+    {
+      "area": "Salas UI",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/admin_salas.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administraçã",
+      "at": "2026-09-17T18:15:21.597193+00:00"
+    },
+    {
+      "area": "Devices UI",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/admin_devices.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administraçã",
+      "at": "2026-09-17T18:15:23.178190+00:00"
+    },
+    {
+      "area": "Câmeras UI",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/admin_câmeras.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administraçã",
+      "at": "2026-09-17T18:15:24.762607+00:00"
+    },
+    {
+      "area": "Matrículas UI",
+      "result": "FAIL",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/admin_matrículas.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administraçã",
+      "at": "2026-09-17T18:15:25.564651+00:00"
+    },
+    {
+      "area": "Histórico UI",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/06_historico_gestor.png",
+      "notes": "Presença painel da aula Ao vivo Relatórios Escola Histórico Configurações ADMINISTRAÇÃO Administração Painel legado Não foi possível atualiz",
+      "at": "2026-09-17T18:15:26.428368+00:00"
+    },
+    {
+      "area": "Relatório UI",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/07_relatorio.png",
+      "notes": "",
+      "at": "2026-09-17T18:15:27.527469+00:00"
+    },
+    {
+      "area": "Dashboard UI",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/08_dashboard.png",
+      "notes": "tech_leak=False ped=True",
+      "at": "2026-09-17T18:15:29.249331+00:00"
+    },
+    {
+      "area": "Professor menu",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/09_professor.png",
+      "notes": "sidebar=['Ao vivo', 'Relatórios', 'Escola', 'Histórico', 'Configurações', 'Minhas turmas'] admin=False",
+      "at": "2026-09-17T18:15:34.877199+00:00"
+    },
+    {
+      "area": "Professor admin URL",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/10_professor_admin_url.png",
+      "notes": "presença painel da aula ao vivo relatórios escola histórico configurações administração minhas turmas painel legado não ",
+      "at": "2026-09-17T18:15:36.059602+00:00"
+    },
+    {
+      "area": "Monitor menu",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/11_monitor.png",
+      "notes": "sidebar=['Ao vivo', 'Relatórios', 'Escola', 'Histórico', 'Configurações', 'Minhas turmas']",
+      "at": "2026-09-17T18:15:41.700728+00:00"
+    },
+    {
+      "area": "Monitor admin URL",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/12_monitor_admin_url.png",
+      "notes": "presença painel da aula ao vivo relatórios escola histórico configurações administração minhas turmas painel legado não ",
+      "at": "2026-09-17T18:15:42.843822+00:00"
+    },
+    {
+      "area": "Logout",
+      "result": "PASS",
+      "evidence": "experiments/smoke_e2e_sentimentos/e2e_validation/ui/13_logout.png",
+      "notes": "",
+      "at": "2026-09-17T18:15:44.459431+00:00"
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:40:107895",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[dashboard] Error: 500 Internal Server Error\n    at Bt (http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100195)\n    at async http://127.0.0.1:4173/assets/index-Dhw1mDmf.js:68:100915"
+  ],
+  "pass": 19,
+  "fail": 5,
+  "at": "2026-09-17T18:15:45.574805+00:00"
+}

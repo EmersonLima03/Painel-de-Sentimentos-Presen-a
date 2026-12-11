@@ -1,0 +1,24 @@
+{
+  "initial": {
+    "event_id": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+    "status": "pending",
+    "retries": 0,
+    "last_error": null,
+    "payload_safe": {
+      "lesson_id": "lesson-8b-math-50",
+      "student_id": "ext-stu-001",
+      "edge_student_key": "p01",
+      "source_checkin_event_id": "703c47bd-59f0-4c15-8e01-2880c5eb2079"
+    }
+  },
+  "after_wait": {
+    "event_id": "lxp-att:703c47bd-59f0-4c15-8e01-2880c5eb2079",
+    "status": "pending",
+    "retries": 0,
+    "last_error": null
+  },
+  "edge_healthy": true,
+  "cameras_online": 1,
+  "present": 1,
+  "session_id": "68b96c69-1b12-4670-af26-09f43b217687"
+}

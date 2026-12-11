@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-09-18T12:32:09.586868+00:00",
+  "started_at": "2026-09-18T15:46:17.357694+00:00",
   "simulator_url": "https://zasbmqwwkecmjbebejev.supabase.co/functions/v1/attendance-events",
   "cases": [
     {
@@ -61,35 +61,15 @@
     },
     {
       "name": "student_edge_map_p01_p03",
-      "ok": true,
-      "result": "PASS",
-      "students": [
-        {
-          "external_student_id": "ext-stu-001",
-          "edge_student_key": "p01",
-          "full_name": "Aluno Demo Um"
-        },
-        {
-          "external_student_id": "ext-stu-002",
-          "edge_student_key": "p02",
-          "full_name": "Aluno Demo Dois"
-        },
-        {
-          "external_student_id": "ext-stu-003",
-          "edge_student_key": "p03",
-          "full_name": "Aluno Demo Três"
-        }
-      ]
+      "ok": false,
+      "result": "FAIL",
+      "students": null
     },
     {
       "name": "lesson_50_students_linked",
-      "ok": true,
-      "result": "PASS",
-      "enrolled": [
-        "ext-stu-001",
-        "ext-stu-002",
-        "ext-stu-003"
-      ]
+      "ok": false,
+      "result": "FAIL",
+      "enrolled": []
     },
     {
       "name": "flow_50_send",
@@ -100,24 +80,19 @@
         "ok": true,
         "status": "accepted",
         "result": "inserted",
-        "event_id": "fase5b-50-ba669a30-c939-4e2b-95b4-07afb594e76d",
+        "event_id": "fase5b-50-de35d8af-26e9-4aed-bd0c-71eb05e2babb",
         "attendance_id": "9ba25bae-ccb7-4e75-80b7-693b3eb4ad36",
         "contract_version": "attendance.events.v1"
       }
     },
     {
       "name": "flow_50_db_record",
-      "ok": true,
-      "result": "PASS",
-      "rows": [
-        {
-          "id": "9ba25bae-ccb7-4e75-80b7-693b3eb4ad36",
-          "external_lesson_id": "lesson-8b-math-50",
-          "external_student_id": "ext-stu-001",
-          "status": "present",
-          "source_event_id": "fase5b-50-ba669a30-c939-4e2b-95b4-07afb594e76d"
-        }
-      ]
+      "ok": false,
+      "result": "FAIL",
+      "rows": {
+        "message": "No API key found in request",
+        "hint": "No `apikey` request header or url param was found."
+      }
     },
     {
       "name": "flow_100_send",
@@ -128,31 +103,19 @@
         "ok": true,
         "status": "accepted",
         "result": "inserted",
-        "event_id": "fase5b-100-61db66f2-c330-4ef8-9100-e3b6b7164d6c",
+        "event_id": "fase5b-100-e6038897-0d00-4f4a-9de3-46f2a5891f53",
         "attendance_id": "5594f200-5807-47cd-a401-b6c23ba17e23",
         "contract_version": "attendance.events.v1"
       }
     },
     {
       "name": "flow_100_single_record",
-      "ok": true,
-      "result": "PASS",
-      "rows": [
-        {
-          "id": "5594f200-5807-47cd-a401-b6c23ba17e23",
-          "lesson_id": "a1111111-1111-1111-1111-111111111106",
-          "student_id": "a1111111-1111-1111-1111-111111111108",
-          "external_lesson_id": "lesson-8b-math-100",
-          "external_student_id": "ext-stu-002",
-          "status": "present",
-          "occurred_at": "2026-09-18T12:32:17.628745+00:00",
-          "source": "sentimentos",
-          "source_event_id": "fase5b-100-61db66f2-c330-4ef8-9100-e3b6b7164d6c",
-          "received_at": "2026-09-18T12:26:58.083855+00:00",
-          "created_at": "2026-09-18T12:26:58.083855+00:00",
-          "updated_at": "2026-09-18T12:26:58.083855+00:00"
-        }
-      ],
+      "ok": false,
+      "result": "FAIL",
+      "rows": {
+        "message": "No API key found in request",
+        "hint": "No `apikey` request header or url param was found."
+      },
       "behavior": "Um external_lesson_id de 100 min = um registro de chamada (não duplica por duração)"
     },
     {
@@ -163,21 +126,21 @@
         {
           "edge": "p01",
           "ext": "ext-stu-001",
-          "event_id": "fase5b-map-p01-6375fe38-6da2-4c0e-ba8b-ece250133640",
+          "event_id": "fase5b-map-p01-45969f80-3e0e-472a-866c-0749e37b1b08",
           "http": 200,
           "ok": true
         },
         {
           "edge": "p02",
           "ext": "ext-stu-002",
-          "event_id": "fase5b-map-p02-15bae6a3-490e-4a4b-aeb0-72f3bfef438c",
+          "event_id": "fase5b-map-p02-01b3933e-ae13-498e-8f71-ccac4cdb75a8",
           "http": 200,
           "ok": true
         },
         {
           "edge": "p03",
           "ext": "ext-stu-003",
-          "event_id": "fase5b-map-p03-b9543612-5371-4696-bd0b-b7f72908c765",
+          "event_id": "fase5b-map-p03-635121f5-0a20-4fab-b66e-1923964605b9",
           "http": 200,
           "ok": true
         }
@@ -185,12 +148,12 @@
     },
     {
       "name": "idempotency_10x",
-      "ok": true,
-      "result": "PASS",
+      "ok": false,
+      "result": "FAIL",
       "unique_attendance_ids": [
         "00823648-9175-4a4e-adad-d6e636bbe225"
       ],
-      "db_count": 1
+      "db_count": null
     },
     {
       "name": "error_invalid_token",
@@ -207,7 +170,7 @@
         "ok": false,
         "status": "invalid",
         "error": "lesson_not_found",
-        "event_id": "fase5b-nolesson-bc116ddc-acaf-4ef7-b5da-e83e19352cfe"
+        "event_id": "fase5b-nolesson-9e6ca4c4-d7d4-4547-a840-110672b5b98d"
       }
     },
     {
@@ -219,7 +182,7 @@
         "ok": false,
         "status": "invalid",
         "error": "student_not_found",
-        "event_id": "fase5b-nostu-631d9fed-7d39-4fb9-82cd-12b3685a5c22"
+        "event_id": "fase5b-nostu-0b3ed06d-dd16-4428-a44a-d10a5749591c"
       }
     },
     {
@@ -231,7 +194,7 @@
         "ok": true,
         "status": "accepted",
         "result": "duplicate",
-        "event_id": "fase5b-idem-f23b756a-ffba-4745-8e39-e20e5be02b2a",
+        "event_id": "fase5b-idem-fd087167-5776-4df6-9c47-80b58f887098",
         "attendance_id": "00823648-9175-4a4e-adad-d6e636bbe225",
         "contract_version": "attendance.events.v1"
       }
@@ -245,11 +208,11 @@
     },
     {
       "name": "offline_to_online_syncworker",
-      "ok": true,
-      "result": "PASS",
-      "event_id": "lxp-att:fase5b-offline-004ab109-85f2-4188-a0ce-91cfd584cac6",
-      "final_status": "sent",
-      "sends": 1,
+      "ok": false,
+      "result": "FAIL",
+      "event_id": "lxp-att:fase5b-offline-402773d8-34a2-4a60-a819-0cbd46815c3f",
+      "final_status": "pending",
+      "sends": 0,
       "note": "event_id estável; 1 send após recovery; não duplica"
     }
   ],
@@ -257,18 +220,13 @@
     "durations_min": {
       "lesson-8b-math-50": 50,
       "lesson-8b-math-100": 100
-    },
-    "student_map": {
-      "p01": "ext-stu-001",
-      "p02": "ext-stu-002",
-      "p03": "ext-stu-003"
     }
   },
-  "passed": true,
+  "passed": false,
   "summary": {
     "total": 18,
-    "pass": 18,
-    "fail": 0
+    "pass": 12,
+    "fail": 6
   },
-  "finished_at": "2026-09-18T12:33:18.106268+00:00"
+  "finished_at": "2026-09-18T15:47:26.113360+00:00"
 }

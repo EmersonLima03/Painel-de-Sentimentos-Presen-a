@@ -1,0 +1,42 @@
+{
+  "probe": "m2-r2-fuse-probe",
+  "ts": "2026-09-22T02:20:00Z",
+  "status": "BLOCKED",
+  "bucket_attempted": "m2-enrollment-poc",
+  "account_id": "8b1296d8b57a61ac0d53c62cdbf054f5",
+  "account_name": "Gadelha Group",
+  "reference": "https://developers.cloudflare.com/containers/examples/r2-fuse-mount/",
+  "blockers": [
+    {
+      "id": "R2_NOT_ENABLED",
+      "code": 10042,
+      "message": "Please enable R2 through the Cloudflare Dashboard.",
+      "evidence": "wrangler r2 bucket list / create m2-enrollment-poc"
+    },
+    {
+      "id": "DOCKER_DAEMON_STOPPED",
+      "message": "Docker daemon está parado.",
+      "evidence": "docker API npipe dockerDesktopLinuxEngine not found"
+    }
+  ],
+  "tests": {
+    "criar_bucket": "FAIL",
+    "mount": "FAIL",
+    "write": "FAIL",
+    "read": "FAIL",
+    "persistencia_apos_restart": "FAIL",
+    "sqlite": "FAIL",
+    "npy": "FAIL",
+    "jpg": "FAIL",
+    "secrets": "PASS",
+    "isolamento": "PASS"
+  },
+  "notes": {
+    "secrets": "Nenhum Access Key / Secret Key criado, impresso ou commitado. Apenas .env.example placeholders.",
+    "isolamento": "Estrutura exclusiva em modulo2_poc/experiments/r2_fuse_probe/. Enrollment e produto não alterados. Bucket exclusivo planejado: m2-enrollment-poc (não criado).",
+    "performance": "NÃO MEDIDO — POC runtime não executou."
+  },
+  "m2_enrollment_altered": false,
+  "deploy_m2": false,
+  "commit": false
+}

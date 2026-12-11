@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "purpose": "Roteiros experimentais de temporização visual — NÃO são contratos oficiais",
+    "countdown_seconds_default": 5
+  },
+  "scripts": [
+    {
+      "id": "C_HEADSET",
+      "label": "C — HEADSET",
+      "checklist_key": "C_fone_rep2.mp4",
+      "countdown_seconds": 5,
+      "phases": [
+        { "id": "prep", "action": "PREPARE-SE", "instruction": "Fique frontal, sem celular na mão", "seconds": 5, "kind": "normal" },
+        { "id": "act", "action": "AGORA: HEADSET", "instruction": "Mantenha o fone/headset visível — sem celular", "seconds": 20, "kind": "action" },
+        { "id": "end", "action": "VOLTE AO NORMAL", "instruction": "Pose frontal normal", "seconds": 5, "kind": "normal" }
+      ]
+    },
+    {
+      "id": "I_PERFIL",
+      "label": "I — PERFIL",
+      "checklist_key": "Iperfil.mp4",
+      "countdown_seconds": 5,
+      "phases": [
+        { "id": "front1", "action": "AGORA: FRONTAL", "instruction": "Olhe para a câmera", "seconds": 5, "kind": "normal" },
+        { "id": "profile", "action": "AGORA: PERFIL", "instruction": "Vire o rosto de lado e mantenha", "seconds": 20, "kind": "action" },
+        { "id": "front2", "action": "VOLTE AO NORMAL", "instruction": "Volte para frontal", "seconds": 5, "kind": "normal" }
+      ]
+    },
+    {
+      "id": "HEADDOWN",
+      "label": "HEADDOWN",
+      "checklist_key": "HEADDOWN_rosto_invisivel_corpo_presente.mp4",
+      "countdown_seconds": 5,
+      "phases": [
+        { "id": "n1", "action": "AGORA: NORMAL", "instruction": "Olhe para a câmera", "seconds": 5, "kind": "normal" },
+        { "id": "down", "action": "AGORA: CABEÇA BAIXA", "instruction": "Baixe o queixo (mesa/colo) e mantenha", "seconds": 25, "kind": "action" },
+        { "id": "n2", "action": "VOLTE AO NORMAL", "instruction": "Levante a cabeça e olhe a câmera", "seconds": 5, "kind": "normal" }
+      ]
+    },
+    {
+      "id": "L_UMA_MAO",
+      "label": "L — UMA MÃO",
+      "checklist_key": "L_uma_mao_cobrindo_rosto.mp4",
+      "countdown_seconds": 5,
+      "phases": [
+        { "id": "n1", "action": "AGORA: NORMAL", "instruction": "Mãos longe do rosto", "seconds": 5, "kind": "normal" },
+        { "id": "cover", "action": "AGORA: UMA MÃO NO ROSTO", "instruction": "Cubra o rosto com uma mão e mantenha", "seconds": 20, "kind": "action" },
+        { "id": "n2", "action": "VOLTE AO NORMAL", "instruction": "Solte a mão", "seconds": 5, "kind": "normal" }
+      ]
+    },
+    {
+      "id": "K_DUAS_MAOS",
+      "label": "K — DUAS MÃOS",
+      "checklist_key": "K_duas_maos_cobrindo_rosto.mp4",
+      "countdown_seconds": 5,
+      "phases": [
+        { "id": "n1", "action": "AGORA: NORMAL", "instruction": "Mãos longe do rosto", "seconds": 5, "kind": "normal" },
+        { "id": "cover", "action": "AGORA: DUAS MÃOS NO ROSTO", "instruction": "Cubra o rosto com as duas mãos", "seconds": 20, "kind": "action" },
+        { "id": "n2", "action": "VOLTE AO NORMAL", "instruction": "Solte as mãos", "seconds": 5, "kind": "normal" }
+      ]
+    },
+    {
+      "id": "F_DIGITANDO",
+      "label": "F — DIGITANDO",
+      "checklist_key": "F_digitando.mp4",
+      "countdown_seconds": 5,
+      "phases": [
+        { "id": "n1", "action": "AGORA: NORMAL", "instruction": "Olhe a câmera", "seconds": 5, "kind": "normal" },
+        { "id": "type", "action": "AGORA: DIGITAR", "instruction": "Digite olhando a tela (sem fechar os olhos)", "seconds": 20, "kind": "action" },
+        { "id": "n2", "action": "VOLTE AO NORMAL", "instruction": "Pare de digitar, olhe a câmera", "seconds": 5, "kind": "normal" }
+      ]
+    },
+    {
+      "id": "P_CELULAR",
+      "label": "P — CELULAR NA MÃO",
+      "checklist_key": "P1-P5.mp4",
+      "countdown_seconds": 5,
+      "phases": [
+        { "id": "n1", "action": "AGORA: NORMAL", "instruction": "Sem celular na mão", "seconds": 5, "kind": "normal" },
+        { "id": "phone", "action": "AGORA: CELULAR NA MÃO", "instruction": "Pegue o celular e use/olhe (~12s+)", "seconds": 25, "kind": "action" },
+        { "id": "n2", "action": "VOLTE AO NORMAL", "instruction": "Guarde o celular", "seconds": 5, "kind": "normal" }
+      ]
+    },
+    {
+      "id": "BASELINE",
+      "label": "BASELINE FRONTAL",
+      "checklist_key": "",
+      "countdown_seconds": 5,
+      "phases": [
+        { "id": "hold", "action": "AGORA: FRONTAL", "instruction": "Olhe a câmera, sério/neutro, sem celular", "seconds": 20, "kind": "action" }
+      ]
+    }
+  ]
+}

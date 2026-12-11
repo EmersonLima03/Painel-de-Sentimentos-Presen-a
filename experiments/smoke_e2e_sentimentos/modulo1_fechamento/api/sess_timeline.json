@@ -1,0 +1,567 @@
+﻿{
+    "session_id":  "68b96c69-1b12-4670-af26-09f43b217687",
+    "timeline":  [
+                     {
+                         "t":  -10166.6,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10166.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10166.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10166.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10166.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10165.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10165.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10165.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10165.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10165.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10165.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10165.1,
+                         "type":  "climate_sample",
+                         "label":  "predominantly_neutral",
+                         "observable_pct":  100.0
+                     },
+                     {
+                         "t":  -10164.7,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10164.7,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10164.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10164.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10164.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10164.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10163.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10163.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10163.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10163.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10163.3,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10163.3,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10163.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10163.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10162.6,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10162.6,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10162.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10162.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10162.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10162.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10162.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10162.0,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10161.7,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10161.7,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10161.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10161.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10161.3,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10161.3,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10160.9,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10160.9,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10160.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10160.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10160.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10160.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10160.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10160.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10159.9,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10159.9,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10159.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10159.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10159.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10159.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10159.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10159.1,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10158.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10158.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10158.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10158.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10158.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10158.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10158.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10158.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10157.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10157.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10157.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10157.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10157.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10157.2,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10156.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10156.8,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10156.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10156.5,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     },
+                     {
+                         "t":  -10156.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "c012e2fa-50f5-4354-8ba2-1f9a7a845091"
+                     },
+                     {
+                         "t":  -10156.4,
+                         "type":  "event_opened",
+                         "label":  "possible_drowsiness",
+                         "student_id":  "p01",
+                         "event_id":  "4670ad12-7d21-492e-8685-fd1f5e38652d"
+                     }
+                 ],
+    "runtime_mode":  "rtsp",
+    "is_simulated":  false,
+    "disclaimer":  "Indicadores estimados a partir de sinais visuais. NÃ£o constituem diagnÃ³stico, avaliaÃ§Ã£o psicolÃ³gica ou comprovaÃ§Ã£o de aprendizagem."
+}

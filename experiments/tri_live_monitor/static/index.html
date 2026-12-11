@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TRI Live Monitor (experimental)</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <strong>TRI Live Monitor</strong>
+      <span class="badge">experimental · READ-ONLY</span>
+    </div>
+    <div class="hint">Só lê endpoints existentes do produto · <code>experiments/tri_live_monitor</code></div>
+  </header>
+
+  <section class="statusbar" id="statusBar">
+    <div class="ind"><span class="dot" id="dotProduct"></span> PRODUTO <strong id="lblProduct">…</strong></div>
+    <div class="ind"><span class="dot" id="dotSnap"></span> SNAPSHOT <strong id="lblSnap">…</strong></div>
+    <div class="ind"><span class="dot" id="dotVideo"></span> VÍDEO <strong id="lblVideo">…</strong></div>
+    <div class="ind muted">Último snapshot: <strong id="lblLastSnap">—</strong></div>
+    <div class="ind muted">Idade: <strong id="lblAge">—</strong></div>
+  </section>
+
+  <div id="offlineBanner" class="offline-banner hidden">
+    <strong>PRODUTO OFFLINE</strong>
+    <div>Não foi possível acessar:</div>
+    <code id="offlineUrl">http://127.0.0.1:8000/api/v1/live/debug-snapshot</code>
+    <div class="muted" style="margin-top:8px">Suba o app em :8000 antes de iniciar o teste. O monitor não altera o produto.</div>
+    <button type="button" id="btnRetryConn" class="primary">TENTAR NOVAMENTE</button>
+  </div>
+
+  <div id="blockStart" class="block-start hidden">
+    <strong>Não é possível iniciar o teste.</strong>
+    <div>O snapshot do produto está indisponível.</div>
+    <button type="button" id="btnRetryStart" class="primary">TENTAR NOVAMENTE</button>
+  </div>
+
+  <section class="modebar">
+    <button type="button" id="btnModeFree" class="mode-btn active">OBSERVAÇÃO LIVRE</button>
+    <button type="button" id="btnModeAuto" class="mode-btn">TESTE AUTOMÁTICO</button>
+    <div id="connStatus" class="status-pill">…</div>
+  </section>
+
+  <section class="toolbar" id="toolbarFree">
+    <label>
+      Cenário atual
+      <input type="text" id="scenarioInput" placeholder="ex.: HEADDOWN" list="scenarioHints" />
+      <datalist id="scenarioHints"></datalist>
+    </label>
+    <label>
+      Checklist
+      <select id="checklistSelect"><option value="">— nenhuma —</option></select>
+    </label>
+    <label>
+      Poll (ms)
+      <select id="pollMsFree">
+        <option value="500">500</option>
+        <option value="800" selected>800</option>
+        <option value="1000">1000</option>
+      </select>
+    </label>
+    <button id="btnStartFree" class="primary">INICIAR OBSERVAÇÃO</button>
+    <button id="btnStopFree">FINALIZAR OBSERVAÇÃO</button>
+    <button id="btnExportJson">Export JSON</button>
+    <button id="btnExportCsv">Export CSV</button>
+  </section>
+
+  <section class="toolbar hidden" id="toolbarAuto">
+    <label>
+      Roteiro / cenário
+      <select id="scriptSelect"></select>
+    </label>
+    <label>
+      Poll (ms)
+      <select id="pollMsAuto">
+        <option value="500">500</option>
+        <option value="800" selected>800</option>
+        <option value="1000">1000</option>
+      </select>
+    </label>
+    <label class="chk">
+      <input type="checkbox" id="beepToggle" checked />
+      Beep na troca de fase
+    </label>
+    <button id="btnStartAuto" class="primary" disabled>INICIAR TESTE</button>
+    <button id="btnAbortAuto">Abortar</button>
+  </section>
+
+  <div class="meta-row" id="metaRow">updated_at: — · tracks: —</div>
+
+  <div id="guide" class="guide hidden">
+    <div id="guideAction" class="guide-action">PREPARE-SE</div>
+    <div id="guideInstruction" class="guide-instruction">—</div>
+    <div class="guide-timers">
+      <div>Etapa: <strong id="guidePhase">—</strong></div>
+      <div>Restante etapa: <strong id="guidePhaseLeft">—</strong>s</div>
+      <div>Restante total: <strong id="guideTotalLeft">—</strong>s</div>
+      <div>Cronômetro: <strong id="guideElapsed">0</strong>s</div>
+    </div>
+    <div id="guideLost" class="guide-lost hidden">SNAPSHOT PERDIDO — captura sem dados nesta janela</div>
+    <div id="guideCountdown" class="guide-countdown hidden">5</div>
+  </div>
+
+  <div class="workspace">
+    <aside class="checklist-pane">
+      <h3>CHECKLIST (referência)</h3>
+      <div id="checklistBody" class="muted">Selecione roteiro/checklist.</div>
+      <div id="checklistResult" class="hidden"></div>
+    </aside>
+    <main>
+      <div class="main-split">
+        <section class="camera-pane">
+          <h3>CÂMERA AO VIVO</h3>
+          <div class="cam-wrap">
+            <img id="livePreview" alt="preview MJPEG do produto" />
+            <div id="camPlaceholder" class="cam-placeholder">Vídeo indisponível — produto offline ou stream /debug/mjpeg inacessível</div>
+          </div>
+          <div class="muted cam-note">Fonte: <code>/debug/mjpeg</code> do produto (read-only). Sem segunda webcam.</div>
+        </section>
+        <div id="tracks" class="tracks"></div>
+      </div>
+      <section class="summary hidden" id="summaryPane">
+        <h3>Resumo</h3>
+        <pre id="summaryBody"></pre>
+        <div id="exportPaths" class="muted"></div>
+      </section>
+      <section class="events">
+        <h3>Histórico / transições</h3>
+        <table>
+          <thead>
+            <tr><th>Horário</th><th>Track</th><th>Categoria</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="eventBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

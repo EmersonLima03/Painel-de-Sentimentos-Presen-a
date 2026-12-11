@@ -1,0 +1,11 @@
+{
+  "pid": 51884,
+  "health": {
+    "cameras_online": 0,
+    "ok": true
+  },
+  "lxp_mode": "simulator",
+  "session_id": "843abe42-94f5-4b16-b999-a53b08924e0a",
+  "same_session_resumed": true,
+  "present": null
+}
