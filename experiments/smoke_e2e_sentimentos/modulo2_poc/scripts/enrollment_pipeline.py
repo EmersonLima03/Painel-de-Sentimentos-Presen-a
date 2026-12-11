@@ -62,9 +62,11 @@ class CaptureSession:
     display_name: str
     class_label: str
     min_quality: float = 0.55
-    stable_needed: int = 12  # mobile frame rate ~8–12 fps → ~1 s
+    stable_needed: int = 5  # frames bons acumulados (~0,5 s); tremor nao zera mais
     phase: str = "front"
     stable: int = 0
+    bad_streak: int = 0  # frames ruins consecutivos (tolerancia a movimento)
+    best: Optional[dict[str, Any]] = None  # melhor frame valido da etapa atual
     turn_unlocked: bool = False
     validate_unlocked: bool = False
     status_human: str = "Posicione o rosto"
@@ -89,6 +91,8 @@ class CaptureSession:
     def set_phase(self, phase: str) -> None:
         self.phase = phase
         self.stable = 0
+        self.bad_streak = 0
+        self.best = None
         self.capture_flash = False
         if phase in ("lateral_right", "lateral_left", "validate"):
             self.turn_unlocked = False
@@ -178,6 +182,30 @@ class CaptureSessionStore:
 
 
 CAPTURE_STORE = CaptureSessionStore()
+
+
+# Frames ruins consecutivos tolerados antes de zerar o progresso.
+MAX_BAD_STREAK = 4
+
+
+def _soft_miss(cs: CaptureSession) -> None:
+    """Frame ruim: o progresso cai 1 ponto em vez de zerar (tolera tremor).
+
+    Depois de MAX_BAD_STREAK frames ruins seguidos (a pessoa realmente saiu da
+    pose), zera o progresso e descarta o melhor frame acumulado.
+    """
+    cs.bad_streak += 1
+    if cs.bad_streak > MAX_BAD_STREAK:
+        cs.stable = 0
+        cs.best = None
+    else:
+        cs.stable = max(0, cs.stable - 1)
+
+
+def _hard_reset(cs: CaptureSession) -> None:
+    cs.stable = 0
+    cs.bad_streak = 0
+    cs.best = None
 
 
 def _count_strong_faces(faces: list[dict]) -> int:
@@ -278,8 +306,7 @@ def process_frame_bgr(cs: CaptureSession, frame: np.ndarray) -> dict[str, Any]:
         if n_strong > 1:
             cs.ui_code = "multi_face"
             cs.status_human = "Detectamos mais de uma pessoa. Fique sozinho diante da câmera para continuar."
-            cs.stable = 0
-            cs.pose_guide = HUMAN_PHASE.get(phase, ("", "", ""))[0] and cs.pose_guide
+            _hard_reset(cs)
             return cs.ui_safe()
 
         face = select_primary_face(
@@ -288,7 +315,7 @@ def process_frame_bgr(cs: CaptureSession, frame: np.ndarray) -> dict[str, Any]:
         if face is None:
             cs.ui_code = "no_face"
             cs.status_human = "Posicione seu rosto dentro da área indicada."
-            cs.stable = 0
+            _soft_miss(cs)
             return cs.ui_safe()
 
         cs.last_face = {
@@ -300,7 +327,7 @@ def process_frame_bgr(cs: CaptureSession, frame: np.ndarray) -> dict[str, Any]:
         except AlignmentError:
             cs.ui_code = "alignment"
             cs.status_human = "Ajuste a posição do rosto e tente novamente."
-            cs.stable = 0
+            _soft_miss(cs)
             return cs.ui_safe()
 
         lab, q = quality_of_crop(crop)
@@ -349,37 +376,51 @@ def process_frame_bgr(cs: CaptureSession, frame: np.ndarray) -> dict[str, Any]:
         if not quality_ok:
             cs.ui_code = "adjust"
             cs.status_human = "Aproxime-se e melhore a iluminação"
-            cs.stable = 0
+            _soft_miss(cs)
             return cs.ui_safe()
 
         if phase != PHASE_GLASSES and not pose["ok"]:
             cs.ui_code = "pose"
             cs.status_human = str(pose["hint"])
-            cs.stable = 0
+            _soft_miss(cs)
             return cs.ui_safe()
 
         if phase == PHASE_GLASSES and not pose["ok"]:
             # glasses: require frontal-ish
             cs.ui_code = "pose"
             cs.status_human = "Olhe de frente com os óculos"
-            cs.stable = 0
+            _soft_miss(cs)
             return cs.ui_safe()
 
         if align_meta.get("alignment_mode") != ALIGNMENT_MODE_PRODUCT:
             cs.ui_code = "alignment"
             cs.status_human = "Ajuste a posição do rosto e tente novamente."
-            cs.stable = 0
+            _soft_miss(cs)
             return cs.ui_safe()
 
         cs.ui_code = "holding"
+        cs.bad_streak = 0
         cs.stable += 1
-        cs.status_human = f"Mantenha assim… ({cs.stable}/{cs.stable_needed})"
+        # Guarda o melhor frame valido da etapa (maior qualidade) em vez do ultimo.
+        if cs.best is None or q >= cs.best["q"]:
+            cs.best = {
+                "crop": crop,
+                "face": face,
+                "q": q,
+                "lab": lab,
+                "align_meta": align_meta,
+                "yaw": yaw,
+            }
+        cs.status_human = "Mantenha assim…"
         if cs.stable < cs.stable_needed:
             return cs.ui_safe()
 
-        # Capture
+        # Capture (usa o melhor frame acumulado)
+        b = cs.best
         try:
-            emb = _save_template(cs, phase, crop, face, q, lab, align_meta, yaw)
+            emb = _save_template(
+                cs, phase, b["crop"], b["face"], b["q"], b["lab"], b["align_meta"], b["yaw"]
+            )
         except Exception:
             cs.ui_code = "adjust"
             cs.status_human = "Falha na captura. Tente novamente."
@@ -397,7 +438,7 @@ def process_frame_bgr(cs: CaptureSession, frame: np.ndarray) -> dict[str, Any]:
                     npy.unlink()
                 cs.ui_code = "pose"
                 cs.status_human = msg
-                cs.stable = 0
+                _hard_reset(cs)
                 cs.validate_unlocked = False
                 return cs.ui_safe()
 

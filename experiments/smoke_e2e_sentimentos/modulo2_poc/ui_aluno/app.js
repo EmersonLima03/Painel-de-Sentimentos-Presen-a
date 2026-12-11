@@ -300,13 +300,17 @@
     const video = $("camVideo");
     const canvas = $("camCanvas");
     if (!video || video.readyState < 2) return;
-    const w = video.videoWidth || 480;
-    const h = video.videoHeight || 640;
+    const srcW = video.videoWidth || 480;
+    const srcH = video.videoHeight || 640;
+    // Reduz o frame (lado maior ~640px): menos bytes pelo tunel, mais frames/s.
+    const scale = Math.min(1, 640 / Math.max(srcW, srcH));
+    const w = Math.round(srcW * scale);
+    const h = Math.round(srcH * scale);
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext("2d");
     ctx.drawImage(video, 0, 0, w, h);
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.75));
     if (!blob) return;
     state.sending = true;
     try {

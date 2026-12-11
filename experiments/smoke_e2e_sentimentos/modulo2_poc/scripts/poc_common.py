@@ -195,8 +195,10 @@ def estimate_face_yaw(landmarks: list) -> Optional[float]:
 
 def pose_for_phase(phase: str, yaw: Optional[float]) -> dict[str, Any]:
     """Gate de pose tipo app de banco: so captura se a pose bater com a etapa."""
-    FRONT_MAX = 0.18
-    LATERAL_MIN = 0.28
+    # Limiares afrouxados (cadastro mais pratico): lateral alinhada ao unlock de
+    # enrollment_pipeline (0.22) para nao oscilar entre "virou" e "nao virou".
+    FRONT_MAX = 0.20
+    LATERAL_MIN = 0.22
     LATERAL_MAX = 0.90
     if yaw is None:
         return {

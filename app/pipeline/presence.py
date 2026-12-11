@@ -674,10 +674,16 @@ class PresencePipeline:
         }
     
     def reload_matcher(self) -> None:
-        """Recarrega matcher com embeddings atualizados."""
+        """Recarrega matcher com embeddings atualizados.
+
+        Usa o MESMO filtro da carga inicial do orchestrator (somente school_id).
+        Nao filtra por device_id: o template facial pertence ao aluno, e o M2
+        grava embeddings com um device_id proprio que nao coincide com o
+        DEVICE_ID do Edge. Filtrar por device fazia o reload retornar 0 e
+        manter o indice antigo, deixando alunos recem-cadastrados fora do FAISS.
+        """
         face_embeddings = self.face_embedding_repo.get_all_active_embeddings(
-            school_id=self.school_id,
-            device_id=self.device_id
+            school_id=self.school_id
         )
         embeddings = load_embeddings_from_face_embeddings(face_embeddings)
         logger.info("matcher_reloading_from_face_embeddings", num_embeddings=len(embeddings))
@@ -689,5 +695,9 @@ class PresencePipeline:
                 self.matcher = FAISSMatcher(embeddings, dim=embedding_dim)
             else:
                 self.matcher.update_embeddings(embeddings)
-        
+        elif isinstance(self.matcher, FAISSMatcher):
+            # Sem embeddings ativos (ex.: ultimo aluno revogado): esvazia o indice
+            # em vez de manter identidades antigas reconhecendo alguem.
+            self.matcher = FAISSMatcher([], dim=512)
+
         logger.info("matcher_reloaded", num_embeddings=len(embeddings))
