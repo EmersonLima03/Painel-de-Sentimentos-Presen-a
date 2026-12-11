@@ -19,6 +19,11 @@ vision:
   min_face_area_ratio: 0.00025
   presence:
     min_face_size: 28
+  # Celular (YOLO): sem limite o custo cresce ~3 inferencias por pessoa por ciclo.
+  # Medido (notebook i5-11300H, 1 pessoa): detector de celular ~650 ms/ciclo.
+  # 2 pessoas por ciclo, em rodizio, mantem o custo ~constante; reajustar apos medir no mini PC.
+  phone_yolo:
+    max_roi_persons_per_cycle: 2
 
 expression:
   # Até ~10 rostos na mesma USB (perto). Com VGAF async; com fer_onnx limita

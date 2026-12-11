@@ -194,7 +194,7 @@ person_tracking:
 face_occlusion:
   wrist_near_ratio: 0.65          # punho perto do rosto (face diag.) — evita FP headset/mic
   confirm_seconds: 0.7             # exige punho perto antes de contar oclusão
-  clear_hold_seconds: 4.0          # mantém oclusão ~4s mesmo com flicker de pose (era 0.5)
+  clear_hold_seconds: 2.0          # mantém oclusão ~2s com flicker de pose (era 4.0; antes 0.5). Oscilação parado já corrigida
   face_missing_hold_seconds: 15.0  # rosto sumido (mão cobrindo): hold longo — punho some atrás da mão
   persistent_seconds: 5.0          # evento persistente só após 5s reais
   suppress_when_landmarks_clear: true  # só limpa se SEM evidência de punho recente

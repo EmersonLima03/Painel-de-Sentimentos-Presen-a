@@ -60,7 +60,7 @@ vision:
 face_occlusion:
   wrist_near_ratio: 0.70
   confirm_seconds: 0.35
-  clear_hold_seconds: 4.0
+  clear_hold_seconds: 2.0   # era 4.0 (S3 do teste guiado reprovava com 3.9 s)
   face_missing_hold_seconds: 15.0
   persistent_seconds: 5.0
   suppress_when_landmarks_clear: true
@@ -70,7 +70,7 @@ phone:
   probable_after_seconds: 12
   interaction_requires_in_hand: true
   # Anti-flicker curto; clear rápido quando o aparelho some (sem ghost 10s+).
-  association_clear_hold_seconds: 2.0
+  association_clear_hold_seconds: 1.0   # era 2.0 (S8b reprovava com 5.4 s)
 
 behavioral_events:
   clear_hold_phone_seconds: 2.5
